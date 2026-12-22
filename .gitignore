@@ -9,14 +9,13 @@ logs/
 scriptfiles/
 backups/
 
-# third-party binaries (licensed by their authors, install them separately)
-plugins/
-components/
+# server binaries in the root (open.mp, MySQL client); plugins/ and components/ are tracked
+/*.dll
+/*.so
+/*.pdb
+/*.exe
 models/
 npcmodes/
-*.dll
-*.so
-*.pdb
 *.exe
 *.amx
 

@@ -1,0 +1,42 @@
+# Command -> file map
+
+Generated from `cmd:` / `alias:` definitions; aliases are in brackets.
+
+- `commands/admin/accounts.inc`: rename, getleader, setname, del, offmoney, offleader, offadmin, makeadmin, makeleader, agiverank
+- `commands/admin/events.inc`: mrace, arace
+- `commands/admin/players.inc`: hpall, setklass, getschet, setschet, balance, skin, hp, givegun, givemoney, gm, freeze, unfreeze, forceskin, setskin, getstats, uval, sethp, money, setstat
+- `commands/admin/properties.inc`: house, sethousemats, setcena, setbizcena, setsbizcena, setbizprod, setsbizprod, setmesto, setpic, setbizbar, gzcolor, biz, mast, sbiz, asellsbiz, asellhouse, setmats, tupdate, asellbiz, aselltune
+- `commands/admin/punish.inc`: getip, prison, unprison, mute, mutelist, kick, skick, offban, unban, offip, unwarn, ban, sban, banip, unbanip, warnmans, vipmans, offallip, pgetip, agetip, agetipreg, warn, jail
+- `commands/admin/server.inc`: cl, payday, clearad, clearchat, reloadbans, savehouse, rest, saveall, weather, settime, logi, aad, gmx, alogin, serverexit, ahelp, adminkey, geton (online), otvet, admin (a)
+- `commands/admin/teleport.inc`: setpos, setposcar, reoff, mark, gotomark, goto (g), gethere, teleport (tp), recon (re), int
+- `commands/admin/tools.inc`: tes, edit, showc, showy, showx, noooc, hbject, max, buben, chat, cnn, cnnn, fstyle, flare, flare2
+- `commands/admin/vehicles.inc`: spawncars, carfillall, spcar, spcars, spveh, delveh, alock, paint, veh
+- `commands/cmd_core.inc`: helpers only, no commands
+- `commands/faction/bank.inc`: gbank, gbankwithdraw, gbankput, mafiabalance, mafiawithdraw, mafiabankput, kazna, kaznawithdraw
+- `commands/faction/gangs.inc`: gag, ungag, takephone, setdebt, debtors, gunlist, usekey, keys, carm, givebil, capture, bizwar, bizlist, carmat, getweapon, getgun, gcontracts, gpayday, gcontract, sellzone
+- `commands/faction/medic.inc`: sethpprice, heal, mopen, narkozav, lomka
+- `commands/faction/members.inc`: vipuninvite, leaders, hinvite, unhinvite, iinvite, demote, duty, mduty, family (f), departments (d), r, invite, uninvite, giverank
+- `commands/faction/news.inc`: newsbank, newswithdraw, yes, off, editad, camera, cameraoff, n, news, live (l), government (gov), reklama, advertise (ad), adgo
+- `commands/faction/police.inc`: cuff, uncuff, tazer, frisk, clear, ram, wanted, find, givecopkeys, tazerall, tie, untie, ticket, arrest, suspect (su), showudost, tah, megaphone (m)
+- `commands/job/drugs.inc`: sellgrib, selldrugs, buydrugs, usedrugs
+- `commands/job/hitman.inc`: hmask, portable, contract, newcontract, takecontract
+- `commands/job/hotdog.inc`: hotdog, sellhotdog
+- `commands/job/materials.inc`: materialsput, putmaterials, getmaterials, materialsget, kickbox, sloading, loadz, load, loadbenz, en, sellbenz, sellprodz
+- `commands/job/taxi.inc`: route, fare, out, next
+- `commands/player/chat.inc`: me, shout (s), b, ooc (o), id, time, pm (ot), surr, radio
+- `commands/player/emotes.inc`: hi, facepalm, mask, eat, drink, dice, kiss, anim (animlist), play
+- `commands/player/fighting.inc`: box, kongfu, fgstyle
+- `commands/player/help.inc`: viphelp, spawnchange, help, service (c), pdd
+- `commands/player/licenses.inc`: licenses, showlicenses (sl), carpass (showcarpass), showpass, showbil
+- `commands/player/money.inc`: pay, atm, cena, buy, buygun, bankup, repaydebt, mydebts (md), donate
+- `commands/player/phone.inc`: number, togphone, sms (txt), call, pickup (p), hangup (h)
+- `commands/player/social.inc`: divorce, propose, witness, iznas
+- `commands/player/stats.inc`: admins, members, gps, mystats, clist, directory (dir), mm, mystyle (ms), switchskin, myskill
+- `commands/property/business.inc`: sellbiz, bizfee, bizwithdraw, tpanel, bizstats, bizlock, buybiz, bizmafia, warehouse
+- `commands/property/house.inc`: findhouse, home, buyint, houselist, hmenu (hm), healme, robhouse, changehouse, exit
+- `commands/property/tuning.inc`: selltune, gettunestats, getbizstats, tinfo, repairdvig, endtune, buytune
+- `commands/shared.inc`: helpers only, no commands
+- `commands/vehicle/car.inc`: free, take, use, nextcar
+- `commands/vehicle/colors.inc`: changecolorss, selestcolorhh, selestcolorhhss
+- `commands/vehicle/service.inc`: fillcar, fixcar, unload, eject, repair, lock, refill, get, fill
+- `commands/vehicle/trade.inc`: changecar, sellcar, numbercar, sellgun, unloading, setrpr, getrpr

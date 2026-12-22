@@ -1,0 +1,4 @@
+# Stage B batch 3 (applied)
+Variables: zakaz->tuneOrdered; chet->raceCheckpointsDone; udar->boxTrainingPoints; mesh->bagCarrySeconds; zips->inZipShop; zons->mafiaZoneGangId; mast->workshopPickup; alha->alhambraPickup; rabota1->cargoJobPickup; razvoz->deliveryJobPickup; seans->narcoSessionDone; soglasen->plateConsent; balonchik->pepperSprayed; forma->hasArmyUniform; keis->carriesCash; sellgun/1/2/3/4->gunOfferBuyer/Weapon/Ammo/Price/Seller. Removed unused: beg, zd.
+Functions: StartGonka*->StartRace*; MotoStartGonka*->StartMotoRace*; GonkaEnded->RaceEnded; MotoGonkaEnded->MotoRaceEnded; NoNalog->IsTaxExempt; VodPrava->IsCategoryBVehicle; zapretgun->IsBannedWeapon; Fresh->MainSecondTimer; DollahScoreUpdate->DollarScoreUpdate; Startload->StartLoading (timer name strings updated too).
+Left as is (unclear/short): PJ, PN, SuperGt, CompVeh, Gz/Mz checks.

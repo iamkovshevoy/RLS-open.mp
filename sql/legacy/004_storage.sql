@@ -1,0 +1,16 @@
+-- RLS server-wide storages (MySQL / MariaDB). Run manually.
+CREATE TABLE IF NOT EXISTS `server_values` (
+  `name` VARCHAR(64) NOT NULL,
+  `value` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+CREATE TABLE IF NOT EXISTS `gang_zones` (
+  `id` INT UNSIGNED NOT NULL,
+  `x1` FLOAT NOT NULL DEFAULT 0,
+  `y1` FLOAT NOT NULL DEFAULT 0,
+  `x2` FLOAT NOT NULL DEFAULT 0,
+  `y2` FLOAT NOT NULL DEFAULT 0,
+  `faction` INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

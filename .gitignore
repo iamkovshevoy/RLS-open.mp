@@ -1,0 +1,26 @@
+# secrets and server-specific data
+config.json
+mysql.ini
+*.env
+bans.json
+log.txt
+crashdetect.log
+logs/
+scriptfiles/
+backups/
+
+# third-party binaries (licensed by their authors, install them separately)
+plugins/
+components/
+models/
+npcmodes/
+*.dll
+*.so
+*.pdb
+*.exe
+*.amx
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db

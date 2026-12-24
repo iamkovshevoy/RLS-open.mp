@@ -33,15 +33,11 @@ refactor/          архитектура, список изменений, пл
 ## Установка
 
 ### 1. Сервер, плагины и библиотеки
-Нужны сервер open.mp и Pawn-компилятор (community compiler).
+Бинарники (сервер open.mp, плагины, компоненты, скомпилированный `rls.amx`) не лежат в репозитории. Скачайте архив `RLS-server-binaries.zip` из раздела [Releases](https://github.com/iamkovshevoy/RLS-open.mp/releases) и распакуйте его в папку сервера, туда же, где будет `config.json`.
 
-| Куда | Что |
-|---|---|
-| `components/` | `pawncmd`, `pawnraknet`, `sscanf` (и стандартные компоненты open.mp) |
-| `plugins/` | `crashdetect`, `streamer`, `samp_bcrypt`, `mysql`, `rustext` |
-| `pawno/include/` | инклюды перечисленных библиотек, YSI, mdialog, rakcheat |
+В архиве есть `omp-server.exe`, папки `components/` и `plugins/`, библиотеки `libmariadb.dll`, `log-core.dll`, `amxsscanf.dll` и `gamemodes/rls.amx`.
 
-Для MySQL-плагина рядом с сервером нужны `libmariadb.dll` и `log-core.dll` (Windows).
+Для сборки из исходников нужен Pawn-компилятор (community compiler), инклюды лежат в `pawno/include/`.
 
 Порядок плагинов в `config.json`:
 

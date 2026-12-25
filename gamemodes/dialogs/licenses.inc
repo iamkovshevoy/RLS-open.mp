@@ -24,18 +24,19 @@ DialogResponse:Dlg_DriveExam(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_LawyerServices(playerid, response, listitem, inputtext[])
 {
 	new string[512];
 
 	// both buttons are payment options (cash / bank), so the lawyer must still be there for either
-	if (!IsPlayerConnected(FreeOffer[playerid]))
+	if(!IsPlayerConnected(FreeOffer[playerid]))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	// the offer was made while the player was in jail; the sentence may be over (or changed to an admin jail) by the time he answers
-	if (PlayerInfo[playerid][pJailed] != 1)
+	if(PlayerInfo[playerid][pJailed] != 1)
 	{
 		FreeOffer[playerid] = 999;
 
@@ -95,12 +96,14 @@ DialogResponse:Dlg_LawyerServices(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_GiveLicenses(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		new Float:PX,Float:PY,Float:PZ,Float:X,Float:Y,Float:Z,Float:Angle; GetPlayerPos(playerid,X,Y,Z); GetPlayerFacingAngle(playerid,Angle); GetPlayerPos(ChosenPlayer[playerid],PX,PY,PZ);
-		if (!IsPlayerConnected(ChosenPlayer[playerid]))
+
+		if(!IsPlayerConnected(ChosenPlayer[playerid]))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 		}
@@ -175,6 +178,7 @@ DialogResponse:Dlg_GiveLicenses(playerid, response, listitem, inputtext[])
 			if(plateConsent[ChosenPlayer[playerid]] ==0)
 			{
 				new invite[256];
+
 				format(invite,sizeof(invite), "Инструктор %s предлагает вам установить новый автомобильный номер\n- Вы согласны?", PlayerInfo[playerid][pName]);
 				Dialog_Open(ChosenPlayer[playerid], Dialog:Dlg_PlateConsent,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Соглашение",invite, "Да", "Нет");
 				SendClientMessage(playerid, 0x6495EDFF, "Человек должен подтвердить установку номера");
@@ -218,6 +222,7 @@ DialogResponse:Dlg_TakeLicenses(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_TakeDriveLicense(playerid, response, listitem, inputtext[])
 {
 
@@ -227,8 +232,8 @@ DialogResponse:Dlg_TakeDriveLicense(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас водительские права.", PlayerInfo[playerid][pName]);
@@ -243,6 +248,7 @@ DialogResponse:Dlg_TakeDriveLicense(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_TakeFlyLicense(playerid, response, listitem, inputtext[])
 {
 
@@ -252,8 +258,8 @@ DialogResponse:Dlg_TakeFlyLicense(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас лицензию на полёты", PlayerInfo[playerid][pName]);
@@ -268,6 +274,7 @@ DialogResponse:Dlg_TakeFlyLicense(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_TakeFishLicense(playerid, response, listitem, inputtext[])
 {
 
@@ -277,8 +284,8 @@ DialogResponse:Dlg_TakeFishLicense(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас лицензию на рыбную ловлю", PlayerInfo[playerid][pName]);
@@ -293,6 +300,7 @@ DialogResponse:Dlg_TakeFishLicense(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_TakeBoatLicense(playerid, response, listitem, inputtext[])
 {
 
@@ -302,8 +310,8 @@ DialogResponse:Dlg_TakeBoatLicense(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас лицензию на водный транспорт", PlayerInfo[playerid][pName]);
@@ -318,6 +326,7 @@ DialogResponse:Dlg_TakeBoatLicense(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_TakeGunLicense(playerid, response, listitem, inputtext[])
 {
 
@@ -327,8 +336,8 @@ DialogResponse:Dlg_TakeGunLicense(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас лицензию на оружие", PlayerInfo[playerid][pName]);
@@ -353,7 +362,7 @@ static const g_gps_salons[][E_GPS_POINT] =
 
 DialogResponse:Dlg_TrafficRules(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}

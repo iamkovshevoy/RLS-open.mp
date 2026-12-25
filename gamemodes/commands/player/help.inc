@@ -6,7 +6,7 @@
 
 cmd:viphelp(playerid, params[])
 {
-	if (PlayerInfo[playerid][pDonateRank] < 1 && PlayerInfo[playerid][pAdmin] < 1)
+	if(PlayerInfo[playerid][pDonateRank] < 1 && PlayerInfo[playerid][pAdmin] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "(( Вы не имеете VIP аккаунта! /mm - Донат ))");
 	}
@@ -20,14 +20,15 @@ cmd:viphelp(playerid, params[])
 	return 1;
 }
 
+
 cmd:spawnchange(playerid, params[])
 {
-	if (PlayerInfo[playerid][pHouseKey] == NO_HOUSE)
+	if(PlayerInfo[playerid][pHouseKey] == NO_HOUSE)
 	{
 		return 1;
 	}
 
-	if (!SpawnChange[playerid])
+	if(!SpawnChange[playerid])
 	{
 		SpawnChange[playerid] = 1;
 
@@ -37,7 +38,7 @@ cmd:spawnchange(playerid, params[])
 	SpawnChange[playerid] = 0;
 	SendClientMessage(playerid, COLOR_WHITE, "Теперь вы будете возрождаться в обычном месте!");
 
-	if (PlayerInfo[playerid][pMember] == 11 && SchoolSpawn[playerid] == 1)
+	if(PlayerInfo[playerid][pMember] == 11 && SchoolSpawn[playerid] == 1)
 	{
 		SchoolSpawn[playerid] = 0;
 		SendClientMessage(playerid, COLOR_GREY, "Теперь вы будете возрождаться в автошколе!");
@@ -56,7 +57,7 @@ alias:service("c")
 cmd:service(playerid, params[])
 {
 	new
-		
+
 		string[64];
 
 	format(string, sizeof string, "%s достаёт мобильник", PlayerInfo[playerid][pName]);
@@ -66,22 +67,23 @@ cmd:service(playerid, params[])
 	return Dialog_Open(playerid, Dialog:Dlg_ServicePick, DIALOG_STYLE:DIALOG_STYLE_LIST, "Выберите сервис", "- Вызвать Таксиста \n- Вызвать Медицинскую помощь \n- Вызвать Механика\n- Вызвать Полицию", "Выбор", "Отмена");
 }
 
+
 cmd:pdd(playerid, params[])
 {
 	static rules[2148];
 
 	new
-		
+
 		text[96];
 
 	rules[0] = EOS;
-	for (new i; i < sizeof pdddialogMSG; i++)
+	for(new i; i < sizeof pdddialogMSG; i++)
 	{
 		strcat(rules, pdddialogMSG[i], sizeof rules);
 	}
 
 	Dialog_Open(playerid, Dialog:Dlg_TrafficRules, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Правила дорожного движения", rules, "Ок", "");
-	
+
 	format(text, sizeof text, "%s читает Правила Дорожного Движения.", PlayerInfo[playerid][pName]);
 	ProxDetector(30.0, playerid, text, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE);
 

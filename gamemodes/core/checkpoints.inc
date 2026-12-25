@@ -15,7 +15,7 @@ static Float:g_race_pos[MAX_PLAYERS][8];
 
 stock Cp_Icon_Free(playerid)
 {
-	if (_:g_cp_icon[playerid] != 0)
+	if(_:g_cp_icon[playerid] != 0)
 	{
 		DestroyDynamicMapIcon(g_cp_icon[playerid]);
 		g_cp_icon[playerid] = STREAMER_TAG_MAP_ICON:0;
@@ -26,18 +26,18 @@ stock Cp_Icon_Free(playerid)
 
 stock Cp_Clear(playerid)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS)
+	if(playerid < 0 || playerid >= MAX_PLAYERS)
 	{
 		return 0;
 	}
 
-	if (_:g_cp[playerid] != 0)
+	if(_:g_cp[playerid] != 0)
 	{
 		DestroyDynamicCP(g_cp[playerid]);
 		g_cp[playerid] = STREAMER_TAG_CP:0;
 	}
 
-	if (_:g_race_cp[playerid] == 0)
+	if(_:g_race_cp[playerid] == 0)
 	{
 		Cp_Icon_Free(playerid);
 	}
@@ -47,18 +47,18 @@ stock Cp_Clear(playerid)
 
 stock Cp_ClearRace(playerid)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS)
+	if(playerid < 0 || playerid >= MAX_PLAYERS)
 	{
 		return 0;
 	}
 
-	if (_:g_race_cp[playerid] != 0)
+	if(_:g_race_cp[playerid] != 0)
 	{
 		DestroyDynamicRaceCP(g_race_cp[playerid]);
 		g_race_cp[playerid] = STREAMER_TAG_RACE_CP:0;
 	}
 
-	if (_:g_cp[playerid] == 0)
+	if(_:g_cp[playerid] == 0)
 	{
 		Cp_Icon_Free(playerid);
 	}
@@ -68,12 +68,12 @@ stock Cp_ClearRace(playerid)
 
 stock Cp_Set(playerid, Float:x, Float:y, Float:z, Float:size)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
+	if(playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
 	{
 		return 0;
 	}
 
-	if (_:g_cp[playerid] != 0 && g_cp_pos[playerid][0] == x && g_cp_pos[playerid][1] == y && g_cp_pos[playerid][2] == z && g_cp_pos[playerid][3] == size)
+	if(_:g_cp[playerid] != 0 && g_cp_pos[playerid][0] == x && g_cp_pos[playerid][1] == y && g_cp_pos[playerid][2] == z && g_cp_pos[playerid][3] == size)
 	{
 		return 1;
 	}
@@ -103,7 +103,7 @@ enum E_GPS_POINT
 // GPS menus: the chosen row of a table of points becomes the red checkpoint
 stock Gps_Mark(playerid, const points[][E_GPS_POINT], count, listitem)
 {
-	if (listitem < 0 || listitem >= count)
+	if(listitem < 0 || listitem >= count)
 	{
 		return 1;
 	}
@@ -115,14 +115,15 @@ stock Gps_Mark(playerid, const points[][E_GPS_POINT], count, listitem)
 	return 1;
 }
 
+
 stock Cp_SetRace(playerid, CP_TYPE:type, Float:x, Float:y, Float:z, Float:nx, Float:ny, Float:nz, Float:size)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
+	if(playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
 	{
 		return 0;
 	}
 
-	if (_:g_race_cp[playerid] != 0 && g_race_pos[playerid][0] == x && g_race_pos[playerid][1] == y && g_race_pos[playerid][2] == z
+	if(_:g_race_cp[playerid] != 0 && g_race_pos[playerid][0] == x && g_race_pos[playerid][1] == y && g_race_pos[playerid][2] == z
 		&& g_race_pos[playerid][3] == nx && g_race_pos[playerid][4] == ny && g_race_pos[playerid][5] == nz && g_race_pos[playerid][6] == size
 		&& g_race_pos[playerid][7] == float(_:type))
 	{
@@ -149,7 +150,7 @@ stock Cp_SetRace(playerid, CP_TYPE:type, Float:x, Float:y, Float:z, Float:nx, Fl
 
 hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 {
-	if (_:checkpointid != 0 && checkpointid == g_cp[playerid])
+	if(_:checkpointid != 0 && checkpointid == g_cp[playerid])
 	{
 		Cp_OnEnter(playerid);
 	}
@@ -159,7 +160,7 @@ hook OnPlayerEnterDynamicCP(playerid, STREAMER_TAG_CP:checkpointid)
 
 hook OnPlayerEnterDynamicRaceCP(playerid, STREAMER_TAG_RACE_CP:checkpointid)
 {
-	if (_:checkpointid != 0 && checkpointid == g_race_cp[playerid])
+	if(_:checkpointid != 0 && checkpointid == g_race_cp[playerid])
 	{
 		Cp_OnEnterRace(playerid);
 	}

@@ -11,7 +11,7 @@ stock Police_Online(except = INVALID_PLAYER_ID)
 
 	foreach (new i : Player)
 	{
-		if (i != except && gPlayerLogged[i] == 1 && IsACop(i))
+		if(i != except && gPlayerLogged[i] == 1 && IsACop(i))
 		{
 			count++;
 		}
@@ -28,7 +28,7 @@ stock Medics_Online()
 
 	foreach (new i : Player)
 	{
-		if (gPlayerLogged[i] == 1 && (PlayerInfo[i][pMember] == 4 || PlayerInfo[i][pMember] == 22) && GetPlayerState(i) != PLAYER_STATE_WASTED)
+		if(gPlayerLogged[i] == 1 && (PlayerInfo[i][pMember] == 4 || PlayerInfo[i][pMember] == 22) && GetPlayerState(i) != PLAYER_STATE_WASTED)
 		{
 			count++;
 		}
@@ -45,7 +45,7 @@ stock Taxi_OnDuty()
 
 	foreach (new i : Player)
 	{
-		if (gPlayerLogged[i] == 1 && TransportDuty[i] == 1)
+		if(gPlayerLogged[i] == 1 && TransportDuty[i] == 1)
 		{
 			count++;
 		}
@@ -62,7 +62,7 @@ stock Mechanics_OnDuty()
 
 	foreach (new i : Player)
 	{
-		if (gPlayerLogged[i] == 1 && PlayerInfo[i][pJob] == 2)
+		if(gPlayerLogged[i] == 1 && PlayerInfo[i][pJob] == 2)
 		{
 			count++;
 		}

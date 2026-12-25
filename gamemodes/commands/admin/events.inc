@@ -7,7 +7,7 @@
 flags:mrace(CMD_ADMIN_5 | CMD_RCON_OK)
 cmd:mrace(playerid, params[])
 {
-	if (EndingmotoRound == 0)
+	if(EndingmotoRound == 0)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Вело Гонка уже начата!");
 	}
@@ -19,10 +19,11 @@ cmd:mrace(playerid, params[])
 	return 1;
 }
 
+
 flags:arace(CMD_ADMIN_5 | CMD_RCON_OK)
 cmd:arace(playerid, params[])
 {
-	if (EndingKartRound == 0)
+	if(EndingKartRound == 0)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Гонка уже начата!");
 	}

@@ -10,8 +10,8 @@ DialogResponse:Dlg_InviteInput(playerid, response, listitem, inputtext[])
 
 	Dialog_Sanitize(inputtext);
 
-	
-	
+
+
 	if(response)
 	{
 		// a nickname: the column is VARCHAR(32), a name is up to MAX_PLAYER_NAME characters
@@ -22,25 +22,44 @@ DialogResponse:Dlg_InviteInput(playerid, response, listitem, inputtext[])
 
 		Acc_SetStr(PlayerInfo[playerid][pName], "drugs_type", inputtext); // audit mysql
 		strmid (PlayerInfo[playerid][pDrugsType], inputtext, 0, strlen(inputtext), 255);
-		format(string,256,"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Этот аккаунт зарегистрирован\n\nЛогин: %s\nВведите пароль:\n______________________________________", PlayerInfo[playerid][pName]);
+		format(
+			string,
+			256,
+			"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Этот аккаунт зарегистрирован\n\nЛогин: %s\nВведите пароль:\n______________________________________",
+			PlayerInfo[playerid][pName]
+		);
 		Dialog_Open(playerid, Dialog:Dlg_AuthLogin,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Авторизация",string,"Войти","Отмена");
 		return 1;
 	}
 	else
 	{
-		format(string,256,"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Этот аккаунт зарегистрирован\n\nЛогин: %s\nВведите пароль:\n______________________________________", PlayerInfo[playerid][pName]);
+		format(
+			string,
+			256,
+			"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Этот аккаунт зарегистрирован\n\nЛогин: %s\nВведите пароль:\n______________________________________",
+			PlayerInfo[playerid][pName]
+		);
 		Dialog_Open(playerid, Dialog:Dlg_AuthLogin,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Авторизация",string,"Войти","Отмена");
 		return 1;
 	}
 
 }
+
 
 DialogResponse:Dlg_JobHireInfo(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		useguns[playerid] = 1;
-		Dialog_Open(playerid, Dialog:Dlg_JobHireMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Устройство на работу","- Водитель автобуса ((1 лвл))\n- Механик (( 2 лвл ))\n- Продавец хотдогов (( 3 лвл ))\n- Таксист (( 2 лвл ))\n- Развозчик продуктов (( 4 лвл ))\n- Тренер (( 5 лвл ))\n- Прораб (( 5 лвл ))\n- Инкассатор (( 3 лвл ))\n- Водитель мусоровоза (( 1 лвл ))", "Устроиться", "Выход");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_JobHireMenu,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"Устройство на работу",
+			"- Водитель автобуса ((1 лвл))\n- Механик (( 2 лвл ))\n- Продавец хотдогов (( 3 лвл ))\n- Таксист (( 2 лвл ))\n- Развозчик продуктов (( 4 лвл ))\n- Тренер (( 5 лвл ))\n- Прораб (( 5 лвл ))\n- Инкассатор (( 3 лвл ))\n- Водитель мусоровоза (( 1 лвл ))",
+			"Устроиться",
+			"Выход"
+		);
 		return 1;
 	}
 	else
@@ -49,6 +68,7 @@ DialogResponse:Dlg_JobHireInfo(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_FactionInvite(playerid, response, listitem, inputtext[])
 {
@@ -63,6 +83,7 @@ DialogResponse:Dlg_FactionInvite(playerid, response, listitem, inputtext[])
 		SetPlayerInterior(playerid,5);
 		ShowMenuForPlayer(ChoseSkin,playerid);
 		new rand = random(sizeof(gInviteSpawns));
+
 		SetPlayerPos(playerid, gInviteSpawns[rand][0], gInviteSpawns[rand][1], gInviteSpawns[rand][2]); // Warp the player
 		SetPlayerFacingAngle(playerid, gInviteSpawns[rand][3]);
 		SetPlayerCameraPos(playerid,gInviteSpawns[rand][0] + 3, gInviteSpawns[rand][1], gInviteSpawns[rand][2]);
@@ -74,6 +95,7 @@ DialogResponse:Dlg_FactionInvite(playerid, response, listitem, inputtext[])
 		SelectCharPlace[playerid] = 1;
 		PlayerInfo[playerid][pModel] = InviteSkin[playerid];
 		new skin =2 + random(100);
+
 		SetPlayerVirtualWorld(playerid,skin);
 		OnPlayerUpdateRL(playerid);
 		return 1;
@@ -86,6 +108,7 @@ DialogResponse:Dlg_FactionInvite(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_JobHireMenu(playerid, response, listitem, inputtext[])
 {
@@ -202,9 +225,17 @@ static const g_gps_bases[][E_GPS_POINT] =
 
 DialogResponse:Dlg_FactionBases(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GpsMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "GPS", "[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS", "Выбрать", "Отмена");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GpsMenu,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"GPS",
+			"[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS",
+			"Выбрать",
+			"Отмена"
+		);
 
 		return 1;
 	}

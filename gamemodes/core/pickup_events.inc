@@ -10,6 +10,7 @@ hook OnPlayerPickUpDynamicPickup@0(playerid, pickupid)
 	if(pickupid == cargoJobPickup)
 	{
 		static rabotadialog[2148];
+
 		format(rabotadialog,sizeof(rabotadialog), "%s%s%s%s%s%s%s%s%s%s%s%s",
 			rabotaMSG[0],rabotaMSG[1],rabotaMSG[2],rabotaMSG[3],rabotaMSG[4],rabotaMSG[5],rabotaMSG[6],rabotaMSG[7],rabotaMSG[8],rabotaMSG[9],rabotaMSG[10],rabotaMSG[11]);
 		Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Информация о работе", rabotadialog, "Ок", "");
@@ -40,6 +41,7 @@ hook OnPlayerPickUpDynamicPickup@1(playerid, pickupid)
 	else if(pickupid == deliveryJobPickup)
 	{
 		static dil[2148];
+
 		format(dil,sizeof(dil), "%s%s%s%s%s%s%s%s%s%s%s",
 			dilMSG[0],dilMSG[1],dilMSG[2],dilMSG[3],dilMSG[4],dilMSG[5],dilMSG[6],dilMSG[7],dilMSG[8],dilMSG[9],dilMSG[10]);
 		Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Работа: Развозчик материалов", dil, "Ок", "");
@@ -122,11 +124,20 @@ hook OnPlayerPickUpDynamicPickup@3(playerid, pickupid)
 		}
 		if(PlayerInfo[playerid][pCarModel] != 462)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_CarSaleA,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Покупка машины"," Вы уже имеете автомобиль, при покупке новой, старая машина будет заменена.\n Продолжить покупку?","Да","Нет");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_CarSaleA,
+				DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+				"Покупка машины",
+				" Вы уже имеете автомобиль, при покупке новой, старая машина будет заменена.\n Продолжить покупку?",
+				"Да",
+				"Нет"
+			);
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
 		world[playerid] = random(50);
 		new mashina;
+
 		mashina = CreateVehicle(400,-1655.9785,1209.4010,20.9879,227.2012,1,1, 120);
 		PutPlayerInVehicle(playerid, mashina, 0);
 		TogglePlayerControllable(playerid, false);
@@ -151,11 +162,20 @@ hook OnPlayerPickUpDynamicPickup@3(playerid, pickupid)
 		}
 		if(PlayerInfo[playerid][pCarModel] != 462)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_CarSaleB,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Покупка машины"," Вы уже имеете автомобиль, при покупке новой, старая машина будет заменена.\n Продолжить покупку?","Да","Нет");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_CarSaleB,
+				DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+				"Покупка машины",
+				" Вы уже имеете автомобиль, при покупке новой, старая машина будет заменена.\n Продолжить покупку?",
+				"Да",
+				"Нет"
+			);
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
 		world1[playerid] = random(50);
 		new mashina;
+
 		mashina = CreateVehicle(419,-1655.9785,1209.4010,20.9879,227.2012,1,1, 120);
 		PutPlayerInVehicle(playerid, mashina, 0);
 		TogglePlayerControllable(playerid, false);
@@ -179,11 +199,20 @@ hook OnPlayerPickUpDynamicPickup@3(playerid, pickupid)
 		}
 		if(PlayerInfo[playerid][pCarModel] != 462)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_CarSaleC,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Покупка машины"," Вы уже имеете автомобиль, при покупке новой, старая машина будет заменена.\n Продолжить покупку?","Да","Нет");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_CarSaleC,
+				DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+				"Покупка машины",
+				" Вы уже имеете автомобиль, при покупке новой, старая машина будет заменена.\n Продолжить покупку?",
+				"Да",
+				"Нет"
+			);
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
 		world2[playerid] = random(50);
 		new mashina;
+
 		mashina = CreateVehicle(402,-1655.9785,1209.4010,20.9879,227.2012,1,1, 120);
 		PutPlayerInVehicle(playerid, mashina, 0);
 		TogglePlayerControllable(playerid, false);
@@ -248,7 +277,7 @@ hook OnPlayerPickUpDynamicPickup@3(playerid, pickupid)
 	}
 	else if(pickupid == hitpick)
 	{
-		if (PlayerInfo[playerid][pMember] == 23)
+		if(PlayerInfo[playerid][pMember] == 23)
 		{
 			GivePlayerWeapon(playerid, WEAPON:24, 35);
 			GivePlayerWeapon(playerid, WEAPON:31, 150);
@@ -447,7 +476,7 @@ static bool:g_pick_port_ready;
 
 static PickPort_Add(pickupid, interior, Float:x, Float:y, Float:z, Float:angle, virtual_world, cop_only, free_jail, const gametext[])
 {
-	if (g_pick_port_count >= sizeof g_pick_port)
+	if(g_pick_port_count >= sizeof g_pick_port)
 	{
 		return 0;
 	}
@@ -522,34 +551,42 @@ stock PickPort_Init()
 // true when the pickup is a door of the table (the hook is finished then)
 stock PickPort_Use(playerid, pickupid)
 {
-	if (!g_pick_port_ready)
+	if(!g_pick_port_ready)
 	{
 		g_pick_port_ready = true;
 		PickPort_Init();
 	}
 
-	for (new i = 0; i < g_pick_port_count; i++)
+	for(new i = 0; i < g_pick_port_count; i++)
 	{
-		if (g_pick_port[i][ppPickup] != pickupid)
+		if(g_pick_port[i][ppPickup] != pickupid)
 		{
 			continue;
 		}
 
-		if (g_pick_port[i][ppCopOnly] && !(IsAArm(playerid) || IsACop(playerid) || IsAMayor(playerid) || jailKeys[playerid] == 1))
+		if(g_pick_port[i][ppCopOnly] && !(IsAArm(playerid) || IsACop(playerid) || IsAMayor(playerid) || jailKeys[playerid] == 1))
 		{
 			SendClientMessage(playerid, COLOR_WHITE, "Дверь заперта!");
 
 			return true;
 		}
 
-		Player_Teleport(playerid, g_pick_port[i][ppInterior], g_pick_port[i][ppX], g_pick_port[i][ppY], g_pick_port[i][ppZ], g_pick_port[i][ppAngle], g_pick_port[i][ppWorld]);
+		Player_Teleport(
+			playerid,
+			g_pick_port[i][ppInterior],
+			g_pick_port[i][ppX],
+			g_pick_port[i][ppY],
+			g_pick_port[i][ppZ],
+			g_pick_port[i][ppAngle],
+			g_pick_port[i][ppWorld]
+		);
 
-		if (g_pick_port[i][ppFreeJail])
+		if(g_pick_port[i][ppFreeJail])
 		{
 			jailKeys[playerid] = 0;
 		}
 
-		if (g_pick_port[i][ppGameText][0] != EOS)
+		if(g_pick_port[i][ppGameText][0] != EOS)
 		{
 			GameTextForPlayer(playerid, g_pick_port[i][ppGameText], 2000, 1);
 		}
@@ -563,7 +600,7 @@ stock PickPort_Use(playerid, pickupid)
 // Pickup_Interiors
 hook OnPlayerPickUpDynamicPickup@6(playerid, pickupid)
 {
-	if (PickPort_Use(playerid, pickupid))
+	if(PickPort_Use(playerid, pickupid))
 	{
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
@@ -612,7 +649,7 @@ static const g_armoury[4][E_ARMOURY] =
 // The stock of each armoury lives in its own variable
 static Armoury_Stock(index)
 {
-	switch (index)
+	switch(index)
 	{
 		case 0: return fbimats;
 		case 1: return lspdmatbi;
@@ -625,7 +662,7 @@ static Armoury_Stock(index)
 
 static Armoury_TakeStock(index)
 {
-	switch (index)
+	switch(index)
 	{
 		case 0: fbimats -= 100;
 		case 1: lspdmatbi -= 100;
@@ -639,7 +676,7 @@ static Armoury_Take(playerid, index)
 {
 	new faction = g_armoury[index][arFaction];
 
-	if (PlayerInfo[playerid][pLeader] != faction && PlayerInfo[playerid][pMember] != faction)
+	if(PlayerInfo[playerid][pLeader] != faction && PlayerInfo[playerid][pMember] != faction)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, g_armoury[index][arNotMember]);
 
@@ -649,14 +686,14 @@ static Armoury_Take(playerid, index)
 	// the FBI keeps its own timer, the three police departments share one
 	new bool:waiting = index == 0 ? PlayerInfo[playerid][pFbiGunTime] > 0 : PlayerInfo[playerid][pLspdGunTime] > 0;
 
-	if (waiting)
+	if(waiting)
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Вы недавно брали оружие, подождите до 30 секунд");
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
 
-	if (Armoury_Stock(index) <= 0)
+	if(Armoury_Stock(index) <= 0)
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "На складе нет материалов!");
 
@@ -666,7 +703,7 @@ static Armoury_Take(playerid, index)
 	GivePlayerWeapon(playerid, WEAPON:g_armoury[index][arWeapon1], g_armoury[index][arAmmo1]);
 	GivePlayerWeapon(playerid, WEAPON:g_armoury[index][arWeapon2], g_armoury[index][arAmmo2]);
 
-	if (g_armoury[index][arWeapon3] != 0)
+	if(g_armoury[index][arWeapon3] != 0)
 	{
 		GivePlayerWeapon(playerid, WEAPON:g_armoury[index][arWeapon3], g_armoury[index][arAmmo3]);
 	}
@@ -676,7 +713,7 @@ static Armoury_Take(playerid, index)
 	PlayerInfo[playerid][pHP] = 100;
 	Armoury_TakeStock(index);
 
-	if (index == 0)
+	if(index == 0)
 	{
 		PlayerInfo[playerid][pFbiGunTime] = 60;
 	}
@@ -693,28 +730,28 @@ static Armoury_Take(playerid, index)
 // Gang material stores: kind 0 = zone 51, kind 1 = aircraft carrier
 static Pick_GangMats(playerid, kind)
 {
-	if (!IsAGang(playerid))
+	if(!IsAGang(playerid))
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Вы не бандит!");
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
 
-	if ((kind == 0 ? armmatbi : armmatsf) <= 0)
+	if((kind == 0 ? armmatbi : armmatsf) <= 0)
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "На складе нет материалов!");
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
 
-	if (PlayerInfo[playerid][pMats] > 1000)
+	if(PlayerInfo[playerid][pMats] > 1000)
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Нельзя унести больше");
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
 
-	if (kind == 0)
+	if(kind == 0)
 	{
 		SendClientMessage(playerid, COLOR_BLUE, "Вы взяли 50 материалов со склада зоны 51!");
 		armmatbi -= 50;
@@ -746,21 +783,21 @@ static Pick_Mushroom(playerid)
 // End of the construction work day at the cash desk
 static Pick_JobCash(playerid)
 {
-	if (Works[playerid] == false)
+	if(Works[playerid] == false)
 	{
 		SendClientMessage(playerid, 0xFFFFFFFF, "Вы еще не устроились!");
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
 
-	if (JobAmmount[playerid] == 0)
+	if(JobAmmount[playerid] == 0)
 	{
 		SendClientMessage(playerid, 0xFFFFFFFF, "Ты еще ничего не заработал!");
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
 
-	if (ProrabID[playerid] != INVALID_PLAYER_ID)
+	if(ProrabID[playerid] != INVALID_PLAYER_ID)
 	{
 		SendClientMessage(playerid, COLOR_RED, "Вы работаете на прораба, просите зарплату у него");
 
@@ -780,31 +817,32 @@ static Pick_JobCash(playerid)
 	return 1;
 }
 
+
 hook OnPlayerPickUpDynamicPickup@7(playerid, pickupid)
 {
-	if (pickupid == lvpdpic[4])
+	if(pickupid == lvpdpic[4])
 	{
 		Dialog_Open(playerid, Dialog:Dlg_DoorEnterA, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Вход", "Куда Вы хотите войти?", "Склад", "На крышу");
 	}
-	else if (pickupid == lvpdpic[6])
+	else if(pickupid == lvpdpic[6])
 	{
 		Dialog_Open(playerid, Dialog:Dlg_DoorEnterB, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Вход", "Куда Вы хотите войти?", "Склад", "Вниз");
 	}
-	else if (pickupid >= chekmatlva[0] && pickupid <= chekmatlva[9])
+	else if(pickupid >= chekmatlva[0] && pickupid <= chekmatlva[9])
 	{
 		return Pick_GangMats(playerid, 0);
 	}
-	else if (pickupid >= chekmats[0] && pickupid <= chekmats[2])
+	else if(pickupid >= chekmats[0] && pickupid <= chekmats[2])
 	{
 		return Pick_GangMats(playerid, 1);
 	}
-	else if (pickupid >= grib[0] && pickupid <= grib[52])
+	else if(pickupid >= grib[0] && pickupid <= grib[52])
 	{
 		return Pick_Mushroom(playerid);
 	}
-	else if (pickupid >= serdce[0] && pickupid <= serdce[4])
+	else if(pickupid >= serdce[0] && pickupid <= serdce[4])
 	{
-		if (PlayerInfo[playerid][pLevel] == 1)
+		if(PlayerInfo[playerid][pLevel] == 1)
 		{
 			SetPlayerHealth(playerid, 100);
 			PlayerInfo[playerid][pHP] = 100;
@@ -814,19 +852,19 @@ hook OnPlayerPickUpDynamicPickup@7(playerid, pickupid)
 			SendClientMessage(playerid, COLOR_RED, "Только для новичков! (1 лвл)");
 		}
 	}
-	else if (pickupid == cashs)
+	else if(pickupid == cashs)
 	{
 		return Pick_JobCash(playerid);
 	}
-	else if (pickupid == clothes)
+	else if(pickupid == clothes)
 	{
 		Dialog_Open(playerid, Dialog:Dlg_DressingRoomB, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Раздевалка", "Выберите одежду", "Форма", "Обычная");
 	}
 	else
 	{
-		for (new i; i < sizeof buygunzakon; i++)
+		for(new i; i < sizeof buygunzakon; i++)
 		{
-			if (pickupid == buygunzakon[i])
+			if(pickupid == buygunzakon[i])
 			{
 				return Armoury_Take(playerid, i);
 			}
@@ -872,7 +910,7 @@ static Skinshop_Warp(playerid)
 // Always stops the pickup chain, like the old code
 static Skinshop_Enter(playerid, sex)
 {
-	if (PlayerInfo[playerid][pSex] != sex)
+	if(PlayerInfo[playerid][pSex] != sex)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "Вы ошиблись кабинкой");
 
@@ -881,7 +919,7 @@ static Skinshop_Enter(playerid, sex)
 
 	new shop_type = sex - 1;
 
-	if (PlayerInfo[playerid][pMember] == 0)
+	if(PlayerInfo[playerid][pMember] == 0)
 	{
 		OldSkin[playerid] = GetPlayerSkin(playerid);
 		ShowMenuForPlayer(skinShopMenu[g_skinshop[shop_type][ssMenu]], playerid);
@@ -893,7 +931,7 @@ static Skinshop_Enter(playerid, sex)
 		CharPrice[playerid] = g_skinshop[shop_type][ssPrice];
 		SetPlayerVirtualWorld(playerid, 2 + random(100));
 
-		if (g_skinshop[shop_type][ssSound] != 0)
+		if(g_skinshop[shop_type][ssSound] != 0)
 		{
 			PlayerPlaySound(playerid, g_skinshop[shop_type][ssSound], 0.0, 0.0, 0.0);
 		}
@@ -910,7 +948,7 @@ static Skinshop_Enter(playerid, sex)
 
 	new member = PlayerInfo[playerid][pMember];
 
-	if (member < 1 || member >= sizeof g_faction_skin)
+	if(member < 1 || member >= sizeof g_faction_skin)
 	{
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
@@ -927,7 +965,7 @@ static Skinshop_Enter(playerid, sex)
 // Pickup_Shops
 hook OnPlayerPickUpDynamicPickup@8(playerid, pickupid)
 {
-	if (pickupid == skinshop[0] || pickupid == skinshop[2])
+	if(pickupid == skinshop[0] || pickupid == skinshop[2])
 	{
 		return Skinshop_Enter(playerid, 1);
 	}
@@ -935,40 +973,41 @@ hook OnPlayerPickUpDynamicPickup@8(playerid, pickupid)
 	return 1;
 }
 
+
 hook OnPlayerPickUpDynamicPickup@9(playerid, pickupid)
 {
-	if (pickupid == skinshop[1] || pickupid == skinshop[3])
+	if(pickupid == skinshop[1] || pickupid == skinshop[3])
 	{
 		return Skinshop_Enter(playerid, 2);
 	}
-	else if (pickupid == marexit)
+	else if(pickupid == marexit)
 	{
 		Player_Teleport(playerid, 0, 1480.8832, -1769.0471, 18.7958, 0.3133);
 		Cp_Clear(playerid);
 		PicCP[playerid] = 0;
 		CP[playerid] = 0;
 	}
-	else if (pickupid == marenter[1])
+	else if(pickupid == marenter[1])
 	{
 		Player_Teleport(playerid, 0, 1411.3784, -1789.9296, 14.5647, 94.6852);
 		Cp_Clear(playerid);
 		CP[playerid] = 0;
 	}
-	else if (pickupid == marenter[2])
+	else if(pickupid == marenter[2])
 	{
 		Player_Teleport(playerid, 3, 366.4958, 193.5977, 1008.3828, 91.0948);
 		Cp_Set(playerid, 359.8466, 184.7337, 1008.3828, 1.5);
 		PicCP[playerid] = 2;
 	}
-	else if (pickupid == marenter[0])
+	else if(pickupid == marenter[0])
 	{
 		Player_Teleport(playerid, 3, 385.9440, 173.6978, 1008.3828, 88.1044);
 		Cp_Set(playerid, 359.8466, 184.7337, 1008.3828, 1.5);
 		PicCP[playerid] = 2;
 	}
-	else if (pickupid == bankpic[1]) // the bank exit leads to SF when the player came in from there
+	else if(pickupid == bankpic[1]) // the bank exit leads to SF when the player came in from there
 	{
-		if (ebanksf[playerid] == 1)
+		if(ebanksf[playerid] == 1)
 		{
 			Player_Teleport(playerid, 0, -2169.2756, 251.8620, 35.3314, 267.6245);
 			ebanksf[playerid] = 0;
@@ -978,28 +1017,28 @@ hook OnPlayerPickUpDynamicPickup@9(playerid, pickupid)
 
 		Player_Teleport(playerid, 0, 1414.14, -1702.78, 13.5395, 209.7472);
 	}
-	else if (pickupid == banksf)
+	else if(pickupid == banksf)
 	{
 		ebanksf[playerid] = 1;
 		Player_Teleport(playerid, 0, 2307.6462, -15.7474, 26.7496, 281.2246);
 	}
-	else if (pickupid == gunarm[0])
+	else if(pickupid == gunarm[0])
 	{
-		if (PlayerInfo[playerid][pMember] != 19)
+		if(PlayerInfo[playerid][pMember] != 19)
 		{
 			SendClientMessage(playerid, COLOR_WHITE, "Вы не солдат Зоны 51!");
 
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
 
-		if (PlayerInfo[playerid][pArea51GunTime] > 0)
+		if(PlayerInfo[playerid][pArea51GunTime] > 0)
 		{
 			SendClientMessage(playerid, COLOR_GRAD1, "Вы недавно брали оружие, подождите до 30 секунд");
 
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
 
-		if (armmatbi <= 0)
+		if(armmatbi <= 0)
 		{
 			SendClientMessage(playerid, COLOR_GRAD1, "На складе нет оружия!");
 
@@ -1098,6 +1137,7 @@ hook OnPlayerPickUpDynamicPickup@12(playerid, pickupid)
 
 	new newcar = GetPlayerVehicleID(playerid);
 	new nearveh = GetNearestVehicle(playerid);
+
 	// GetNearestVehicle() returns -1 when there is no vehicle around; only the material vans have a loading pickup
 	if(nearveh >= mater[0] && nearveh - mater[0] < sizeof(mater) && pickupid == avtopick[nearveh])
 	{

@@ -6,29 +6,29 @@
 
 cmd:free(playerid, params[])
 {
-	if (PlayerInfo[playerid][pMember] != 7 || PlayerInfo[playerid][pRank] != 2)
+	if(PlayerInfo[playerid][pMember] != 7 || PlayerInfo[playerid][pRank] != 2)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не адвокат!");
 	}
 
 	extract params -> new player:targetid, price; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /free [id] [цена]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (PlayerInfo[targetid][pJailed] != 1)
+	if(PlayerInfo[targetid][pJailed] != 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Человек не в тюрьме!");
 	}
 
-	if (price < 100 || price > 50000)
+	if(price < 100 || price > 50000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Цена не может быть меньше 100 и больше 50000!");
 	}
@@ -47,9 +47,10 @@ cmd:free(playerid, params[])
 	return 1;
 }
 
+
 cmd:take(playerid, params[])
 {
-	if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4))
+	if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете использовать данную команду!");
 	}
@@ -80,24 +81,24 @@ static Use_Witness(playerid)
 {
 	new asker = MarryWitnessOffer[playerid];
 
-	if (asker >= USE_NO_OFFER)
+	if(asker >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не предлагали быть свидетелем!");
 	}
 
-	if (!Use_Valid(asker))
+	if(!Use_Valid(asker))
 	{
 		MarryWitnessOffer[playerid] = USE_NO_OFFER;
 
 		return 1;
 	}
 
-	if (!ProxDetectorS(10.0, playerid, asker))
+	if(!ProxDetectorS(10.0, playerid, asker))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок, который просил, чтобы вы были свидетелем не рядом с вами !");
 	}
 
-	
+
 
 	SendClientMessage(playerid, 0x6495EDFF, "Вы приняли предложение  %s's быть свидетелем на свадьбе", PlayerInfo[asker][pName]);
 	SendClientMessage(asker, 0x6495EDFF, "%s согласился быть вашим свидетелем на свадьбе.", PlayerInfo[playerid][pName]);
@@ -111,19 +112,19 @@ static Use_Debt(playerid)
 {
 	new owner = racketOffer[playerid];
 
-	if (owner >= USE_NO_OFFER)
+	if(owner >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал крышу");
 	}
 
-	if (!Use_Valid(owner))
+	if(!Use_Valid(owner))
 	{
 		racketOffer[playerid] = USE_NO_OFFER;
 
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок, предложивший крышу, вышел");
 	}
 
-	
+
 
 	SendClientMessage(playerid, 0x6495EDFF, "Вы приняли крышу от %s'a ", PlayerInfo[owner][pName]);
 	SendClientMessage(owner, 0x6495EDFF, "[ОК] %s согласился", PlayerInfo[playerid][pName]);
@@ -138,46 +139,46 @@ static Use_Marriage(playerid)
 {
 	new proposer = ProposeOffer[playerid];
 
-	if (proposer >= USE_NO_OFFER)
+	if(proposer >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал!");
 	}
 
-	if (!PlayerToPoint(10.0, playerid, -1988.6638, 1117.8837, 54.4726))
+	if(!PlayerToPoint(10.0, playerid, -1988.6638, 1117.8837, 54.4726))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не у церкви в Сан-Фиерро!");
 	}
 
-	if (!Use_Valid(proposer))
+	if(!Use_Valid(proposer))
 	{
 		ProposeOffer[playerid] = USE_NO_OFFER;
 
 		return SendClientMessage(playerid, COLOR_GREY, "Жених/Невеста не рядом с Вам!");
 	}
 
-	if (!ProxDetectorS(10.0, playerid, proposer))
+	if(!ProxDetectorS(10.0, playerid, proposer))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Жених/Невеста не рядом с Вам!");
 	}
 
 	new witness = MarryWitness[proposer];
 
-	if (witness >= USE_NO_OFFER)
+	if(witness >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У него/неё нет свидетеля!");
 	}
 
-	if (!Use_Valid(witness) || !ProxDetectorS(12.0, proposer, witness))
+	if(!Use_Valid(witness) || !ProxDetectorS(12.0, proposer, witness))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нет рядом свидетелей!");
 	}
 
-	if (PlayerInfo[proposer][pCash] < 100000)
+	if(PlayerInfo[proposer][pCash] < 100000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У жениха/невесты не хватает денег на свадьбу!");
 	}
 
-	
+
 
 	SendClientMessage(playerid, 0x6495EDFF, "Вы приняли предложение от %s's", PlayerInfo[proposer][pName]);
 	SendClientMessage(proposer, 0x6495EDFF, "%s приняла Ваш запрос быть Вашей Женой.", PlayerInfo[playerid][pName]);
@@ -197,12 +198,12 @@ static Use_Marriage(playerid)
 // Accept a service call (taxi, medic, police, mechanic): tell both sides, optionally mark the caller on the map.
 static Use_AcceptCall(playerid, &caller, const toDriver[], const toCaller[], bool:checkpoint)
 {
-	if (caller >= USE_NO_OFFER)
+	if(caller >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нет Вызовов");
 	}
 
-	if (!Use_Valid(caller))
+	if(!Use_Valid(caller))
 	{
 		caller = USE_NO_OFFER;
 
@@ -212,7 +213,7 @@ static Use_AcceptCall(playerid, &caller, const toDriver[], const toCaller[], boo
 	SendClientMessage(playerid, 0x6495EDFF, toDriver, PlayerInfo[caller][pName]);
 	SendClientMessage(caller, COLOR_GREEN, toCaller, PlayerInfo[playerid][pName]);
 
-	if (checkpoint)
+	if(checkpoint)
 	{
 		new Float:x, Float:y, Float:z;
 
@@ -227,12 +228,12 @@ static Use_AcceptCall(playerid, &caller, const toDriver[], const toCaller[], boo
 
 static Use_Taxi(playerid)
 {
-	if (TransportDuty[playerid] != 1)
+	if(TransportDuty[playerid] != 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не таксист!");
 	}
 
-	if (TaxiCallTime[playerid] > 0)
+	if(TaxiCallTime[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы уже приняли вызов!");
 	}
@@ -244,12 +245,12 @@ static Use_Medic(playerid)
 {
 	new faction = PlayerInfo[playerid][pLeader] != 0 ? PlayerInfo[playerid][pLeader] : PlayerInfo[playerid][pMember];
 
-	if (faction != 4 && faction != 22 && PlayerInfo[playerid][pMember] != 4 && PlayerInfo[playerid][pMember] != 22)
+	if(faction != 4 && faction != 22 && PlayerInfo[playerid][pMember] != 4 && PlayerInfo[playerid][pMember] != 22)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не медик!");
 	}
 
-	if (MedicCallTime[playerid] > 0)
+	if(MedicCallTime[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы уже приняли вызов!");
 	}
@@ -259,12 +260,12 @@ static Use_Medic(playerid)
 
 static Use_Police(playerid)
 {
-	if (!IsACop(playerid))
+	if(!IsACop(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не полицейский!");
 	}
 
-	if (PoliceCallTime[playerid] > 0)
+	if(PoliceCallTime[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы уже приняли вызов!");
 	}
@@ -274,12 +275,12 @@ static Use_Police(playerid)
 
 static Use_Mechanic(playerid)
 {
-	if (PlayerInfo[playerid][pJob] != 2)
+	if(PlayerInfo[playerid][pJob] != 2)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не механик!");
 	}
 
-	if (MechanicCallTime[playerid] > 0)
+	if(MechanicCallTime[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы уже приняли вызов!");
 	}
@@ -291,12 +292,12 @@ static Use_Ticket(playerid)
 {
 	new officer = TicketOffer[playerid];
 
-	if (officer >= USE_NO_OFFER)
+	if(officer >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не выписывали штраф!");
 	}
 
-	if (!Use_Valid(officer))
+	if(!Use_Valid(officer))
 	{
 		TicketOffer[playerid] = USE_NO_OFFER;
 		TicketMoney[playerid] = 0;
@@ -304,17 +305,17 @@ static Use_Ticket(playerid)
 		return 1;
 	}
 
-	if (!ProxDetectorS(5.0, playerid, officer))
+	if(!ProxDetectorS(5.0, playerid, officer))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Полицейский не рядом с вами!");
 	}
 
-	if (TicketMoney[playerid] < 0 || PlayerInfo[playerid][pCash] < TicketMoney[playerid])
+	if(TicketMoney[playerid] < 0 || PlayerInfo[playerid][pCash] < TicketMoney[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас не хватает денег!");
 	}
 
-	
+
 
 	SendClientMessage(playerid, COLOR_BLUE, "Вы оплатили штраф в размере %i вирт офицеру %s.", TicketMoney[playerid], PlayerInfo[officer][pName]);
 	SendClientMessage(officer, COLOR_BLUE, "%s оплатил штраф в размере %i вирт.", PlayerInfo[playerid][pName], TicketMoney[playerid]);
@@ -329,39 +330,53 @@ static Use_Drugs(playerid)
 {
 	new dealer = DrugOffer[playerid];
 
-	if (dealer >= USE_NO_OFFER)
+	if(dealer >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал купить наркотики!");
 	}
 
-	if (!Use_Valid(dealer))
+	if(!Use_Valid(dealer))
 	{
 		DrugOffer[playerid] = USE_NO_OFFER;
 
 		return SendClientMessage(playerid, COLOR_GREY, "Продавец вышел");
 	}
 
-	if (PlayerInfo[playerid][pCash] < DrugPrice[playerid])
+	if(PlayerInfo[playerid][pCash] < DrugPrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег!");
 	}
 
-	if (PlayerInfo[playerid][pDrugs] >= 7)
+	if(PlayerInfo[playerid][pDrugs] >= 7)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У Вас и так достаточно наркотиков!");
 	}
 
-	if (DrugGram[playerid] < 1 || PlayerInfo[dealer][pDrugs] < DrugGram[playerid])
+	if(DrugGram[playerid] < 1 || PlayerInfo[dealer][pDrugs] < DrugGram[playerid])
 	{
 		DrugOffer[playerid] = USE_NO_OFFER;
 
 		return SendClientMessage(playerid, COLOR_GREY, "У продавца уже нет столько наркотиков!");
 	}
 
-	
 
-	SendClientMessage(playerid, 0x6495EDFF, "Вы купили %i грамм наркотиков за %i вирт у %s.", DrugGram[playerid], DrugPrice[playerid], PlayerInfo[dealer][pName]);
-	SendClientMessage(dealer, 0x6495EDFF, "%s купил у вас %i грамм наркотиков за %i вирт", PlayerInfo[playerid][pName], DrugGram[playerid], DrugPrice[playerid]);
+
+	SendClientMessage(
+		playerid,
+		0x6495EDFF,
+		"Вы купили %i грамм наркотиков за %i вирт у %s.",
+		DrugGram[playerid],
+		DrugPrice[playerid],
+		PlayerInfo[dealer][pName]
+	);
+	SendClientMessage(
+		dealer,
+		0x6495EDFF,
+		"%s купил у вас %i грамм наркотиков за %i вирт",
+		PlayerInfo[playerid][pName],
+		DrugGram[playerid],
+		DrugPrice[playerid]
+	);
 	Cash_Add(playerid, -(DrugPrice[playerid]));
 	Cash_Add(dealer, DrugPrice[playerid]);
 	PlayerInfo[playerid][pDrugs] += DrugGram[playerid];
@@ -375,29 +390,29 @@ static Use_Car(playerid)
 {
 	new seller = CarOffer[playerid];
 
-	if (seller >= USE_NO_OFFER)
+	if(seller >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал купить машину!");
 	}
 
-	if (!Use_Valid(seller) || !ProxDetectorS(8.0, playerid, seller))
+	if(!Use_Valid(seller) || !ProxDetectorS(8.0, playerid, seller))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок слишком далеко от вас!");
 	}
 
-	if (PlayerInfo[seller][pHouseKey] == NO_HOUSE || GetVehicleModel(caridhouse[seller]) == 462)
+	if(PlayerInfo[seller][pHouseKey] == NO_HOUSE || GetVehicleModel(caridhouse[seller]) == 462)
 	{
 		CarOffer[playerid] = USE_NO_OFFER;
 
 		return SendClientMessage(playerid, COLOR_GREY, "У продавца уже нет машины!");
 	}
 
-	if (PlayerInfo[playerid][pHouseKey] == NO_HOUSE)
+	if(PlayerInfo[playerid][pHouseKey] == NO_HOUSE)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Для покупки машины нужен дом!");
 	}
 
-	if (PlayerInfo[playerid][pCash] < CarPrice[playerid])
+	if(PlayerInfo[playerid][pCash] < CarPrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег на руках!");
 	}
@@ -422,36 +437,36 @@ static Use_House(playerid)
 {
 	new seller = HouseOffer[playerid];
 
-	if (seller >= USE_NO_OFFER)
+	if(seller >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал купить дом!");
 	}
 
-	if (!Use_Valid(seller) || !ProxDetectorS(8.0, playerid, seller))
+	if(!Use_Valid(seller) || !ProxDetectorS(8.0, playerid, seller))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок слишком далеко от вас!");
 	}
 
 	new house = PlayerInfo[seller][pHouseKey];
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		HouseOffer[playerid] = USE_NO_OFFER;
 
 		return SendClientMessage(playerid, COLOR_GREY, "У продавца уже нет дома!");
 	}
 
-	if (PlayerInfo[playerid][pHouseKey] != NO_HOUSE)
+	if(PlayerInfo[playerid][pHouseKey] != NO_HOUSE)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас уже есть дом!");
 	}
 
-	if (PlayerInfo[playerid][pCash] < HousePrice[playerid])
+	if(PlayerInfo[playerid][pCash] < HousePrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег на руках!");
 	}
 
-	
+
 
 	PlayerInfo[playerid][pHouseKey] = house;
 	PlayerInfo[seller][pHouseKey] = NO_HOUSE;
@@ -485,30 +500,30 @@ static Use_Live(playerid, studio)
 {
 	new reporter;
 
-	switch (studio)
+	switch(studio)
 	{
 		case 0: reporter = LiveOffer[playerid];
 		case 1: reporter = LiveOfferls[playerid];
 		default: reporter = LiveOfferlv[playerid];
 	}
 
-	if (reporter >= USE_NO_OFFER)
+	if(reporter >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал дать интервью!");
 	}
 
-	if (!Use_Valid(reporter))
+	if(!Use_Valid(reporter))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Репортёр вышел");
 	}
 
-	if (!ProxDetectorS(5.0, playerid, reporter))
+	if(!ProxDetectorS(5.0, playerid, reporter))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы далеко от репортёра!");
 	}
 
 	SendClientMessage(reporter, COLOR_WHITE, "Введите: /live чтобы закончить интервью");
-	if (Live_Partner(reporter, studio) != INVALID_PLAYER_ID || Live_Partner(playerid, studio) != INVALID_PLAYER_ID)
+	if(Live_Partner(reporter, studio) != INVALID_PLAYER_ID || Live_Partner(playerid, studio) != INVALID_PLAYER_ID)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Эфир уже занят!");
 	}
@@ -518,7 +533,7 @@ static Use_Live(playerid, studio)
 	g_live_partner[playerid][studio] = reporter;
 	g_live_partner[reporter][studio] = playerid;
 
-	switch (studio)
+	switch(studio)
 	{
 		case 0: LiveOffer[playerid] = USE_NO_OFFER;
 		case 1: LiveOfferls[playerid] = USE_NO_OFFER;
@@ -532,36 +547,36 @@ static Use_Refill(playerid)
 {
 	new mechanic = RefillOffer[playerid];
 
-	if (mechanic >= USE_NO_OFFER)
+	if(mechanic >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не предлагали заправиться!");
 	}
 
-	if (!Use_Valid(mechanic))
+	if(!Use_Valid(mechanic))
 	{
 		RefillOffer[playerid] = USE_NO_OFFER;
 
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pCash] < RefillPrice[playerid])
+	if(PlayerInfo[playerid][pCash] < RefillPrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не достаточно денег!");
 	}
 
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (vehicleid == 0 || GetVehicleModel(vehicleid) == 481 || GetVehicleModel(vehicleid) == 509 || GetVehicleModel(vehicleid) == 510)
+	if(vehicleid == 0 || GetVehicleModel(vehicleid) == 481 || GetVehicleModel(vehicleid) == 509 || GetVehicleModel(vehicleid) == 510)
 	{
 		return SendClientMessage(playerid, COLOR_YELLOW, ".: Error: You are not in a vehicle or this vehicle does not need fuel :.");
 	}
 
-	if (Fuell[vehicleid] >= 100)
+	if(Fuell[vehicleid] >= 100)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Ваш бак полон");
 	}
 
-	
+
 
 	SendClientMessage(playerid, 0x6495EDFF, "Механик %s заправил вашу машину на 100 литров за %i вирт.", PlayerInfo[mechanic][pName], RefillPrice[playerid]);
 	SendClientMessage(mechanic, 0x6495EDFF, "Вы заправили машину  %s за %i вирт.", PlayerInfo[playerid][pName], RefillPrice[playerid]);
@@ -579,25 +594,25 @@ static Use_Zone(playerid)
 {
 	new seller = ZoneOffer[playerid];
 
-	if (seller >= USE_NO_OFFER)
+	if(seller >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал территорию!");
 	}
 
-	if (!Use_Valid(seller))
+	if(!Use_Valid(seller))
 	{
 		ZoneOffer[playerid] = USE_NO_OFFER;
 
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pCash] < ZonePrice[playerid])
+	if(PlayerInfo[playerid][pCash] < ZonePrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас недостаточно денег!");
 	}
 
 	// only a gang member can take over a zone (a civilian would set its owner to faction 0), and the seller must still speak for the faction that offered it
-	if (!IsAGang(playerid) || PlayerInfo[seller][pMember] != sellzone[playerid])
+	if(!IsAGang(playerid) || PlayerInfo[seller][pMember] != sellzone[playerid])
 	{
 		ZoneOffer[playerid] = USE_NO_OFFER;
 
@@ -606,9 +621,9 @@ static Use_Zone(playerid)
 
 	new zone = -1;
 
-	for (new i; i < sizeof(GZInfo); i++)
+	for(new i; i < sizeof(GZInfo); i++)
 	{
-		if (Player_InRect(playerid, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3]))
+		if(Player_InRect(playerid, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3]))
 		{
 			zone = i;
 
@@ -616,7 +631,7 @@ static Use_Zone(playerid)
 		}
 	}
 
-	if (zone == -1 || GZInfo[zone][gOwnerFaction] != sellzone[playerid])
+	if(zone == -1 || GZInfo[zone][gOwnerFaction] != sellzone[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Вам не предлагали купить эту территорию");
 	}
@@ -627,7 +642,7 @@ static Use_Zone(playerid)
 	GangZoneShowForAll(GZInfo[zone][gID], GetGangZoneColor(zone));
 	SaveGZ();
 
-	
+
 
 	SendClientMessage(playerid, 0x6495EDFF, "Вы купили территорию у %s за %i вирт.", PlayerInfo[seller][pName], ZonePrice[playerid]);
 	SendClientMessage(seller, 0x6495EDFF, "Вы продали территорию %s за %i вирт.", PlayerInfo[playerid][pName], ZonePrice[playerid]);
@@ -643,29 +658,29 @@ static Use_Hotdog(playerid)
 {
 	new seller = HotdogOffer[playerid];
 
-	if (seller >= USE_NO_OFFER)
+	if(seller >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал ХотДог!");
 	}
 
-	if (!Use_Valid(seller))
+	if(!Use_Valid(seller))
 	{
 		HotdogOffer[playerid] = USE_NO_OFFER;
 
 		return 1;
 	}
 
-	if (!ProxDetectorS(8.0, playerid, seller))
+	if(!ProxDetectorS(8.0, playerid, seller))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Продавец слишком далеко от вас!");
 	}
 
-	if (PlayerInfo[playerid][pCash] < HotdogPrice[playerid])
+	if(PlayerInfo[playerid][pCash] < HotdogPrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас недостаточно денег!");
 	}
 
-	
+
 
 	SetPlayerHealth(playerid, 100.0);
 	PlayerInfo[playerid][pHP] += 10;
@@ -685,12 +700,12 @@ static Use_Free(playerid)
 {
 	new lawyer = FreeOffer[playerid];
 
-	if (lawyer >= USE_NO_OFFER)
+	if(lawyer >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам никто не предлагал услуги адвоката!");
 	}
 
-	if (!Use_Valid(lawyer))
+	if(!Use_Valid(lawyer))
 	{
 		FreeOffer[playerid] = USE_NO_OFFER;
 
@@ -699,11 +714,11 @@ static Use_Free(playerid)
 
 	new price = FreePrice[playerid];
 
-	switch (SposobOffer[playerid])
+	switch(SposobOffer[playerid])
 	{
 		case 0:
 		{
-			if (PlayerInfo[playerid][pCash] < price)
+			if(PlayerInfo[playerid][pCash] < price)
 			{
 				return SendClientMessage(playerid, COLOR_GREY, "У вас недостаточно денег!");
 			}
@@ -713,7 +728,7 @@ static Use_Free(playerid)
 
 		case 1:
 		{
-			if (PlayerInfo[playerid][pBank] < price)
+			if(PlayerInfo[playerid][pBank] < price)
 			{
 				return SendClientMessage(playerid, COLOR_GREY, "У вас недостаточно денег!");
 			}
@@ -724,7 +739,7 @@ static Use_Free(playerid)
 		default: return 1;
 	}
 
-	
+
 
 	SendClientMessage(playerid, 0x6495EDFF, "Вы приняли услуги адвоката %s за %i вирт.", PlayerInfo[lawyer][pName], price);
 	SendClientMessage(lawyer, 0x6495EDFF, " Вы выпустили %s из тюрьмы за %i вирт.", PlayerInfo[playerid][pName], price);
@@ -750,29 +765,29 @@ static Use_Repair(playerid)
 {
 	new mechanic = RepairOffer[playerid];
 
-	if (mechanic >= USE_NO_OFFER)
+	if(mechanic >= USE_NO_OFFER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не предлагали чинить машину!");
 	}
 
-	if (!Use_Valid(mechanic))
+	if(!Use_Valid(mechanic))
 	{
 		RepairOffer[playerid] = USE_NO_OFFER;
 
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pCash] < RepairPrice[playerid])
+	if(PlayerInfo[playerid][pCash] < RepairPrice[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас не хватает денег!");
 	}
 
-	if (!IsPlayerInAnyVehicle(playerid))
+	if(!IsPlayerInAnyVehicle(playerid))
 	{
 		return 1;
 	}
 
-	
+
 
 	RepairCar[playerid] = GetPlayerVehicleID(playerid);
 	SetVehicleHealth(RepairCar[playerid], 1000.0);
@@ -786,9 +801,10 @@ static Use_Repair(playerid)
 	return 1;
 }
 
+
 cmd:use(playerid, params[])
 {
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: /use [name]");
 	}
@@ -799,25 +815,25 @@ cmd:use(playerid, params[])
 
 	strmid(item, params, 0, space == -1 ? strlen(params) : space, sizeof item);
 
-	if (!strcmp(item, "witness", true)) return Use_Witness(playerid);
-	if (!strcmp(item, "debt", true)) return Use_Debt(playerid);
-	if (!strcmp(item, "marriage", true)) return Use_Marriage(playerid);
-	if (!strcmp(item, "taxi", true)) return Use_Taxi(playerid);
-	if (!strcmp(item, "ticket", true)) return Use_Ticket(playerid);
-	if (!strcmp(item, "drugs", true)) return Use_Drugs(playerid);
-	if (!strcmp(item, "car", true)) return Use_Car(playerid);
-	if (!strcmp(item, "house", true)) return Use_House(playerid);
-	if (!strcmp(item, "medic", true)) return Use_Medic(playerid);
-	if (!strcmp(item, "police", true)) return Use_Police(playerid);
-	if (!strcmp(item, "mechanic", true)) return Use_Mechanic(playerid);
-	if (!strcmp(item, "livesf", true)) return Use_Live(playerid, 0);
-	if (!strcmp(item, "livels", true)) return Use_Live(playerid, 1);
-	if (!strcmp(item, "livelv", true)) return Use_Live(playerid, 2);
-	if (!strcmp(item, "refill", true)) return Use_Refill(playerid);
-	if (!strcmp(item, "zone", true)) return Use_Zone(playerid);
-	if (!strcmp(item, "hotdog", true)) return Use_Hotdog(playerid);
-	if (!strcmp(item, "free", true)) return Use_Free(playerid);
-	if (!strcmp(item, "repair", true)) return Use_Repair(playerid);
+	if(!strcmp(item, "witness", true)) return Use_Witness(playerid);
+	if(!strcmp(item, "debt", true)) return Use_Debt(playerid);
+	if(!strcmp(item, "marriage", true)) return Use_Marriage(playerid);
+	if(!strcmp(item, "taxi", true)) return Use_Taxi(playerid);
+	if(!strcmp(item, "ticket", true)) return Use_Ticket(playerid);
+	if(!strcmp(item, "drugs", true)) return Use_Drugs(playerid);
+	if(!strcmp(item, "car", true)) return Use_Car(playerid);
+	if(!strcmp(item, "house", true)) return Use_House(playerid);
+	if(!strcmp(item, "medic", true)) return Use_Medic(playerid);
+	if(!strcmp(item, "police", true)) return Use_Police(playerid);
+	if(!strcmp(item, "mechanic", true)) return Use_Mechanic(playerid);
+	if(!strcmp(item, "livesf", true)) return Use_Live(playerid, 0);
+	if(!strcmp(item, "livels", true)) return Use_Live(playerid, 1);
+	if(!strcmp(item, "livelv", true)) return Use_Live(playerid, 2);
+	if(!strcmp(item, "refill", true)) return Use_Refill(playerid);
+	if(!strcmp(item, "zone", true)) return Use_Zone(playerid);
+	if(!strcmp(item, "hotdog", true)) return Use_Hotdog(playerid);
+	if(!strcmp(item, "free", true)) return Use_Free(playerid);
+	if(!strcmp(item, "repair", true)) return Use_Repair(playerid);
 
 	return 1;
 }
@@ -833,7 +849,7 @@ cmd:use(playerid, params[])
 
 static Showroom_World(playerid, group)
 {
-	switch (group)
+	switch(group)
 	{
 		case 0: return world[playerid];
 		case 1: return world1[playerid];
@@ -842,9 +858,10 @@ static Showroom_World(playerid, group)
 	return world2[playerid];
 }
 
+
 cmd:nextcar(playerid, params[])
 {
-	if (!IsPlayerInRangeOfPoint(playerid, 30.0, SHOWROOM_X, SHOWROOM_Y, SHOWROOM_Z))
+	if(!IsPlayerInRangeOfPoint(playerid, 30.0, SHOWROOM_X, SHOWROOM_Y, SHOWROOM_Z))
 	{
 		return 1;
 	}
@@ -854,9 +871,9 @@ cmd:nextcar(playerid, params[])
 		model = GetVehicleModel(oldVehicle),
 		slot = -1;
 
-	for (new i; i < sizeof g_showroom; i++)
+	for(new i; i < sizeof g_showroom; i++)
 	{
-		if (g_showroom[i][0] == model)
+		if(g_showroom[i][0] == model)
 		{
 			slot = i;
 
@@ -864,7 +881,7 @@ cmd:nextcar(playerid, params[])
 		}
 	}
 
-	if (slot == -1)
+	if(slot == -1)
 	{
 		return 1;
 	}

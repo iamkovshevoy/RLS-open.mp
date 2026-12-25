@@ -10,13 +10,16 @@ public LoadGZ()
 	print("LoadGZ");
 #endif
 	new bool:stored[sizeof(GZInfo)];
+
 	if(g_sql != MYSQL_INVALID_HANDLE)
 	{
 		new Cache:result = mysql_query(g_sql, "SELECT `id`, `x1`, `y1`, `x2`, `y2`, `faction` FROM `"GZ_TABLE"` ORDER BY `id`", true);
 		new rows = cache_num_rows();
+
 		for(new r = 0; r < rows; r++)
 		{
 			new row = -1;
+
 			cache_get_value_name_int(r, "id", row);
 			if(row < 0 || row >= sizeof(GZInfo)) continue;
 			cache_get_value_name_float(r, "x1", GZInfo[row][gCoords][0]);
@@ -43,8 +46,10 @@ public LoadGZ()
 		ZoneOnBattle[i] = 0;
 		GZSafeTime[i] = 0;
 	}
+
 	return 1;
 }
+
 
 public SaveGZ()
 {
@@ -53,14 +58,17 @@ public SaveGZ()
 #endif
 	if(g_sql == MYSQL_INVALID_HANDLE) return 0;
 	new query[256];
+
 	for(new i = 0; i < sizeof(GZInfo); i++)
 	{
 		mysql_format(g_sql, query, sizeof(query), "REPLACE INTO `"GZ_TABLE"` (`id`, `x1`, `y1`, `x2`, `y2`, `faction`) VALUES (%i, %f, %f, %f, %f, %i)",
 			i, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3], GZInfo[i][gOwnerFaction]);
 		mysql_tquery(g_sql, query);
 	}
+
 	return 1;
 }
+
 
 public MafiaZone_BattleCheck()
 {
@@ -90,6 +98,7 @@ public MafiaZone_BattleCheck()
 				if(Player_InRect(x,328.755706, 2412.644531, 448.755706, 2564.644531))
 				{
 					new factionm;
+
 					if(PlayerInfo[x][pLeader] !=0) {factionm = PlayerInfo[x][pLeader];}
 					else { factionm = PlayerInfo[x][pMember];}
 					if(factionm >= 0 && factionm < sizeof(OnmZONE[]))
@@ -99,6 +108,7 @@ public MafiaZone_BattleCheck()
 				}
 			}
 			new asd;
+
 			for(new x =0;x<sizeof(OnmZONE[]);x++)
 			{
 				if(OnmZONE[i][x] > 0 && IsInAllowedM(x)) asd ++;
@@ -110,6 +120,7 @@ public MafiaZone_BattleCheck()
 					if(OnmZONE[i][x] > 0)
 					{
 						new zx,zl;
+
 						zx = x;
 						zl = i;
 						if(MZInfo[i][mFrakVlad] == x)
@@ -160,9 +171,11 @@ public MafiaZone_BattleCheck()
 	}
 }
 
+
 public GangZone_BattleCheck()
 {
 	new string[256];
+
 	for(new i =0;i<sizeof(GZInfo);i++)
 	{
 		if(ZoneOnBattle[i] == 1 && GZSafeTime[i] == 0)
@@ -181,6 +194,7 @@ public GangZone_BattleCheck()
 				if(Player_InRect(x,GZInfo[i][gCoords][0], GZInfo[i][gCoords][1],GZInfo[i][gCoords][2],GZInfo[i][gCoords][3])&&IsInAllowed(x))
 				{
 					new faction;
+
 					if(PlayerInfo[x][pLeader] !=0) {faction = PlayerInfo[x][pLeader];}
 					else { faction = PlayerInfo[x][pMember];}
 					if(faction >= 0 && faction < sizeof(OnZONE[]))
@@ -190,6 +204,7 @@ public GangZone_BattleCheck()
 				}
 			}
 			new asd;
+
 			for(new x =0;x<sizeof(OnZONE[]);x++)
 			{
 				if(OnZONE[i][x] > 0 && IsInAllowedF(x)) asd ++;
@@ -201,6 +216,7 @@ public GangZone_BattleCheck()
 					if(OnZONE[i][x] > 0)
 					{
 						new zx,zl;
+
 						zx = x;
 						zl = i;
 						if(GZInfo[i][gOwnerFaction] == x) {format(string,sizeof(string),"Банда %s отстояла свою территорию",GetGangName(zx)); SendGangMessage(COLOR_GREEN,string);}
@@ -229,14 +245,17 @@ public GangZone_BattleCheck()
 	}
 }
 
+
 stock IsInAllowed(playerid)
 {
 	for(new i =0;i<sizeof(allowedfactions);i++)
 	{
 		if(PlayerInfo[playerid][pMember] == allowedfactions[i]&&PlayerInfo[playerid][pRank] >= 7) return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsInAllowedM(mnumbers)
 {
@@ -244,8 +263,10 @@ stock IsInAllowedM(mnumbers)
 	{
 		if(mnumbers == allowedmfactions[i]) return 1;
 	}
+
 	return 0;
 }
+
 
 public Player_InRect(playerid,Float:min_x,Float:min_y,Float:max_x,Float:max_y)
 {
@@ -253,8 +274,10 @@ public Player_InRect(playerid,Float:min_x,Float:min_y,Float:max_x,Float:max_y)
 	print("Player_InRect");
 #endif
 	new Float:xxp,Float:yyp,Float:zzp;
+
 	GetPlayerPos(playerid, xxp, yyp, zzp);
 	if((xxp <= max_x && xxp >= min_x) && (yyp <= max_y && yyp >= min_y)) return 1;
+
 	return 0;
 }
 
@@ -262,6 +285,7 @@ public Player_InRect(playerid,Float:min_x,Float:min_y,Float:max_x,Float:max_y)
 stock GetGangZoneColor(gangzonex)
 {
 	new zx;
+
 	switch(GZInfo[gangzonex][gOwnerFaction])
 	{
 		case 12: zx =0xD200FF99;
@@ -271,12 +295,15 @@ stock GetGangZoneColor(gangzonex)
 		case 18: zx = 0x0076AEAA;
 		default: zx = 0xFEFEFEFF;
 	}
+
 	return zx;
 }
+
 
 stock GangZone_ColorOf(fnumber)
 {
 	new zx;
+
 	switch(fnumber)
 	{
 		case 12: zx =0xD200FF99;
@@ -286,8 +313,10 @@ stock GangZone_ColorOf(fnumber)
 		case 18: zx = 0x0076AEAA;
 		default: zx = 0xFEFEFEFF;
 	}
+
 	return zx;
 }
+
 
 stock IsInAllowedF(fnumbers)
 {
@@ -295,12 +324,15 @@ stock IsInAllowedF(fnumbers)
 	{
 		if(fnumbers == allowedfactions[i]) return 1;
 	}
+
 	return 0;
 }
+
 
 stock GetGangName(fnumbwer)
 {
 	new string[256];
+
 	switch(fnumbwer)
 	{
 		case 15: format(string,sizeof(string),"Groove Street");
@@ -309,17 +341,21 @@ stock GetGangName(fnumbwer)
 		case 18: format(string,sizeof(string),"The Rifa");
 		case 13: format(string,sizeof(string),"Los Santos Vagos");
 	}
+
 	return string;
 }
+
 
 stock GetMafiaName(fnumbwer)
 {
 	new string[256];
+
 	switch(fnumbwer)
 	{
 		case 6: format(string,sizeof(string),"Yakuza");
 		case 14: format(string,sizeof(string),"Russian Mafia");
 		case 5: format(string,sizeof(string),"LCN");
 	}
+
 	return string;
 }

@@ -10,9 +10,9 @@ DialogResponse:Dlg_HouseExit(playerid, response, listitem, inputtext[])
 	{
 		for(new i = 0; i < sizeof(HouseInfo); i++)
 		{
-			if (PlayerToPoint(3, playerid,HouseInfo[i][hExitX], HouseInfo[i][hExitY], HouseInfo[i][hExitZ]))
+			if(PlayerToPoint(3, playerid,HouseInfo[i][hExitX], HouseInfo[i][hExitY], HouseInfo[i][hExitZ]))
 			{
-				if (GetPlayerVirtualWorld(playerid) == i+50)
+				if(GetPlayerVirtualWorld(playerid) == i+50)
 				{
 					SetPlayerInterior(playerid,0);
 					SetPlayerVirtualWorld(playerid,0);
@@ -33,6 +33,7 @@ DialogResponse:Dlg_HouseExit(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_DoorEnterA(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -47,6 +48,7 @@ DialogResponse:Dlg_DoorEnterA(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_DoorEnterB(playerid, response, listitem, inputtext[])
 {
@@ -63,6 +65,7 @@ DialogResponse:Dlg_DoorEnterB(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_RentTransfer(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -72,13 +75,16 @@ DialogResponse:Dlg_RentTransfer(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bouse = PlayerInfo[playerid][pWorkshopKey];
+
 		if(!strlen(inputtext))// если оставляет пустую строку, выводим ему опять окно
 		{
 			format(string,sizeof(string), "        Введите сумму    ");
 			Dialog_Open(playerid, Dialog:Dlg_RentTransfer,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Перевод на счёт аренды",string,"Ок","Отмена");
 		}
 		new moneys;
+
 		moneys = strval(inputtext);
+
 		if(moneys < 1 || moneys > 50000)
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Минимальная сумма перевода - 1, максимальная - 100000!");
@@ -100,10 +106,12 @@ DialogResponse:Dlg_RentTransfer(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_HouseInfo(playerid, response, listitem, inputtext[])
 {
 	new house = PlayerInfo[playerid][pHouseKey];
-	if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+	if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 	if(response)
 	{
 		if(listitem == 0)
@@ -125,7 +133,15 @@ DialogResponse:Dlg_HouseInfo(playerid, response, listitem, inputtext[])
 		}
 		else if(listitem == 1)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_PropertySale,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Продажа имущества","Внимание! Вы собираетесь продать Квартиру\n\nПродать Квартиру?","Да","Нет");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_PropertySale,
+				DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+				"Продажа имущества",
+				"Внимание! Вы собираетесь продать Квартиру\n\nПродать Квартиру?",
+				"Да",
+				"Нет"
+			);
 		}
 		else if(listitem == 6)
 		{
@@ -138,12 +154,14 @@ DialogResponse:Dlg_HouseInfo(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildFinished(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		new house = PlayerInfo[playerid][pHouseKey];
-		if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+		if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 		if(HouseInfo[house][hCondition] < 3) return SendClientMessage(playerid, COLOR_WHITE, "Постройка еще не завершена!");
 		if(HouseInfo[house][hStyle] <=0) return SendClientMessage(playerid, COLOR_WHITE, "Постройка не начиналась!");
 		SetPlayerInterior(playerid,0);
@@ -238,11 +256,13 @@ DialogResponse:Dlg_BuildFinished(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_PropertySale(playerid, response, listitem, inputtext[])
 {
 
 	new house = PlayerInfo[playerid][pHouseKey];
-	if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+	if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 	if(response)
 	{
 		for(new h = 0; h < sizeof(HouseInfo); h++)
@@ -255,7 +275,7 @@ DialogResponse:Dlg_PropertySale(playerid, response, listitem, inputtext[])
 			HouseInfo[house][hStyle] = 0;
 			HouseInfo[house][hCondition] = 0;
 			DestroyVehicle(caridhouse[playerid]);
-			
+
 			strmid(HouseInfo[house][hOwner], "The State", 0, strlen("The State"), 255);
 			Cash_Add(playerid, HouseInfo[house][hValue]);
 			new refund = House_RefundTakings(playerid, house);
@@ -284,6 +304,7 @@ DialogResponse:Dlg_PropertySale(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_DressingRoomB(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -291,7 +312,7 @@ DialogResponse:Dlg_DressingRoomB(playerid, response, listitem, inputtext[])
 		if(Works[playerid] == true) return SendClientMessage(playerid,COLOR_GRAD1,"Вы уже устроились");
 		Works[playerid] = true; JobAmmount[playerid] = 0; JobCP[playerid] = 1;
 
-		if (PlayerInfo[playerid][pJob] == 30)
+		if(PlayerInfo[playerid][pJob] == 30)
 		{
 			SetPlayerSkin(playerid, 27);
 			SendClientMessage(playerid, COLOR_LIGHTBLUE, "Вы прораб. Давайте контракты на работу грузчикам");
@@ -303,6 +324,7 @@ DialogResponse:Dlg_DressingRoomB(playerid, response, listitem, inputtext[])
 
 			Cp_Set(playerid,2230.3528,-2286.1353,14.3751,1.5);
 			new skin = random(2);
+
 			if(skin == 1)
 				SetPlayerSkin(playerid,260);
 			else
@@ -331,6 +353,7 @@ DialogResponse:Dlg_DressingRoomB(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_HouseBuildInterior(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -357,6 +380,7 @@ DialogResponse:Dlg_HouseBuildInterior(playerid, response, listitem, inputtext[])
 
 	return 1;
 }
+
 
 DialogResponse:Dlg_HouseBuyInterior(playerid, response, listitem, inputtext[])
 {
@@ -385,9 +409,10 @@ DialogResponse:Dlg_HouseBuyInterior(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStyleWood(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 0);
 	}
@@ -395,9 +420,10 @@ DialogResponse:Dlg_BuildStyleWood(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStyleMarble(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 1);
 	}
@@ -405,9 +431,10 @@ DialogResponse:Dlg_BuildStyleMarble(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStylePalace(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 2);
 	}
@@ -415,9 +442,10 @@ DialogResponse:Dlg_BuildStylePalace(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStylePlain(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 3);
 	}
@@ -425,9 +453,10 @@ DialogResponse:Dlg_BuildStylePlain(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStylePlainWood(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 4);
 	}
@@ -435,9 +464,10 @@ DialogResponse:Dlg_BuildStylePlainWood(playerid, response, listitem, inputtext[]
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStylePlain2(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 5);
 	}
@@ -445,9 +475,10 @@ DialogResponse:Dlg_BuildStylePlain2(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStyleRedWood(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 6);
 	}
@@ -458,7 +489,7 @@ DialogResponse:Dlg_BuildStyleRedWood(playerid, response, listitem, inputtext[])
 // audit mdialog: dialog handlers moved out of OnDialogResponse (dialog N -> Dlg_N)
 DialogResponse:Dlg_BuildStylePlain3(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 7);
 	}
@@ -466,9 +497,10 @@ DialogResponse:Dlg_BuildStylePlain3(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuildStylePoor(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_OrderStyle(playerid, inputtext, 8);
 	}
@@ -476,9 +508,10 @@ DialogResponse:Dlg_BuildStylePoor(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStyleWood(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 0);
 	}
@@ -486,9 +519,10 @@ DialogResponse:Dlg_BuyStyleWood(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStyleMarble(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 1);
 	}
@@ -496,9 +530,10 @@ DialogResponse:Dlg_BuyStyleMarble(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStylePalace(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 2);
 	}
@@ -506,9 +541,10 @@ DialogResponse:Dlg_BuyStylePalace(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStylePlain(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 3);
 	}
@@ -516,9 +552,10 @@ DialogResponse:Dlg_BuyStylePlain(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStylePlainWood(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 4);
 	}
@@ -526,9 +563,10 @@ DialogResponse:Dlg_BuyStylePlainWood(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStylePlain2(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 5);
 	}
@@ -536,9 +574,10 @@ DialogResponse:Dlg_BuyStylePlain2(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStyleRedWood(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 6);
 	}
@@ -546,9 +585,10 @@ DialogResponse:Dlg_BuyStyleRedWood(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStylePlain3(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 7);
 	}
@@ -556,9 +596,10 @@ DialogResponse:Dlg_BuyStylePlain3(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BuyStylePoor(playerid, response, listitem, inputtext[])
 {
-	if (response)
+	if(response)
 	{
 		House_ApplyInterior(playerid, inputtext, 8);
 	}
@@ -566,13 +607,14 @@ DialogResponse:Dlg_BuyStylePoor(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_DoorEnterC(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		for(new i = 0; i < sizeof(BizzInfo); i++)
 		{
-			if (PlayerToPoint(3, playerid,BizzInfo[i][bEntranceX], BizzInfo[i][bEntranceY], BizzInfo[i][bEntranceZ]))
+			if(PlayerToPoint(3, playerid,BizzInfo[i][bEntranceX], BizzInfo[i][bEntranceY], BizzInfo[i][bEntranceZ]))
 			{
 				if(PlayerInfo[playerid][pCash] < BizzInfo[i][bEntranceCost])
 				{
@@ -600,13 +642,14 @@ DialogResponse:Dlg_DoorEnterC(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_HouseOccupied(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		for(new i = 0; i < sizeof(HouseInfo); i++)
 		{
-			if (PlayerToPoint(3, playerid,HouseInfo[i][hEntranceX], HouseInfo[i][hEntranceY], HouseInfo[i][hEntranceZ]))
+			if(PlayerToPoint(3, playerid,HouseInfo[i][hEntranceX], HouseInfo[i][hEntranceY], HouseInfo[i][hEntranceZ]))
 			{
 				if(PlayerInfo[playerid][pHouseKey] == i || HouseInfo[i][hLock] == 0)
 				{
@@ -633,16 +676,18 @@ DialogResponse:Dlg_HouseOccupied(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_FlatForSale(playerid, response, listitem, inputtext[])
 {
-	
+
 
 	if(response)
 	{
 		if(IsPlayerConnected(playerid))
 		{
-			
+
 			new Float:oldposx, Float:oldposy, Float:oldposz;
+
 			GetPlayerPos(playerid, oldposx, oldposy, oldposz);
 			for(new h = 0; h < sizeof(HouseInfo); h++)
 			{
@@ -659,7 +704,7 @@ DialogResponse:Dlg_FlatForSale(playerid, response, listitem, inputtext[])
 					HouseInfo[h][hOwned] = 1;
 					HouseInfo[h][hHealth] = 0;
 					HouseInfo[h][hTakings] = HOUSE_START_TAKINGS;
-					
+
 					strmid(HouseInfo[h][hOwner], PlayerInfo[playerid][pName], 0, strlen(PlayerInfo[playerid][pName]), 255);
 					Cash_Add(playerid, -(HouseInfo[h][hValue]));
 					SetPlayerInterior(playerid,HouseInfo[h][hInt]);
@@ -679,7 +724,8 @@ DialogResponse:Dlg_FlatForSale(playerid, response, listitem, inputtext[])
 					}
 					OnPropUpdate();
 					new house = PlayerInfo[playerid][pHouseKey];
-					if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+					if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 					caridhouse[playerid] = CreateVehicle(PlayerInfo[playerid][pCarModel], HouseInfo[house][hCarX], HouseInfo[house][hCarY], HouseInfo[house][hCarZ], HouseInfo[house][hCarAngle], PlayerInfo[playerid][pCarColor], HouseInfo[house][hVehicleColor2],3600);
 					LockCar(caridhouse[playerid]);
 					createdcar ++;
@@ -697,6 +743,7 @@ DialogResponse:Dlg_FlatForSale(playerid, response, listitem, inputtext[])
 
 	return 1;
 }
+
 
 DialogResponse:Dlg_ColorMenu(playerid, response, listitem, inputtext[])
 {

@@ -9,13 +9,14 @@
 flags:cl(CMD_ADMIN_1)
 cmd:cl(playerid, params[])
 {
-	for (new i = 0; i < 101; i++)
+	for(new i = 0; i < 101; i++)
 	{
 		SendClientMessageToAll(0x00000000, "");
 	}
 
 	return 1;
 }
+
 
 flags:payday(CMD_ADMIN_6)
 cmd:payday(playerid, params[])
@@ -26,6 +27,7 @@ cmd:payday(playerid, params[])
 	return 1;
 }
 
+
 flags:clearad(CMD_ADMIN_2)
 cmd:clearad(playerid, params[])
 {
@@ -35,10 +37,11 @@ cmd:clearad(playerid, params[])
 	return 1;
 }
 
+
 flags:clearchat(CMD_ADMIN_5)
 cmd:clearchat(playerid, params[])
 {
-	for (new i = 0; i < 96; i++)
+	for(new i = 0; i < 96; i++)
 	{
 		SendClientMessageToAll(COLOR_WHITE, "");
 	}
@@ -46,11 +49,12 @@ cmd:clearchat(playerid, params[])
 	return 1;
 }
 
+
 flags:reloadbans(CMD_ADMIN_6)
 cmd:reloadbans(playerid, params[])
 {
 	new
-		
+
 		msg[144];
 
 	SendRconCommand("reloadbans");
@@ -61,6 +65,7 @@ cmd:reloadbans(playerid, params[])
 	return 1;
 }
 
+
 flags:savehouse(CMD_ADMIN_6)
 cmd:savehouse(playerid, params[])
 {
@@ -70,6 +75,7 @@ cmd:savehouse(playerid, params[])
 
 	return 1;
 }
+
 
 flags:rest(CMD_ADMIN_6)
 cmd:rest(playerid, params[])
@@ -88,6 +94,7 @@ cmd:rest(playerid, params[])
 	return 1;
 }
 
+
 flags:saveall(CMD_ADMIN_6)
 cmd:saveall(playerid, params[])
 {
@@ -102,12 +109,13 @@ cmd:saveall(playerid, params[])
 	return 1;
 }
 
+
 flags:weather(CMD_ADMIN_3)
 cmd:weather(playerid, params[])
 {
 	extract params -> new weather; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /weather [id погоды]");
 
-	if (weather < 0 || weather > 45)
+	if(weather < 0 || weather > 45)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "ID Погоды не может быть меньше 0 и больше 45!");
 	}
@@ -119,12 +127,13 @@ cmd:weather(playerid, params[])
 	return 1;
 }
 
+
 flags:settime(CMD_ADMIN_6)
 cmd:settime(playerid, params[])
 {
 	extract params -> new hour; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /settime [час] (0-23)");
 
-	if (hour < 0 || hour > 23)
+	if(hour < 0 || hour > 23)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Час должен быть в пределах 0-23!");
 	}
@@ -143,7 +152,7 @@ cmd:settime(playerid, params[])
 flags:logi(CMD_ADMIN_6)
 cmd:logi(playerid, params[])
 {
-	if (logs == 1)
+	if(logs == 1)
 	{
 		logs = 0;
 		SendClientMessage(playerid, COLOR_REDD, "LOGS отключены!");
@@ -157,18 +166,19 @@ cmd:logi(playerid, params[])
 	return 1;
 }
 
+
 flags:aad(CMD_ADMIN_1)
 cmd:aad(playerid, params[])
 {
 	extract params -> new string:text[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /aad [сообщение]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	new
-		
+
 		msg[128];
 
 	format(msg, sizeof msg, "Администратор %s: %s", PlayerInfo[playerid][pName], text);
@@ -177,15 +187,16 @@ cmd:aad(playerid, params[])
 	return 1;
 }
 
+
 flags:gmx(CMD_ADMIN_6)
 cmd:gmx(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	for (new i = 0; i < 20; i++)
+	for(new i = 0; i < 20; i++)
 	{
 		SendClientMessage(playerid, COLOR_GREY, " ");
 	}
@@ -209,13 +220,23 @@ cmd:gmx(playerid, params[])
 	return 1;
 }
 
+
 flags:alogin(CMD_ADMIN_1)
 cmd:alogin(playerid, params[])
 {
-	Dialog_Open(playerid, Dialog:Dlg_AdminPin, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Доступ администратора", "Введите пароль от административной панели", "Ок", "Отмена");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_AdminPin,
+		DIALOG_STYLE:DIALOG_STYLE_INPUT,
+		"Доступ администратора",
+		"Введите пароль от административной панели",
+		"Ок",
+		"Отмена"
+	);
 
 	return 1;
 }
+
 
 flags:serverexit(CMD_ADMIN_6)
 cmd:serverexit(playerid, params[])
@@ -226,36 +247,46 @@ cmd:serverexit(playerid, params[])
 	return 1;
 }
 
+
 flags:ahelp(CMD_ADMIN_1)
 cmd:ahelp(playerid, params[])
 {
-	if (PlayerInfo[playerid][pLevel] < 2)
+	if(PlayerInfo[playerid][pLevel] < 2)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не уполномочены использовать эту команду!");
 	}
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	Dialog_Open(playerid, Dialog:Dlg_AdminHelp, DIALOG_STYLE:DIALOG_STYLE_LIST, "Команды администратора", "- 1 уровень админки\n- 2 уровень админки\n- 3 уровень админки\n- 4 уровень админки\n- 5 уровень админки\n- 6 уровень админки", "Выбрать", "Отмена");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_AdminHelp,
+		DIALOG_STYLE:DIALOG_STYLE_LIST,
+		"Команды администратора",
+		"- 1 уровень админки\n- 2 уровень админки\n- 3 уровень админки\n- 4 уровень админки\n- 5 уровень админки\n- 6 уровень админки",
+		"Выбрать",
+		"Отмена"
+	);
 
 	return 1;
 }
+
 
 flags:adminkey(CMD_ADMIN_2)
 cmd:adminkey(playerid, params[])
 {
 	extract params -> new string:pin[AUTH_SECRET_MAX + 1]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /adminkey [PIN, 4-32 символа]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	// audit bcrypt: the PIN is stored as a bcrypt hash and is never echoed back
-	if (!Auth_BeginSecretSet(playerid, AUTH_SECRET_PIN, pin))
+	if(!Auth_BeginSecretSet(playerid, AUTH_SECRET_PIN, pin))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "PIN не изменён.");
 	}
@@ -263,13 +294,14 @@ cmd:adminkey(playerid, params[])
 	return 1;
 }
 
+
 flags:geton(CMD_ADMIN_1)
 alias:geton("online")
 cmd:geton(playerid, params[])
 {
 	extract params -> new string:account[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GREY, "Введите: /geton [имя_аккаунта]");
 
-	if (!CMD_IsValidNick(account))
+	if(!CMD_IsValidNick(account))
 	{
 		return SendClientMessage(playerid, COLOR_RED, "Недопустимое имя аккаунта!");
 	}
@@ -279,18 +311,19 @@ cmd:geton(playerid, params[])
 	return 1;
 }
 
+
 flags:otvet(CMD_ADMIN_1)
 cmd:otvet(playerid, params[])
 {
 	extract params -> new player:targetid, string:text[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /otvet [id] [Текст]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 
-	
+
 	SendClientMessage(targetid, COLOR_YELLOW, "Вам ответил %s: %s", PlayerInfo[playerid][pName], text);
 
 	return 1;
@@ -300,7 +333,7 @@ alias:admin("a")
 flags:admin(CMD_ADMIN_1)
 cmd:admin(playerid, params[])
 {
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_GREEN, "Вводите: (/a)dmin [чат]");
 	}
@@ -310,7 +343,7 @@ cmd:admin(playerid, params[])
 		result[64],
 		text[192];
 
-	switch (PlayerInfo[playerid][pAdmin])
+	switch(PlayerInfo[playerid][pAdmin])
 	{
 		case 1: strcat(title, "{bef574}<Админ Чат> {Помощник Модератора}", sizeof title);
 		case 2: strcat(title, "{5da130}<Админ Чат> {Мл.Модератор}", sizeof title);

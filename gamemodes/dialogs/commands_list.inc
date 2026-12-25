@@ -10,6 +10,7 @@ DialogResponse:Dlg_InfoOnly(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -21,6 +22,7 @@ DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 				SendClientMessage(playerid,0x6495EDFF,"<1> /a /mute /mutelist /kick /aad /pm /cnn ");
 				SendClientMessage(playerid,0x6495EDFF,"<1> /alogin - войти в админ панель /hp /geton - последний вход");
 			}
+
 			case 1:
 			{
 				if(PlayerInfo[playerid][pAdmin] >= 2)
@@ -29,6 +31,7 @@ DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 					SendClientMessage(playerid,0x6495EDFF,"<2> /prison /unprison /adminkey - пароль к админ панели /warn /alock");
 				}
 			}
+
 			case 2:
 			{
 				if(PlayerInfo[playerid][pAdmin] >= 3)
@@ -38,6 +41,7 @@ DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 					SendClientMessage(playerid,0x6495EDFF,"<3> /uval /ram  /warehouse - проверить склады");
 				}
 			}
+
 			case 3:
 			{
 				if(PlayerInfo[playerid][pAdmin] >= 4)
@@ -46,6 +50,7 @@ DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 					SendClientMessage(playerid,0x6495EDFF,"<4> /getleader - посмотреть лидера фракции оффлайн /pgetip [ip] /spveh");
 				}
 			}
+
 			case 4:
 			{
 				if(PlayerInfo[playerid][pAdmin] >= 5)// у уровень
@@ -55,6 +60,7 @@ DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 					SendClientMessage(playerid,0x6495EDFF,"<5> /unban /arace /paint /mrace /offleader");
 				}
 			}
+
 			case 5:
 			{
 				if(PlayerInfo[playerid][pAdmin] >= 6)
@@ -63,7 +69,11 @@ DialogResponse:Dlg_AdminHelp(playerid, response, listitem, inputtext[])
 					SendClientMessage(playerid,0x6495EDFF,"<5> /sban /setskin /setstat /clearchat /balance - банки фракций");
 					SendClientMessage(playerid,0x6495EDFF,"<5> /reloadbans - перезагруз. бан лист /logi - вкл/выкл логи /vipmans /warnmans");
 					SendClientMessage(playerid,0x6495EDFF,"<5> /saveall - сохранить всё /givemoney /money /offmoney /offadmin /offip /offallip");
-					SendClientMessage(playerid,COLOR_REDD,"<Дома> /setcena - цена дома /setklass - класс /setschet - счет дома /sethousemats /setpos /setposcar");
+					SendClientMessage(
+						playerid,
+						COLOR_REDD,
+						"<Дома> /setcena - цена дома /setklass - класс /setschet - счет дома /sethousemats /setpos /setposcar"
+					);
 					SendClientMessage(playerid,COLOR_REDD,"<Дома> /edit - меню /getschet /showc /showy /showx /house");
 					SendClientMessage(playerid,0x6495EDFF,"<Маты> /setmats - склады");
 					SendClientMessage(playerid,0x6495EDFF,"<Бизы> /setbizcena  /setbizbar /setbizprod /setsbizprod /biz /sbiz /asellbiz /asellsbiz");
@@ -168,9 +178,9 @@ static const g_cmd_jobs[][E_CMD_JOB] =
 // Prints one page of the command list
 stock CmdPage_Show(playerid, page)
 {
-	for (new i = 0; i < sizeof g_cmd_lines; i++)
+	for(new i = 0; i < sizeof g_cmd_lines; i++)
 	{
-		if (g_cmd_lines[i][clPage] == page)
+		if(g_cmd_lines[i][clPage] == page)
 		{
 			SendClientMessage(playerid, g_cmd_lines[i][clColor], "%s", g_cmd_lines[i][clText]);
 		}
@@ -180,9 +190,9 @@ stock CmdPage_Show(playerid, page)
 // "Job and faction" page: the line of the player's job, then the lines of his faction
 stock Cmds_Faction(playerid)
 {
-	for (new i = 0; i < sizeof g_cmd_jobs; i++)
+	for(new i = 0; i < sizeof g_cmd_jobs; i++)
 	{
-		if (g_cmd_jobs[i][cjJob] == PlayerInfo[playerid][pJob])
+		if(g_cmd_jobs[i][cjJob] == PlayerInfo[playerid][pJob])
 		{
 			SendClientMessage(playerid, COLOR_YELLOW2, "%s", g_cmd_jobs[i][cjText]);
 
@@ -190,12 +200,12 @@ stock Cmds_Faction(playerid)
 		}
 	}
 
-	if (IsACop(playerid))
+	if(IsACop(playerid))
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> (/r)adio (/d)epartments (/m)egaphone (/su)spect /healme /arrest  /wanted /cuff  /tazer");
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /frisk /take (/gov)ernment  /ram /warehouse /ticket /tah-затащить игрока в тачку /givecopkeys");
 	}
-	else if (IsAArm(playerid))
+	else if(IsAArm(playerid))
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> (/r)adio (/d)epartments (/m)egaphone /cuff  /tazer ");
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> (/gov)ernment  /warehouse /camera /showudost /members /getgun");
@@ -204,57 +214,61 @@ stock Cmds_Faction(playerid)
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /cameraoff /camera /givebil /showbil ");
 		return 1;
 	}
-	else if (PlayerInfo[playerid][pMember] == 23)
+	else if(PlayerInfo[playerid][pMember] == 23)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /f /portable /hmask /takecontract /mystats");
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> Руководство: /hinvite /unhinvite");
 	}
-	else if (PlayerInfo[playerid][pMember] == 24)
+	else if(PlayerInfo[playerid][pMember] == 24)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /f");
 	}
-	else if (PlayerInfo[playerid][pMember] == 2)
+	else if(PlayerInfo[playerid][pMember] == 2)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /demote  /tazerall /bizlock");
 	}
-	else if (PlayerInfo[playerid][pMember] == 19)
+	else if(PlayerInfo[playerid][pMember] == 19)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /cameraoff /camera /givebil /showbil");
 	}
-	else if (PlayerInfo[playerid][pMember] == 4 || PlayerInfo[playerid][pLeader] == 4  || PlayerInfo[playerid][pMember] == 22 || PlayerInfo[playerid][pLeader] == 22)
+	else if(PlayerInfo[playerid][pMember] == 4 || PlayerInfo[playerid][pLeader] == 4  || PlayerInfo[playerid][pMember] == 22 || PlayerInfo[playerid][pLeader] == 22)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "МЧС: (/r)adio (/d)epartments /heal /gov /lomka /narkozav /sethpprice /mopen");
 	}
-	else if (PlayerInfo[playerid][pMember] == 8 || PlayerInfo[playerid][pLeader] == 8)
+	else if(PlayerInfo[playerid][pMember] == 8 || PlayerInfo[playerid][pLeader] == 8)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "Крупье: /f /dice");
 	}
-	else if (IsAMafia(playerid))
+	else if(IsAMafia(playerid))
 	{
-		SendClientMessage(playerid, COLOR_YELLOW2, "(/f)amily  /tie /takephone /untie /getweapon /bizlist /bizwar /mafiabalance /mafiawithdraw /mafiabankput  ");
+		SendClientMessage(
+			playerid,
+			COLOR_YELLOW2,
+			"(/f)amily  /tie /takephone /untie /getweapon /bizlist /bizwar /mafiabalance /mafiawithdraw /mafiabankput  "
+		);
 		SendClientMessage(playerid, COLOR_YELLOW2, "/warehouse /gag /ungag /setdebt ID /debtors");
 	}
-	else if (PlayerInfo[playerid][pMember] == 7 || PlayerInfo[playerid][pLeader] == 7)
+	else if(PlayerInfo[playerid][pMember] == 7 || PlayerInfo[playerid][pLeader] == 7)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "Мэрия: /r  /free /kazna /kaznawithdraw");
 	}
-	else if (PlayerInfo[playerid][pMember] == 9 || PlayerInfo[playerid][pLeader] == 9)
+	else if(PlayerInfo[playerid][pMember] == 9 || PlayerInfo[playerid][pLeader] == 9)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "SF NEWS: /news  /live (/f)amily /newsbank /newswithdraw \n /yes [id] /off /adgo [id] /editad [id]");
 	}
-	else if (PlayerInfo[playerid][pMember] == 20 || PlayerInfo[playerid][pLeader] == 20)
+	else if(PlayerInfo[playerid][pMember] == 20 || PlayerInfo[playerid][pLeader] == 20)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "LV NEWS: /news /live (/f)amily /newsbank /newswithdraw \n /yes [id] /off /adgo [id] /editad [id]");
 	}
-	else if (PlayerInfo[playerid][pMember] == 16 || PlayerInfo[playerid][pLeader] == 16)
+	else if(PlayerInfo[playerid][pMember] == 16 || PlayerInfo[playerid][pLeader] == 16)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "LS NEWS: /news /live (/f)amily /newsbank /newswithdraw \n /yes [id] /off /adgo [id] /editad [id]");
 	}
-	else if (PlayerInfo[playerid][pMember] == 11 || PlayerInfo[playerid][pLeader] == 11)
+	else if(PlayerInfo[playerid][pMember] == 11 || PlayerInfo[playerid][pLeader] == 11)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "Инструкторы: (/f)amily Клик меню - выдать лицензии /take /duty");
 	}
-	else if (IsAGang(playerid))
+	else if(IsAGang(playerid))
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> (/f)amily  /materialsget /selldrugs /sellzone /mask /gunlist /capture ");
 		SendClientMessage(playerid, COLOR_YELLOW2, "<> /materialsput /unloading /getmaterials /putmaterials /usekey /keys");
@@ -269,7 +283,7 @@ stock Cmds_Faction(playerid)
 // "Leader" page
 stock Cmds_Leader(playerid)
 {
-	if (PlayerInfo[playerid][pLeader] == 19)
+	if(PlayerInfo[playerid][pLeader] == 19)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2,"<> /invite /uninvite /giverank ");
 	}
@@ -277,7 +291,7 @@ stock Cmds_Leader(playerid)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2,"Шериф: /iinvite - перевод из армии");
 	}
-	if (PlayerInfo[playerid][pLeader] >= 1)
+	if(PlayerInfo[playerid][pLeader] >= 1)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW2,"<> /invite /uninvite /giverank ");
 	}
@@ -286,6 +300,7 @@ stock Cmds_Leader(playerid)
 		SendClientMessage(playerid, COLOR_GREY, "Вам еще рано сюда!");
 	}
 }
+
 
 DialogResponse:Dlg_ServerCommands(playerid, response, listitem, inputtext[])
 {
@@ -302,6 +317,7 @@ DialogResponse:Dlg_ServerCommands(playerid, response, listitem, inputtext[])
 				if(PlayerInfo[playerid][pBusinessKey] == NO_BUSINESS) return SendClientMessage(playerid, COLOR_GREY, "Вы не бизнесмен!");
 				CmdPage_Show(playerid, PlayerInfo[playerid][pBusinessKey] >= 100 ? 71 : 72);
 			}
+
 			case 9:
 			{
 				if(PlayerInfo[playerid][pWorkshopKey] == NO_WORKSHOP) return SendClientMessage(playerid, COLOR_GREY, "Вы не имеете мастерскую!");
@@ -312,6 +328,7 @@ DialogResponse:Dlg_ServerCommands(playerid, response, listitem, inputtext[])
 	else
 	{
 		new listitems[] = "{D1DBD0}[1] Команды сервера\n{FEBC41}[2] Статистика персонажа\n{D1DBD0}[3] Репорт\n{D1DBD0}[4] Правила\n{D1DBD0}[5] Настройки\n{D1DBD0}[6] Слив денег\n{D1DBD0}[7] Безопасность\n{D1DBD0}[8] Доступ к игре\n{D1DBD0}[9] Донат";
+
 		Dialog_Open(playerid, Dialog:Dlg_PersonalMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Личное меню", listitems, "Выбрать", "Отмена");
 		return 1;
 	}
@@ -417,9 +434,9 @@ DialogResponse:Dlg_CommandSearch(playerid, response, listitem, inputtext[])
 
 	if(response)
 	{
-		for (new i = 0; i < sizeof g_cmd_help; i++)
+		for(new i = 0; i < sizeof g_cmd_help; i++)
 		{
-			if (!strcmp(inputtext, g_cmd_help[i][chName], true))
+			if(!strcmp(inputtext, g_cmd_help[i][chName], true))
 			{
 				SendClientMessage(playerid, COLOR_YELLOW2, "%s", g_cmd_help[i][chText]);
 

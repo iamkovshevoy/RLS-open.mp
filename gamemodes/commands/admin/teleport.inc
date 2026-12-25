@@ -9,7 +9,7 @@ cmd:setpos(playerid, params[])
 {
 	extract params -> new house; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setpos [ Дом ]");
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
@@ -26,12 +26,13 @@ cmd:setpos(playerid, params[])
 	return 1;
 }
 
+
 flags:setposcar(CMD_ADMIN_6)
 cmd:setposcar(playerid, params[])
 {
 	extract params -> new house; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setposcar [ дом ]");
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
@@ -55,7 +56,7 @@ cmd:setposcar(playerid, params[])
 flags:reoff(CMD_ADMIN_2)
 cmd:reoff(playerid, params[])
 {
-	if (GetPlayerState(playerid) == PLAYER_STATE_SPECTATING)
+	if(GetPlayerState(playerid) == PLAYER_STATE_SPECTATING)
 	{
 		StopSpectate(playerid);
 	}
@@ -66,6 +67,7 @@ cmd:reoff(playerid, params[])
 	return 1;
 }
 
+
 flags:mark(CMD_ADMIN_1)
 cmd:mark(playerid, params[])
 {
@@ -75,10 +77,11 @@ cmd:mark(playerid, params[])
 	return 1;
 }
 
+
 flags:gotomark(CMD_ADMIN_1)
 cmd:gotomark(playerid, params[])
 {
-	if (GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 	{
 		SetVehiclePos(GetPlayerVehicleID(playerid), TeleportDest[playerid][0], TeleportDest[playerid][1], TeleportDest[playerid][2]);
 	}
@@ -93,20 +96,21 @@ cmd:gotomark(playerid, params[])
 	return 1;
 }
 
+
 flags:goto(CMD_ADMIN_2)
 alias:goto("g")
 cmd:goto(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /g(oto) [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	new tstate = _:GetPlayerState(targetid);
 
-	if (tstate != _:PLAYER_STATE_ONFOOT && tstate != _:PLAYER_STATE_DRIVER && tstate != _:PLAYER_STATE_PASSENGER)
+	if(tstate != _:PLAYER_STATE_ONFOOT && tstate != _:PLAYER_STATE_DRIVER && tstate != _:PLAYER_STATE_PASSENGER)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Игрок не вступил в игру!");
 	}
@@ -118,7 +122,7 @@ cmd:goto(playerid, params[])
 
 	GetPlayerPos(targetid, x, y, z);
 
-	if (GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+	if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 	{
 		SetVehiclePos(GetPlayerVehicleID(playerid), x, y + 4.0, z);
 	}
@@ -134,24 +138,25 @@ cmd:goto(playerid, params[])
 	return 1;
 }
 
+
 flags:gethere(CMD_ADMIN_3)
 cmd:gethere(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /gethere [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	new tstate = _:GetPlayerState(targetid);
 
-	if (tstate != _:PLAYER_STATE_ONFOOT && tstate != _:PLAYER_STATE_DRIVER && tstate != _:PLAYER_STATE_PASSENGER)
+	if(tstate != _:PLAYER_STATE_ONFOOT && tstate != _:PLAYER_STATE_DRIVER && tstate != _:PLAYER_STATE_PASSENGER)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Игрок не вступил в игру!");
 	}
 
-	if (PlayerEx[targetid][VarEx] > 1)
+	if(PlayerEx[targetid][VarEx] > 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "- Данный игрок AFK");
 	}
@@ -165,7 +170,7 @@ cmd:gethere(playerid, params[])
 
 	GetPlayerPos(playerid, x, y, z);
 
-	if (PlayerInfo[playerid][pInterior] > 0)
+	if(PlayerInfo[playerid][pInterior] > 0)
 	{
 		SetPlayerInterior(targetid, inter);
 		PlayerInfo[targetid][pInterior] = inter;
@@ -177,13 +182,13 @@ cmd:gethere(playerid, params[])
 		SetPlayerInterior(targetid, inter);
 		SetPlayerVirtualWorld(targetid, vworld);
 
-		if (z > 930.0)
+		if(z > 930.0)
 		{
 			PlayerInfo[targetid][pInterior] = inter;
 		}
 	}
 
-	if (GetPlayerState(targetid) == PLAYER_STATE_DRIVER)
+	if(GetPlayerState(targetid) == PLAYER_STATE_DRIVER)
 	{
 		SetVehiclePos(GetPlayerVehicleID(targetid), x, y + 4.0, z);
 	}
@@ -198,19 +203,29 @@ cmd:gethere(playerid, params[])
 	return 1;
 }
 
+
 flags:teleport(CMD_ADMIN_3)
 alias:teleport("tp")
 cmd:teleport(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	Dialog_Open(playerid, Dialog:Dlg_TeleportList, DIALOG_STYLE:DIALOG_STYLE_LIST, "Teleport List", "Автовокзал\nВинивуд\nЦентр СФ\nЦентр ЛВ\nFBI\nРабота грузчиков\nГетто\nАвтошкола\nЛес\nАвтовокзал-2\nМэрия\nМэрия-2\nЗона 51 КПП\nCasino Rich\nAmmo LS\nАвианосец стоянка\nСклад Армии 51\nАвтопарк\nГонки\nAdmin деревня\nАэро ЛС\nPaintBall\nВелогонки\nТюрьма Лс\nТюрьма читеров", "Выбрать", "Закрыть");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_TeleportList,
+		DIALOG_STYLE:DIALOG_STYLE_LIST,
+		"Teleport List",
+		"Автовокзал\nВинивуд\nЦентр СФ\nЦентр ЛВ\nFBI\nРабота грузчиков\nГетто\nАвтошкола\nЛес\nАвтовокзал-2\nМэрия\nМэрия-2\nЗона 51 КПП\nCasino Rich\nAmmo LS\nАвианосец стоянка\nСклад Армии 51\nАвтопарк\nГонки\nAdmin деревня\nАэро ЛС\nPaintBall\nВелогонки\nТюрьма Лс\nТюрьма читеров",
+		"Выбрать",
+		"Закрыть"
+	);
 
 	return 1;
 }
+
 
 flags:recon(CMD_ADMIN_2)
 alias:recon("re")
@@ -218,29 +233,29 @@ cmd:recon(playerid, params[])
 {
 	extract params -> new player:specid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /re(con) [id]");
 
-	if (!IsPlayerConnected(specid))
+	if(!IsPlayerConnected(specid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок не найден!");
 	}
 
-	if (specid == playerid)
+	if(specid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Нельзя наблюдать за самим собой!");
 	}
 
-	if (PlayerInfo[specid][pAdmin] >= 6)
+	if(PlayerInfo[specid][pAdmin] >= 6)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Наблюдение за администрацией запрещено!");
 	}
 
-	if (GetPlayerState(specid) == PLAYER_STATE_SPECTATING && gSpectateID[specid] != INVALID_PLAYER_ID)
+	if(GetPlayerState(specid) == PLAYER_STATE_SPECTATING && gSpectateID[specid] != INVALID_PLAYER_ID)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Админ в режиме наблюдения");
 	}
 
 	new tstate = _:GetPlayerState(specid);
 
-	if (tstate != _:PLAYER_STATE_ONFOOT && tstate != _:PLAYER_STATE_DRIVER && tstate != _:PLAYER_STATE_PASSENGER)
+	if(tstate != _:PLAYER_STATE_ONFOOT && tstate != _:PLAYER_STATE_DRIVER && tstate != _:PLAYER_STATE_PASSENGER)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Игрок не вступил в игру!");
 	}
@@ -275,12 +290,13 @@ cmd:recon(playerid, params[])
 	return 1;
 }
 
+
 flags:int(CMD_ADMIN_6)
 cmd:int(playerid, params[])
 {
 	extract params -> new num; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /int [1-135]");
 
-	if (num < 1 || num > sizeof(g_int_table))
+	if(num < 1 || num > sizeof(g_int_table))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: /int [1-135]");
 	}

@@ -25,12 +25,12 @@ stock Hit_ShowContracts(playerid)
 
 	foreach (new i : Player)
 	{
-		if (count >= HIT_LIST_ROWS)
+		if(count >= HIT_LIST_ROWS)
 		{
 			break;
 		}
 
-		if (i == playerid || gPlayerLogged[i] != 1 || !Hit_IsOpen(i))
+		if(i == playerid || gPlayerLogged[i] != 1 || !Hit_IsOpen(i))
 		{
 			continue;
 		}
@@ -44,7 +44,7 @@ stock Hit_ShowContracts(playerid)
 
 	g_hit_list_count[playerid] = count;
 
-	if (count == 0)
+	if(count == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "   Нет доступных контрактов!");
 	}
@@ -52,32 +52,33 @@ stock Hit_ShowContracts(playerid)
 	return Dialog_Open(playerid, Dialog:Dlg_ContractTake, DIALOG_STYLE:DIALOG_STYLE_LIST, "Контракты", list, "Взять", "Отмена");
 }
 
+
 DialogResponse:Dlg_ContractTake(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
-	if (listitem < 0 || listitem >= g_hit_list_count[playerid] || !IsAHit(playerid))
+	if(listitem < 0 || listitem >= g_hit_list_count[playerid] || !IsAHit(playerid))
 	{
 		return 1;
 	}
 
 	// the same rank as for "Givehit" in /portable
-	if (PlayerInfo[playerid][pRank] < 4)
+	if(PlayerInfo[playerid][pRank] < 4)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "   Брать заказы можно только с 4 ранга!");
 	}
 
-	if (GoChase[playerid] < 999)
+	if(GoChase[playerid] < 999)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "   У вас уже есть контракт! /mystats");
 	}
 
 	new target = g_hit_list[playerid][listitem];
 
-	if (!IsPlayerConnected(target) || g_acc_id[target] != g_hit_list_account[playerid][listitem] || !Hit_IsOpen(target))
+	if(!IsPlayerConnected(target) || g_acc_id[target] != g_hit_list_account[playerid][listitem] || !Hit_IsOpen(target))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "   Этот контракт уже недоступен!");
 	}
@@ -85,27 +86,36 @@ DialogResponse:Dlg_ContractTake(playerid, response, listitem, inputtext[])
 	new string[144];
 
 	Hit_Assign(playerid, target);
-	format(string, sizeof string, "* Хитман %s взял контракт на %s [%i], плата: $%i.", PlayerInfo[playerid][pName], PlayerInfo[target][pName], target, PlayerInfo[target][pBounty]);
+	format(
+		string,
+		sizeof string,
+		"* Хитман %s взял контракт на %s [%i], плата: $%i.",
+		PlayerInfo[playerid][pName],
+		PlayerInfo[target][pName],
+		target,
+		PlayerInfo[target][pBounty]
+	);
 	SendFamilyMessage(FACTION_HITMAN, COLOR_YELLOW, string);
 
 	return 1;
 }
 
+
 DialogResponse:Dlg_HitmanInvite(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
 	new targetid;
 
-	if (!Dialog_ReadTarget(playerid, inputtext, targetid))
+	if(!Dialog_ReadTarget(playerid, inputtext, targetid))
 	{
 		return 1;
 	}
 
-	if (!Hitman_CanInvite(playerid))
+	if(!Hitman_CanInvite(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не руководитель Агентства!");
 	}
@@ -113,42 +123,43 @@ DialogResponse:Dlg_HitmanInvite(playerid, response, listitem, inputtext[])
 	return Faction_Invite(playerid, targetid);
 }
 
+
 DialogResponse:Dlg_HitmanUninvite(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
 	new targetid;
 
-	if (!Dialog_ReadTarget(playerid, inputtext, targetid))
+	if(!Dialog_ReadTarget(playerid, inputtext, targetid))
 	{
 		return 1;
 	}
 
-	if (!Hitman_CanUninvite(playerid))
+	if(!Hitman_CanUninvite(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не руководитель Агентства!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (PlayerInfo[targetid][pMember] != FACTION_HITMAN)
+	if(PlayerInfo[targetid][pMember] != FACTION_HITMAN)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Этот человек не состоит в Агентстве!");
 	}
 
-	if (PlayerInfo[targetid][pLeader] >= 1)
+	if(PlayerInfo[targetid][pLeader] >= 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали ID лидера");
 	}
 
 	// the same rule as in /uninvite; the leader and the rcon admin can fire anyone
-	if (!IsPlayerAdmin(playerid) && PlayerInfo[playerid][pLeader] != FACTION_HITMAN && PlayerInfo[targetid][pRank] >= PlayerInfo[playerid][pRank])
+	if(!IsPlayerAdmin(playerid) && PlayerInfo[playerid][pLeader] != FACTION_HITMAN && PlayerInfo[targetid][pRank] >= PlayerInfo[playerid][pRank])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя уволить сотрудника равного или старшего ранга");
 	}
@@ -156,16 +167,17 @@ DialogResponse:Dlg_HitmanUninvite(playerid, response, listitem, inputtext[])
 	return Faction_Dismiss(playerid, targetid);
 }
 
+
 DialogResponse:Dlg_ContractTarget(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
 	new targetid;
 
-	if (!Dialog_ReadTarget(playerid, inputtext, targetid))
+	if(!Dialog_ReadTarget(playerid, inputtext, targetid))
 	{
 		return 1;
 	}
@@ -181,16 +193,17 @@ DialogResponse:Dlg_ContractTarget(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_ContractAmount(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
 	new targetid = g_contract_target[playerid];
 
-	if (!IsPlayerConnected(targetid) || g_acc_id[targetid] != g_contract_account[playerid])
+	if(!IsPlayerConnected(targetid) || g_acc_id[targetid] != g_contract_account[playerid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Этот игрок уже вышел с сервера!");
 	}

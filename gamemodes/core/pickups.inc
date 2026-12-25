@@ -16,6 +16,7 @@ static House_ClassIndex(h)
 	return (cls >= 0 && cls < 4) ? cls : 4;
 }
 
+
 stock Pickups_Withdrawal(i)
 {
 	if(startnarko[i] == 1)
@@ -34,13 +35,14 @@ stock Pickups_Withdrawal(i)
 	}
 }
 
+
 stock Pickups_Workshops(i, Float:oldposx, Float:oldposy, Float:oldposz)
 {
 	new enters[256];
 
 	for(new b = 0; b < sizeof(AvtoInfo); b++)
 	{
-		if (Pos_InBox(1, oldposx, oldposy, oldposz, AvtoInfo[b][abEntranceX], AvtoInfo[b][abEntranceY], AvtoInfo[b][abEntranceZ]))
+		if(Pos_InBox(1, oldposx, oldposy, oldposz, AvtoInfo[b][abEntranceX], AvtoInfo[b][abEntranceY], AvtoInfo[b][abEntranceZ]))
 		{
 			if(AvtoInfo[b][abOwned] == 0)
 			{
@@ -79,13 +81,14 @@ stock Pickups_Workshops(i, Float:oldposx, Float:oldposy, Float:oldposz)
 	return -1;
 }
 
+
 stock Pickups_Businesses(i, Float:oldposx, Float:oldposy, Float:oldposz)
 {
 	new enters[256];
 
 	for(new b = 0; b < sizeof(BizzInfo); b++)
 	{
-		if (Pos_InBox(1, oldposx, oldposy, oldposz, BizzInfo[b][bEntranceX], BizzInfo[b][bEntranceY], BizzInfo[b][bEntranceZ]))
+		if(Pos_InBox(1, oldposx, oldposy, oldposz, BizzInfo[b][bEntranceX], BizzInfo[b][bEntranceY], BizzInfo[b][bEntranceZ]))
 		{
 			if(BizzInfo[b][bOwned] == 0)
 			{
@@ -135,6 +138,7 @@ stock Pickups_Businesses(i, Float:oldposx, Float:oldposy, Float:oldposz)
 	return -1;
 }
 
+
 stock Pickups_Houses(i, Float:oldposx, Float:oldposy, Float:oldposz)
 {
 	new string[128];
@@ -147,12 +151,22 @@ stock Pickups_Houses(i, Float:oldposx, Float:oldposy, Float:oldposz)
 			{
 
 				new ttextt[32];
+
 				if(Acc_FindOnline(HouseInfo[h][hOwner]) != INVALID_PLAYER_ID) { ttextt = "[{22ff00}Online{F2EEF0}]"; }
 				else { ttextt = "[{ff001c}Offline{F2EEF0}]"; }
 
 
 				new cls = House_ClassIndex(h);
-				format(string, sizeof(string), "{F2EEF0}Владелец: {639BE4}%s{F2EEF0}  %s\n{EAEDF0}Класс: {A4F91C}%s\n{F5F7F1}Номер дома: %i", HouseInfo[h][hOwner], ttextt, g_house_class_names[cls], h);
+
+				format(
+					string,
+					sizeof(string),
+					"{F2EEF0}Владелец: {639BE4}%s{F2EEF0}  %s\n{EAEDF0}Класс: {A4F91C}%s\n{F5F7F1}Номер дома: %i",
+					HouseInfo[h][hOwner],
+					ttextt,
+					g_house_class_names[cls],
+					h
+				);
 				Dialog_Open(i, Dialog:Dlg_HouseOccupied,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Дом занят",string,"Войти","Отмена");
 				return 1;
 
@@ -169,6 +183,7 @@ stock Pickups_Houses(i, Float:oldposx, Float:oldposy, Float:oldposz)
 	return -1;
 }
 
+
 stock Pickups_CheckPlayer(i)
 {
 	new ret;
@@ -181,19 +196,19 @@ stock Pickups_CheckPlayer(i)
 	{
 		ret = Pickups_Workshops(i, oldposx, oldposy, oldposz);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		ret = Pickups_Businesses(i, oldposx, oldposy, oldposz);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		ret = Pickups_Houses(i, oldposx, oldposy, oldposz);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}

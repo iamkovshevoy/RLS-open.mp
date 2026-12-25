@@ -7,7 +7,7 @@
 flags:hmask(CMD_FRAC(23))
 cmd:hmask(playerid, params[])
 {
-	if (!IsPlayerInRangeOfPoint(playerid, 7.0, -384.8364, -1438.8953, 26.3203))
+	if(!IsPlayerInRangeOfPoint(playerid, 7.0, -384.8364, -1438.8953, 26.3203))
 	{
 		return SendClientMessage(playerid, -1, "Ты не в раздевалке");
 	}
@@ -15,10 +15,11 @@ cmd:hmask(playerid, params[])
 	return Dialog_Open(playerid, Dialog:Dlg_MaskMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Маскировка", "Строитель\nПолицейский\nФБР\nСват\nМедик\nЯкудза\nПрохожий\nВагос\nГрув\nБаллас\nЭль Коронос\n", "Выбрать", "Отмена");
 }
 
+
 flags:portable(CMD_FRAC(23))
 cmd:portable(playerid, params[])
 {
-	if (ConnectedToPC[playerid] == 255)
+	if(ConnectedToPC[playerid] == 255)
 	{
 		ConnectedToPC[playerid] = 0;
 
@@ -38,6 +39,7 @@ cmd:portable(playerid, params[])
 	return 1;
 }
 
+
 cmd:contract(playerid, params[])
 {
 	extract params -> new player:targetid, amount; else return SendClientMessage(playerid, COLOR_GRAD1, " * Использование: /contract [playerid/PartOfName] [amount]");
@@ -50,23 +52,23 @@ cmd:contract(playerid, params[])
 // Checks both players and puts the contract (/contract, /newcontract)
 stock Contract_Place(playerid, targetid, amount)
 {
-	if (amount < 1000 || amount > 100000)
+	if(amount < 1000 || amount > 100000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "   Сумма контрактов должна быть минимум $1000, и максимум $100000!");
 	}
 
-	if (PlayerInfo[playerid][pLevel] < 1)
+	if(PlayerInfo[playerid][pLevel] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, " * Вы должны быть 1 уровня, чтобы класть контракты.");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "   Это не активный игрок.");
 	}
 
 	// the bounty of a player who has not logged in yet would be overwritten by the account load
-	if (gPlayerLogged[targetid] != 1)
+	if(gPlayerLogged[targetid] != 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "   Этот игрок ещё не вошёл в игру.");
 	}
@@ -75,32 +77,32 @@ stock Contract_Place(playerid, targetid, amount)
 		targetAgent = (PlayerInfo[targetid][pMember] == 23 || PlayerInfo[targetid][pLeader] == 23),
 		ownAgent = (PlayerInfo[playerid][pMember] == 23);
 
-	if (targetAgent && ownAgent)
+	if(targetAgent && ownAgent)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, " * Нельзя заказать контракт на члена вашего агентства!");
 	}
 
-	if (targetAgent)
+	if(targetAgent)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, " * Вы не можете заказать этого человека!");
 	}
 
-	if (ownAgent)
+	if(ownAgent)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, " * Эта команда вам недоступна!");
 	}
 
-	if (IsACop(targetid) && amount < CONTRACT_COP_MIN)
+	if(IsACop(targetid) && amount < CONTRACT_COP_MIN)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, " * Контракт на копа должен быть не меньше $3000!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, " * Вы не можете заказать себя!");
 	}
 
-	if (PlayerInfo[playerid][pCash] < amount)
+	if(PlayerInfo[playerid][pCash] < amount)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, " * У вас не хватает денег!");
 	}
@@ -109,7 +111,7 @@ stock Contract_Place(playerid, targetid, amount)
 
 		string[128];
 
-	
+
 	Cash_Add(playerid, -(amount));
 	PlayerInfo[targetid][pBounty] += amount;
 	format(string, sizeof string, " * %s положил контракт за голову %s на сумму $%i.", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName], amount);
@@ -122,22 +124,32 @@ stock Contract_Place(playerid, targetid, amount)
 	return 1;
 }
 
+
 cmd:newcontract(playerid, params[])
 {
-	Dialog_Open(playerid, Dialog:Dlg_ContractTarget, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Новый контракт", "Введите ID игрока, которого хотите заказать", "Далее", "Отмена");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_ContractTarget,
+		DIALOG_STYLE:DIALOG_STYLE_INPUT,
+		"Новый контракт",
+		"Введите ID игрока, которого хотите заказать",
+		"Далее",
+		"Отмена"
+	);
 
 	return 1;
 }
 
+
 cmd:takecontract(playerid, params[])
 {
-	if (!IsAHit(playerid))
+	if(!IsAHit(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не состоите в Агентстве!");
 	}
 
 	// the same rank as for "Contracts" in /portable
-	if (PlayerInfo[playerid][pRank] < 2)
+	if(PlayerInfo[playerid][pRank] < 2)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "  Хитман 2 или выше рангом может просматривать контракты!");
 	}

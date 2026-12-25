@@ -10,32 +10,80 @@ DialogResponse:Dlg_MartialMenu(playerid, response, listitem, inputtext[])
 	{
 		if(listitem == 0)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_LessonBox, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Урок по изучению Бокса","Введите [ID] обучаемого", "Начать", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_LessonBox,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Урок по изучению Бокса",
+				"Введите [ID] обучаемого",
+				"Начать",
+				"Отмена"
+			);
 			return 1;
 		}
 		else if(listitem == 1)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_LessonKungFu, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Урок по изучению Конг - Фу","Введите [ID] обучаемого", "Начать", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_LessonKungFu,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Урок по изучению Конг - Фу",
+				"Введите [ID] обучаемого",
+				"Начать",
+				"Отмена"
+			);
 			return 1;
 		}
 		else	if(listitem == 2)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_LessonKickbox, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Урок по изучению Кик Бокса","Введите [ID] обучаемого", "Начать", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_LessonKickbox,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Урок по изучению Кик Бокса",
+				"Введите [ID] обучаемого",
+				"Начать",
+				"Отмена"
+			);
 			return 1;
 		}
 		else	if(listitem == 3)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_EndLessonBox, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Завершить урок по Боксу","Введите [ID] обучаемого", "Завершить", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_EndLessonBox,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Завершить урок по Боксу",
+				"Введите [ID] обучаемого",
+				"Завершить",
+				"Отмена"
+			);
 			return 1;
 		}
 		else	if(listitem == 4)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_EndLessonKungFu, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Завершить урок по Конг ФУ","Введите [ID] обучаемого", "Завершить", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_EndLessonKungFu,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Завершить урок по Конг ФУ",
+				"Введите [ID] обучаемого",
+				"Завершить",
+				"Отмена"
+			);
 			return 1;
 		}
 		else		if(listitem == 5)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_EndLessonKickbox, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Завершить урок по Кик - Боксу","Введите [ID] обучаемого", "Завершить", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_EndLessonKickbox,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Завершить урок по Кик - Боксу",
+				"Введите [ID] обучаемого",
+				"Завершить",
+				"Отмена"
+			);
 			return 1;
 		}
 	}
@@ -73,7 +121,7 @@ static const g_train[][E_TRAIN] =
 
 static Train_SetStyle(playerid, kind, style)
 {
-	switch (kind)
+	switch(kind)
 	{
 		case TRAIN_BOX: PlayerInfo[playerid][pBoxStyle] = style;
 		case TRAIN_KICKBOX: PlayerInfo[playerid][pKickStyle] = style;
@@ -86,17 +134,17 @@ static Train_Student(playerid, const inputtext[])
 {
 	new student;
 
-	if (!Dialog_ReadTarget(playerid, inputtext, student))
+	if(!Dialog_ReadTarget(playerid, inputtext, student))
 	{
 		return -1;
 	}
 
-	if (PlayerInfo[playerid][pJob] != 6 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 6 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return -1;
 	}
 
-	if (!PlayerToPoint(30.0, student, 768.1588, 6.5715, 1000.7144))
+	if(!PlayerToPoint(30.0, student, 768.1588, 6.5715, 1000.7144))
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Человек не в спортзале");
 
@@ -108,7 +156,7 @@ static Train_Student(playerid, const inputtext[])
 
 static Train_Start(playerid, response, inputtext[], kind)
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
@@ -117,7 +165,7 @@ static Train_Start(playerid, response, inputtext[], kind)
 
 	new student = Train_Student(playerid, inputtext);
 
-	if (student == -1)
+	if(student == -1)
 	{
 		return 1;
 	}
@@ -141,7 +189,7 @@ static Train_Start(playerid, response, inputtext[], kind)
 
 static Train_End(playerid, response, inputtext[], kind)
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
@@ -150,7 +198,7 @@ static Train_End(playerid, response, inputtext[], kind)
 
 	new student = Train_Student(playerid, inputtext);
 
-	if (student == -1)
+	if(student == -1)
 	{
 		return 1;
 	}
@@ -168,35 +216,42 @@ static Train_End(playerid, response, inputtext[], kind)
 	return 1;
 }
 
+
 DialogResponse:Dlg_LessonBox(playerid, response, listitem, inputtext[])
 {
 	return Train_Start(playerid, response, inputtext, TRAIN_BOX);
 }
+
 
 DialogResponse:Dlg_LessonKickbox(playerid, response, listitem, inputtext[])
 {
 	return Train_Start(playerid, response, inputtext, TRAIN_KICKBOX);
 }
 
+
 DialogResponse:Dlg_LessonKungFu(playerid, response, listitem, inputtext[])
 {
 	return Train_Start(playerid, response, inputtext, TRAIN_KUNGFU);
 }
+
 
 DialogResponse:Dlg_EndLessonBox(playerid, response, listitem, inputtext[])
 {
 	return Train_End(playerid, response, inputtext, TRAIN_BOX);
 }
 
+
 DialogResponse:Dlg_EndLessonKickbox(playerid, response, listitem, inputtext[])
 {
 	return Train_End(playerid, response, inputtext, TRAIN_KICKBOX);
 }
 
+
 DialogResponse:Dlg_EndLessonKungFu(playerid, response, listitem, inputtext[])
 {
 	return Train_End(playerid, response, inputtext, TRAIN_KUNGFU);
 }
+
 
 DialogResponse:Dlg_AnimList(playerid, response, listitem, inputtext[])
 {

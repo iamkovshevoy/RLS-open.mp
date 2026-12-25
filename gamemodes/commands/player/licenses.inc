@@ -18,15 +18,17 @@ static Licenses_Text(owner, const have[], text[], size)
 	strcat(business, PlayerInfo[owner][pBusinessLicense] ? "В наличии" : "Отсутствует");
 
 	new msg[] = "- Водительские права:\t%s\n\nЛицензии:\n- На полёты: \t%s\n- На лодку: \t%s\n- На рыбалку: \t%s\n- На оружие: \t%s\n- На бизнес: \t%s";
+
 	format(text, size, msg, driver, fly, boat, fish, gun, business);
 
 	return 1;
 }
 
+
 cmd:licenses(playerid, params[])
 {
 	new
-		
+
 		string[400];
 
 	format(string, sizeof string, "%s смотрит свои лицензии", PlayerInfo[playerid][pName]);
@@ -42,12 +44,12 @@ cmd:showlicenses(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /showlicenses [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек не рядом с вами!");
 	}
@@ -56,7 +58,7 @@ cmd:showlicenses(playerid, params[])
 
 		string[400];
 
-	
+
 
 	Licenses_Text(playerid, "Есть", string, sizeof string);
 	Dialog_Open(targetid, Dialog:Dlg_InfoOnly, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Лицензии", string, "Ок", "Отмена");
@@ -71,7 +73,7 @@ cmd:showlicenses(playerid, params[])
 
 static Job_Name(job, name[], size)
 {
-	switch (job)
+	switch(job)
 	{
 		case 1: strcat(name, "Водитель автобуса", size);
 		case 2: strcat(name, "Механик", size);
@@ -89,7 +91,7 @@ static Job_Name(job, name[], size)
 alias:carpass("showcarpass")
 cmd:carpass(playerid, params[])
 {
-	if (!IsPlayerInAnyVehicle(playerid))
+	if(!IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Вы не в машине!");
 	}
@@ -99,7 +101,7 @@ cmd:carpass(playerid, params[])
 		house = PlayerInfo[playerid][pHouseKey],
 		model = GetVehicleModel(vehicleid) - 400;
 
-	if (vehicleid != caridhouse[playerid] || house < 0 || house >= sizeof(HouseInfo) || model < 0 || model >= sizeof(VehicleNames))
+	if(vehicleid != caridhouse[playerid] || house < 0 || house >= sizeof(HouseInfo) || model < 0 || model >= sizeof(VehicleNames))
 	{
 		return 1;
 	}
@@ -115,11 +117,12 @@ cmd:carpass(playerid, params[])
 	return 1;
 }
 
+
 cmd:showpass(playerid, params[])
 {
 	new targetid = Doc_Target(playerid, params, "Введите: /showpass [id]");
 
-	if (targetid == INVALID_PLAYER_ID)
+	if(targetid == INVALID_PLAYER_ID)
 	{
 		return 1;
 	}
@@ -132,16 +135,16 @@ cmd:showpass(playerid, params[])
 		string[128],
 		member = PlayerInfo[playerid][pMember];
 
-	
 
-	if (member >= 0 && member < sizeof g_org_name)
+
+	if(member >= 0 && member < sizeof g_org_name)
 	{
 		strcat(org, g_org_name[member]);
 	}
 
 	Job_Name(PlayerInfo[playerid][pJob], job, sizeof job);
 
-	switch (PlayerInfo[playerid][pMilitaryId])
+	switch(PlayerInfo[playerid][pMilitaryId])
 	{
 		case 1: strcat(military, "Армия SF");
 		case 2: strcat(military, "Армия LV");
@@ -149,13 +152,20 @@ cmd:showpass(playerid, params[])
 	}
 
 	SendClientMessage(targetid, COLOR_YELLOW, "====== Паспорт %s ======", PlayerInfo[playerid][pName]);
-	SendClientMessage(targetid, COLOR_YELLOW2, "Имя: %s | Телефон: %i | Возраст: %i", PlayerInfo[playerid][pName], PlayerInfo[playerid][pPhoneNumber], PlayerInfo[playerid][pLevel]);
+	SendClientMessage(
+		targetid,
+		COLOR_YELLOW2,
+		"Имя: %s | Телефон: %i | Возраст: %i",
+		PlayerInfo[playerid][pName],
+		PlayerInfo[playerid][pPhoneNumber],
+		PlayerInfo[playerid][pLevel]
+	);
 	SendClientMessage(targetid, COLOR_YELLOW2, "Организация: %s  | Ранг: %i | Работа: %s", org, PlayerInfo[playerid][pRank], job);
 	SendClientMessage(targetid, COLOR_YELLOW2, "Уровень розыска: %i | Законопослушность: %i ", WantedLevel[playerid], PlayerInfo[playerid][pLawPoints]);
 	SendClientMessage(targetid, COLOR_YELLOW2, "Военный билет: %s ", military);
 	SendClientMessage(targetid, COLOR_YELLOW, "=====================================");
 
-	if (PlayerInfo[playerid][pWantedStars] > 0)
+	if(PlayerInfo[playerid][pWantedStars] > 0)
 	{
 		SendClientMessage(targetid, COLOR_REDD, "Внимание! Это человек в розыске!");
 	}
@@ -167,6 +177,7 @@ cmd:showpass(playerid, params[])
 
 	return 1;
 }
+
 
 cmd:showbil(playerid, params[])
 {

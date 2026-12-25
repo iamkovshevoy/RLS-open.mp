@@ -57,6 +57,7 @@ DialogResponse:Dlg_DonateMenu(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_PersonalMenu(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -69,19 +70,30 @@ DialogResponse:Dlg_PersonalMenu(playerid, response, listitem, inputtext[])
 			case 3:
 			{
 				static rulesdialog[1300];
+
 				format(rulesdialog,sizeof(rulesdialog), "%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s",
 					RulesMSG[0],RulesMSG[1],RulesMSG[2],RulesMSG[3],RulesMSG[4],RulesMSG[5],RulesMSG[6],RulesMSG[7],RulesMSG[8],RulesMSG[9],RulesMSG[10],RulesMSG[11],RulesMSG[12],RulesMSG[13],RulesMSG[14],RulesMSG[15],RulesMSG[16],RulesMSG[17],RulesMSG[18],RulesMSG[19],RulesMSG[20],RulesMSG[21]);
 				Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Правила сервера Samp Role Play", rulesdialog, "Ок", "");
 				return 1;
 			}
+
 			case 4: Dialog_Open(playerid, Dialog:Dlg_SettingsMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Настройки", "[0] Отключить чат семьи\n[1] Включить чат семьи\n[2] Сменить пол\n[3] Очистить чат\n[4] Подать заявку на смену ника", "Выбрать", "<< Назад");
 			case 5: Dialog_Open(playerid, Dialog:Dlg_MoneyDump,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Слив денег","Если к Вам попали ворованные/читерские деньги\nотправьте их администрации сервера.\nИначе Вы будете забанены как соучастник","Слив","<< Назад");
 			case 6:
 			{
 				if(PlayerInfo[playerid][pIpCheck]== 0) return Dialog_Open(playerid, Dialog:Dlg_SecurityKey,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Ключ безопасности","У Вас не установлен ключ безопасности!\nВведите  ключ безопасности состоящий из 5 - 16 символом","Ок","<< Назад");
-				Dialog_Open(playerid, Dialog:Dlg_SecurityMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Безопасность", "[0] Сменить пароль\n[1] INFO\n[2] Вкл./Откл. проверку по IP\n[3] Установить ключ безопасности\n[4] Последний вход\n[5] INFO", "Выбрать", "<< Назад");
+				Dialog_Open(
+					playerid,
+					Dialog:Dlg_SecurityMenu,
+					DIALOG_STYLE:DIALOG_STYLE_LIST,
+					"Безопасность",
+					"[0] Сменить пароль\n[1] INFO\n[2] Вкл./Откл. проверку по IP\n[3] Установить ключ безопасности\n[4] Последний вход\n[5] INFO",
+					"Выбрать",
+					"<< Назад"
+				);
 				return 1;
 			}
+
 			case 7: Dialog_Open(playerid, Dialog:Dlg_GameAccess,DIALOG_STYLE:DIALOG_STYLE_LIST,"Доступ к игре","[0] Подать заявку на снятие Warna\n[1] Подать заявку на снятие Бана","Ок","<< Назад");
 			case 8: Dialog_Open(playerid, Dialog:Dlg_DonateMenu, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Samp Role Play: Донат","Введите сумму, которую вы хотите получить:\n- 1000\n- 10000\n- 300000\n- 900000\n-10000000\n- 20000000\n\n- Обратите ВНИМАНИЕ!\n- Других способов пополнение игрового персонажа не существуют!\n- Не ведитесь на мошенников!\n- Подробнее на форуме: ", "Ок", "Отмена");
 		}
@@ -95,6 +107,7 @@ DialogResponse:Dlg_PersonalMenu(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_SettingsMenu(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -105,12 +118,15 @@ DialogResponse:Dlg_SettingsMenu(playerid, response, listitem, inputtext[])
 			{
 				gFam[playerid] = 1; SendClientMessage(playerid, 0x6495EDFF, "Просмотр семейного чата отключён!");
 			}
+
 			case 1:
 			{
 				gFam[playerid] = 0;	SendClientMessage(playerid, 0x6495EDFF, "Просмотр семейного чата включён!"); }
+
 			case 2:
 			{
 				Dialog_Open(playerid, Dialog:Dlg_GenderMenu,DIALOG_STYLE:DIALOG_STYLE_LIST,"Меню выбора пола","[0] Мужской\n[1] Женский","Выбрать","<< Назад"); }
+
 			case 3:
 			{
 				SendClientMessage(playerid, COLOR_GREY, " ");
@@ -154,12 +170,14 @@ DialogResponse:Dlg_SettingsMenu(playerid, response, listitem, inputtext[])
 				SendClientMessage(playerid, COLOR_GREY, " ");
 				SendClientMessage(playerid, COLOR_GREY, " ");
 			}
+
 			case 4: Dialog_Open(playerid, Dialog:Dlg_NickChangeRequest,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Подача заявки на смену ника","Ваш ник должен подходить формату Имя_Фамилия\nВ ином случае Вам будет отказано в смене ника!","Сменить","<< Назад");
 		}
 	}
 	else
 	{
 		new listitems[] = "{D1DBD0}[1] Команды сервера\n{FEBC41}[2] Статистика персонажа\n{D1DBD0}[3] Репорт\n{D1DBD0}[4] Правила\n{D1DBD0}[5] Настройки\n{D1DBD0}[6] Слив денег\n{D1DBD0}[7] Безопасность\n{D1DBD0}[8] Доступ к игре\n{D1DBD0}[9] Донат";
+
 		Dialog_Open(playerid, Dialog:Dlg_PersonalMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Личное меню", listitems, "Выбрать", "Отмена");
 		return 1;
 	}
@@ -168,11 +186,12 @@ DialogResponse:Dlg_SettingsMenu(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 {
 	new string[512];
 
-	
+
 	if(response)//Если нажал на Левую кнопку
 	{
 		switch(listitem)
@@ -196,6 +215,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
+
 			case 1:
 			{
 				if(PlayerInfo[playerid][pMember] == 19)
@@ -215,6 +235,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
+
 			case 2:
 			{
 				if(PlayerInfo[playerid][pMember] == 19)
@@ -234,6 +255,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
+
 			case 3:
 			{
 				if(PlayerInfo[playerid][pMember] == 19)
@@ -253,6 +275,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
+
 			case 4:
 			{
 				if(PlayerInfo[playerid][pMember] == 19)
@@ -272,6 +295,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
+
 			case 5:
 			{
 				if(PlayerInfo[playerid][pMember] == 19)
@@ -291,6 +315,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 					return 1;
 				}
 			}
+
 			case 6:
 			{
 				if(PlayerInfo[playerid][pMember] == 19)
@@ -320,6 +345,7 @@ DialogResponse:Dlg_MessagePick(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GenderMenu(playerid, response, listitem, inputtext[])
 {
 	if(response)//Если нажал на Левую кнопку
@@ -332,6 +358,7 @@ DialogResponse:Dlg_GenderMenu(playerid, response, listitem, inputtext[])
 				SendClientMessage(playerid, COLOR_WHITE, "Вы сменили свой пол на Мужской");
 				return 1;
 			}
+
 			case 1:
 			{
 				PlayerInfo[playerid][pSex]=2;
@@ -343,6 +370,7 @@ DialogResponse:Dlg_GenderMenu(playerid, response, listitem, inputtext[])
 	else
 	{
 		new listitems[] = "{D1DBD0}[1] Команды сервера\n{FEBC41}[2] Статистика персонажа\n{D1DBD0}[3] Репорт\n{D1DBD0}[4] Правила\n{D1DBD0}[5] Настройки\n{D1DBD0}[6] Слив денег\n{D1DBD0}[7] Безопасность\n{D1DBD0}[8] Доступ к игре\n{D1DBD0}[9] Донат";
+
 		Dialog_Open(playerid, Dialog:Dlg_PersonalMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Личное меню", listitems, "Выбрать", "Отмена");
 		return 1;
 	}

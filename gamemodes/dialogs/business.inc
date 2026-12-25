@@ -9,7 +9,7 @@ static const g_store_mult[] = {1, 2, 3, 4, 5, 6, 7, 8};
 
 DialogResponse:Dlg_Store247Menu(playerid, response, listitem, inputtext[])
 {
-	if (!response || listitem < 0 || listitem >= sizeof g_store_mult)
+	if(!response || listitem < 0 || listitem >= sizeof g_store_mult)
 	{
 		return 1;
 	}
@@ -17,9 +17,9 @@ DialogResponse:Dlg_Store247Menu(playerid, response, listitem, inputtext[])
 	// the store the player stands in
 	new h = -1;
 
-	for (new b = 0; b < sizeof(BizzInfo); b++)
+	for(new b = 0; b < sizeof(BizzInfo); b++)
 	{
-		if (PlayerToPoint(3, playerid, BizzInfo[b][bBarX], BizzInfo[b][bBarY], BizzInfo[b][bBarZ]))
+		if(PlayerToPoint(3, playerid, BizzInfo[b][bBarX], BizzInfo[b][bBarY], BizzInfo[b][bBarZ]))
 		{
 			h = b;
 
@@ -27,21 +27,21 @@ DialogResponse:Dlg_Store247Menu(playerid, response, listitem, inputtext[])
 		}
 	}
 
-	if (h == -1)
+	if(h == -1)
 	{
 		return 1;
 	}
 
 	new price = BizzInfo[h][bPrice] * g_store_mult[listitem];
 
-	if (BizzInfo[h][bProducts] <= 0)
+	if(BizzInfo[h][bProducts] <= 0)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Нет продуктов");
 
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pCash] < price)
+	if(PlayerInfo[playerid][pCash] < price)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег на руках!");
 
@@ -51,7 +51,7 @@ DialogResponse:Dlg_Store247Menu(playerid, response, listitem, inputtext[])
 	new house = PlayerInfo[playerid][pHouseKey];
 
 	// medkits are stored in the player's house
-	if (listitem == 3 && (house < 0 || house >= sizeof(HouseInfo)))
+	if(listitem == 3 && (house < 0 || house >= sizeof(HouseInfo)))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 	}
@@ -60,43 +60,51 @@ DialogResponse:Dlg_Store247Menu(playerid, response, listitem, inputtext[])
 	BizzInfo[h][bProducts] -= 100;
 	Cash_Add(playerid, -price);
 
-	switch (listitem)
+	switch(listitem)
 	{
 		case 0:
 		{
 			new phone = 1000 + random(8999); // 1000..9999
 			PlayerInfo[playerid][pPhoneNumber] = phone;
+
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили новый номер телефона. Ваш новый номер: %i", phone);
 		}
+
 		case 1:
 		{
 			SendClientMessage(playerid, 0x6495EDFF,"Вы купили телефонную книгу. Теперь вы можете узнать номер любого человека!");
 			SendClientMessage(playerid, COLOR_WHITE, "Введите: /number <id/name>.");
 		}
+
 		case 2:
 		{
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили Справочник /directory!");
 			PlayerInfo[playerid][pDirectory] = 1;
 		}
+
 		case 3:
 		{
 			HouseInfo[house][hHealth] += 5;
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили в квартиру 5 аптечек");
 		}
+
 		case 4:
 		{
 			GivePlayerWeapon(playerid, WEAPON:43, 10);
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили фотоаппарат");
 		}
+
 		case 5:
 		{
 			GivePlayerWeapon(playerid, WEAPON:14, 1);
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили цветы");
 		}
+
 		case 6:
 		{
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили презерватив");
 		}
+
 		case 7:
 		{
 			SendClientMessage(playerid, COLOR_BLUE, "Вы купили перцовый балончик");
@@ -128,7 +136,7 @@ static const g_pizza_items[][E_PIZZA_ITEM] =
 
 DialogResponse:Dlg_PizzaMenu(playerid, response, listitem, inputtext[])
 {
-	if (!response || listitem < 0 || listitem >= sizeof g_pizza_items)
+	if(!response || listitem < 0 || listitem >= sizeof g_pizza_items)
 	{
 		return 1;
 	}
@@ -136,9 +144,9 @@ DialogResponse:Dlg_PizzaMenu(playerid, response, listitem, inputtext[])
 	// the pizzeria the player stands in
 	new h = -1;
 
-	for (new b = 0; b < sizeof(BizzInfo); b++)
+	for(new b = 0; b < sizeof(BizzInfo); b++)
 	{
-		if (PlayerToPoint(3, playerid, BizzInfo[b][bBarX], BizzInfo[b][bBarY], BizzInfo[b][bBarZ]))
+		if(PlayerToPoint(3, playerid, BizzInfo[b][bBarX], BizzInfo[b][bBarY], BizzInfo[b][bBarZ]))
 		{
 			h = b;
 
@@ -146,7 +154,7 @@ DialogResponse:Dlg_PizzaMenu(playerid, response, listitem, inputtext[])
 		}
 	}
 
-	if (h == -1)
+	if(h == -1)
 	{
 		return 1;
 	}
@@ -154,14 +162,14 @@ DialogResponse:Dlg_PizzaMenu(playerid, response, listitem, inputtext[])
 	new price = BizzInfo[h][bPrice] * g_pizza_items[listitem][piMultiplier];
 	new Float:health;
 
-	if (BizzInfo[h][bProducts] <= 0)
+	if(BizzInfo[h][bProducts] <= 0)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Нет продуктов");
 
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pCash] < price)
+	if(PlayerInfo[playerid][pCash] < price)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег на руках!");
 
@@ -177,7 +185,7 @@ DialogResponse:Dlg_PizzaMenu(playerid, response, listitem, inputtext[])
 	SetPlayerChatBubble(playerid, g_pizza_items[listitem][piBubble], COLOR_PURPLE, 30.0, 10000);
 	ApplyAnimation(playerid, "FOOD", "EAT_Burger", g_pizza_items[listitem][piAnimSpeed], false, false, false, false, 0, FORCE_SYNC:1);
 
-	if (g_pizza_items[listitem][piSkillGain] > 0)
+	if(g_pizza_items[listitem][piSkillGain] > 0)
 	{
 		PlayerInfo[playerid][pKungFuSkill] += g_pizza_items[listitem][piSkillGain];
 		PlayerInfo[playerid][pBoxSkill] += g_pizza_items[listitem][piSkillGain];
@@ -208,7 +216,7 @@ static const g_bar_items[][E_BAR_ITEM] =
 
 DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 {
-	if (!response || listitem < 0 || listitem >= sizeof g_bar_items)
+	if(!response || listitem < 0 || listitem >= sizeof g_bar_items)
 	{
 		return 1;
 	}
@@ -216,9 +224,9 @@ DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 	// the bar the player stands at
 	new h = -1;
 
-	for (new b = 0; b < sizeof(BizzInfo); b++)
+	for(new b = 0; b < sizeof(BizzInfo); b++)
 	{
-		if (PlayerToPoint(3, playerid, BizzInfo[b][bBarX], BizzInfo[b][bBarY], BizzInfo[b][bBarZ]))
+		if(PlayerToPoint(3, playerid, BizzInfo[b][bBarX], BizzInfo[b][bBarY], BizzInfo[b][bBarZ]))
 		{
 			h = b;
 
@@ -226,7 +234,7 @@ DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 		}
 	}
 
-	if (h == -1)
+	if(h == -1)
 	{
 		return 1;
 	}
@@ -234,14 +242,14 @@ DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 	new price = BizzInfo[h][bPrice] * g_bar_items[listitem][biMultiplier];
 	new Float:health;
 
-	if (BizzInfo[h][bProducts] <= 0)
+	if(BizzInfo[h][bProducts] <= 0)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "В баре нет напитков");
 
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pCash] < price)
+	if(PlayerInfo[playerid][pCash] < price)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег на руках!");
 
@@ -250,11 +258,11 @@ DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 
 	GetPlayerHealth(playerid, health);
 
-	if (g_bar_items[listitem][biAlcohol])
+	if(g_bar_items[listitem][biAlcohol])
 	{
 		PlayerDrunk[playerid] += 2;
 
-		if (GetPlayerDrunkLevel(playerid) < 20000)
+		if(GetPlayerDrunkLevel(playerid) < 20000)
 		{
 			SetPlayerDrunkLevel(playerid, GetPlayerDrunkLevel(playerid) + 2000);
 		}
@@ -268,7 +276,7 @@ DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 	SetPlayerChatBubble(playerid, g_bar_items[listitem][biBubble], COLOR_PURPLE, 30.0, 10000);
 	ApplyAnimation(playerid, "BAR", "dnk_stndF_loop", 4.1, false, false, false, false, 0, FORCE_SYNC:1);
 
-	if (g_bar_items[listitem][biSkillLoss] > 0)
+	if(g_bar_items[listitem][biSkillLoss] > 0)
 	{
 		PlayerInfo[playerid][pKungFuSkill] -= g_bar_items[listitem][biSkillLoss];
 		PlayerInfo[playerid][pBoxSkill] -= g_bar_items[listitem][biSkillLoss];
@@ -276,6 +284,7 @@ DialogResponse:Dlg_BarMenu(playerid, response, listitem, inputtext[])
 
 	return 1;
 }
+
 
 DialogResponse:Dlg_BizTransfer(playerid, response, listitem, inputtext[])
 {
@@ -286,10 +295,13 @@ DialogResponse:Dlg_BizTransfer(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bouse = PlayerInfo[playerid][pBusinessKey];
+
 		if(!((bouse >= 0 && bouse < sizeof(BizzInfo)) || (bouse >= 100 && bouse - 100 < sizeof(SBizzInfo)))) return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 		if(!strlen(inputtext))return Dialog_Open(playerid, Dialog:Dlg_BizTransfer,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Перевод денег на счёт бизнеса",string,"Ok","Отмена");
 		new moneys;
+
 		moneys = strval(inputtext);
+
 		if(moneys < 1000 || moneys > 1000000)
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Минимальная сумма 1000, максимальная - $1000000!");
@@ -321,6 +333,7 @@ DialogResponse:Dlg_BizTransfer(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_WorkshopDeposit(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -330,13 +343,16 @@ DialogResponse:Dlg_WorkshopDeposit(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bouse = PlayerInfo[playerid][pWorkshopKey];
+
 		if(!strlen(inputtext))// если оставляет пустую строку, выводим ему опять окно
 		{
 			format(string,sizeof(string), "        Введите сумму    ");
 			Dialog_Open(playerid, Dialog:Dlg_WorkshopDeposit,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Перевод на счёт мастерской",string,"Ок","Отмена");
 		}
 		new moneys;
+
 		moneys = strval(inputtext);
+
 		if(moneys < 1 || moneys > 100000)
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Минимальная сумма перевода - 1, максимальная - 100000!");
@@ -357,6 +373,7 @@ DialogResponse:Dlg_WorkshopDeposit(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_WorkshopWithdraw(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -366,13 +383,16 @@ DialogResponse:Dlg_WorkshopWithdraw(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bouse = PlayerInfo[playerid][pWorkshopKey];
+
 		if(!strlen(inputtext))// если оставляет пустую строку, выводим ему опять окно
 		{
 			format(string,sizeof(string), "        Введите сумму    ");
 			Dialog_Open(playerid, Dialog:Dlg_WorkshopWithdraw,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Снять деньги с мастерской",string,"Ок","Отмена");
 		}
 		new moneys;
+
 		moneys = strval(inputtext);
+
 		if(moneys < 1 || moneys > 100000)
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Минимальная сумма перевода - 1, максимальная - 100000!");
@@ -393,6 +413,7 @@ DialogResponse:Dlg_WorkshopWithdraw(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_WorkshopWages(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -402,13 +423,16 @@ DialogResponse:Dlg_WorkshopWages(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new bouse = PlayerInfo[playerid][pWorkshopKey];
+
 		if(!strlen(inputtext))// если оставляет пустую строку, выводим ему опять окно
 		{
 			format(string,sizeof(string), "        Введите сумму    ");
 			Dialog_Open(playerid, Dialog:Dlg_WorkshopWages,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Зар. плата рабочим",string,"Ок","Отмена");
 		}
 		new moneys;
+
 		moneys = strval(inputtext);
+
 		if(moneys < 1 || moneys > 5000)
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Не более 5000!");
@@ -427,6 +451,7 @@ DialogResponse:Dlg_WorkshopWages(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_WorkshopSell(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -434,12 +459,13 @@ DialogResponse:Dlg_WorkshopSell(playerid, response, listitem, inputtext[])
 
 	if(response)
 	{
-		
+
 		if(PlayerInfo[playerid][pWorkshopKey] < 0 || PlayerInfo[playerid][pWorkshopKey] >= sizeof(AvtoInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет мастерской!");
 		if(strcmp(PlayerInfo[playerid][pName], AvtoInfo[PlayerInfo[playerid][pWorkshopKey]][abOwner], true) == 0)
 		{
 			new bouse = PlayerInfo[playerid][pWorkshopKey];
-			if (!PlayerToPoint(3, playerid,AvtoInfo[bouse][abEntranceX], AvtoInfo[bouse][abEntranceY], AvtoInfo[bouse][abEntranceZ])) return SendClientMessage(playerid, COLOR_GREY, "Вы не у своей автомастерской!");
+
+			if(!PlayerToPoint(3, playerid,AvtoInfo[bouse][abEntranceX], AvtoInfo[bouse][abEntranceY], AvtoInfo[bouse][abEntranceZ])) return SendClientMessage(playerid, COLOR_GREY, "Вы не у своей автомастерской!");
 			AvtoInfo[bouse][abLocked] = 1;
 			AvtoInfo[bouse][abOwned] = 0;
 			AvtoInfo[bouse][abTill] = 0;
@@ -470,15 +496,17 @@ DialogResponse:Dlg_WorkshopSell(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_WorkshopForSale(playerid, response, listitem, inputtext[])
 {
 	new string[512];
-	
+
 
 	if(response)
 	{
-		
+
 		new Float:oldposx, Float:oldposy, Float:oldposz;
+
 		GetPlayerPos(playerid, oldposx, oldposy, oldposz);
 		if(PlayerInfo[playerid][pBusinessKey] != NO_BUSINESS) return SendClientMessage(playerid, COLOR_WHITE, "Вы бизнесмен!");
 		if(PlayerInfo[playerid][pMember] != 0) return SendClientMessage(playerid, COLOR_WHITE, "Автомастерские могут покупать только граждане");
@@ -493,7 +521,7 @@ DialogResponse:Dlg_WorkshopForSale(playerid, response, listitem, inputtext[])
 					AvtoInfo[b][abOwned] = 1;
 					AvtoInfo[b][abLocked] = 0;
 					PlayerInfo[playerid][pJob] = 0;
-					
+
 					strmid(AvtoInfo[b][abOwner], PlayerInfo[playerid][pName], 0, strlen(PlayerInfo[playerid][pName]), 255);
 					PlayerInfo[playerid][pBank] -=AvtoInfo[b][abBuyPrice];
 					SendClientMessage(playerid, COLOR_GREEN, "Автомастерская приобретёна");
@@ -520,15 +548,17 @@ DialogResponse:Dlg_WorkshopForSale(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_BizForSale(playerid, response, listitem, inputtext[])
 {
 	new string[512];
-	
+
 
 	if(response)
 	{
-		
+
 		new Float:oldposx, Float:oldposy, Float:oldposz;
+
 		GetPlayerPos(playerid, oldposx, oldposy, oldposz);
 		if(PlayerInfo[playerid][pBusinessKey] != NO_BUSINESS) return SendClientMessage(playerid, COLOR_WHITE, "У вас уже есть бизнес, введите /sellbiz чтобы его продать.");
 		if(PlayerInfo[playerid][pWorkshopKey] != NO_WORKSHOP) return SendClientMessage(playerid, COLOR_WHITE, "У вас уже есть автомастерская!");
@@ -549,7 +579,7 @@ DialogResponse:Dlg_BizForSale(playerid, response, listitem, inputtext[])
 					PlayerInfo[playerid][pJob] = 0;
 					BizzInfo[b][bProducts] = 0;
 					BizzInfo[b][bEntranceCost] = 100;
-					
+
 					strmid(BizzInfo[b][bOwner], PlayerInfo[playerid][pName], 0, strlen(PlayerInfo[playerid][pName]), 255);
 					PlayerInfo[playerid][pBank] -=BizzInfo[b][bBuyPrice];
 					SetPlayerInterior(playerid,BizzInfo[b][bInterior]);

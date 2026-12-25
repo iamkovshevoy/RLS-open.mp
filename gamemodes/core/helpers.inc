@@ -9,7 +9,7 @@ stock Player_Teleport(playerid, interior, Float:x, Float:y, Float:z, Float:angle
 {
 	SetPlayerInterior(playerid, interior);
 
-	if (virtual_world != -1)
+	if(virtual_world != -1)
 	{
 		SetPlayerVirtualWorld(playerid, virtual_world);
 	}
@@ -17,6 +17,7 @@ stock Player_Teleport(playerid, interior, Float:x, Float:y, Float:z, Float:angle
 	SetPlayerPos(playerid, x, y, z);
 	SetPlayerFacingAngle(playerid, angle);
 }
+
 
 stock maxPlayerID;
 
@@ -26,6 +27,7 @@ forward SurfGuard_Check();
 stock GetClosestPlayer(p1)
 {
 	new x,Float:dis,Float:dis2,player;
+
 	player = -1;
 	dis = 99999.99;
 	foreach (x : Player)
@@ -33,6 +35,7 @@ stock GetClosestPlayer(p1)
 		if(x != p1)
 		{
 			dis2 = GetDistanceBetweenPlayers(x,p1);
+
 			if(dis2 < dis && dis2 != -1.00)
 			{
 				dis = dis2;
@@ -40,8 +43,10 @@ stock GetClosestPlayer(p1)
 			}
 		}
 	}
+
 	return player;
 }
+
 
 stock IsPlayerApplyAnimation(playerid, const animation[])
 {
@@ -49,27 +54,32 @@ stock IsPlayerApplyAnimation(playerid, const animation[])
 	else
 	{
 		new animlib[32], animname[32];
+
 		GetAnimationName(GetPlayerAnimationIndex(playerid), animlib, sizeof(animlib), animname, sizeof(animname));
 		if(!strcmp(animname, animation, true)) return 1;
 	}
+
 	return 0;
 }
 
 strtok(const string[], &index)
 {
 	new length = strlen(string);
-	while ((index < length) && (string[index] <= ' '))
+
+	while((index < length) && (string[index] <= ' '))
 	{
 		index++;
 	}
 	new offset = index;
 	new result[20];
-	while ((index < length) && (string[index] > ' ') && ((index - offset) < (sizeof(result) - 1)))
+
+	while((index < length) && (string[index] > ' ') && ((index - offset) < (sizeof(result) - 1)))
 	{
 		result[index - offset] = string[index];
 		index++;
 	}
 	result[index - offset] = EOS;
+
 	return result;
 }
 
@@ -83,6 +93,8 @@ stock bool:Pos_InBox(Float:radi, Float:px, Float:py, Float:pz, Float:x, Float:y,
 
 	return (dx < radi && dx > -radi && dy < radi && dy > -radi && dz < radi && dz > -radi);
 }
+
+
 stock ClearMarriage(playerid)
 {
 	if(IsPlayerConnected(playerid))
@@ -91,6 +103,7 @@ stock ClearMarriage(playerid)
 		Acc_SetStr(PlayerInfo[playerid][pName], "married_to", "");
 		Acc_SetInt(PlayerInfo[playerid][pName], "married", 0);
 	}
+
 	return 1;
 }
 
@@ -99,7 +112,7 @@ stock PN(playerid)
 {
 	new name[MAX_PLAYER_NAME + 1];
 
-	if (playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
+	if(playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
 	{
 		strcat(name, "None");
 	}
@@ -121,22 +134,27 @@ stock PlayerToPoint(Float:radi, playerid, Float:x, Float:y, Float:z)
 	{
 		new Float:oldposx, Float:oldposy, Float:oldposz;
 		new Float:tempposx, Float:tempposy, Float:tempposz;
+
 		GetPlayerPos(playerid, oldposx, oldposy, oldposz);
 		tempposx = (oldposx -x);
 		tempposy = (oldposy -y);
 		tempposz = (oldposz -z);
-		if (((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
+
+		if(((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
 		{
 			return 1;
 		}
 	}
+
 	return 0;
 }
+
 
 stock Cash_Get(playerid)
 {
 	return PlayerInfo[playerid][pCash];
 }
+
 
 stock Weapons_Reset(playerid)
 {
@@ -156,6 +174,7 @@ stock Weapons_Reset(playerid)
 	PlayerInfo[playerid][pWeaponSlotAmmo8] = 0;//Оружие слот 2
 	PlayerInfo[playerid][pWeaponSlotAmmo9] = 0;//Оружие слот 2
 	ResetPlayerWeapons(playerid);
+
 	return 1;
 }
 
@@ -170,6 +189,8 @@ UnLockCar(carid)
 		SetVehicleParamsForPlayer(carid,i,0,0);
 	}
 }
+
+
 public Menus_Create()
 {
 #if defined __DEBUG
@@ -201,6 +222,7 @@ public Menus_Create()
 SetPosInFrontOfPlayer(playerid,giveplayerid,Float:distance)
 {
 	new Float:x,Float:y,Float:z,Float:a;
+
 	GetPlayerPos(playerid, x, y,z);
 	GetPlayerFacingAngle(playerid, a);
 	x += (distance * floatsin(-a, degrees));
@@ -211,11 +233,13 @@ SetPosInFrontOfPlayer(playerid,giveplayerid,Float:distance)
 GetXYInFrontOfPlayer(playerid, &Float:x, &Float:y, Float:distance)
 {
 	new Float:a;
+
 	GetPlayerPos(playerid, x, y, a);
-	if (IsPlayerInAnyVehicle(playerid)) GetVehicleZAngle(GetPlayerVehicleID(playerid), a);
+	if(IsPlayerInAnyVehicle(playerid)) GetVehicleZAngle(GetPlayerVehicleID(playerid), a);
 	else GetPlayerFacingAngle(playerid, a);
 	x += (distance * floatsin(-a, degrees));
 	y += (distance * floatcos(-a, degrees));
+
 	return 1;
 }
 forward Speedometer_Update(playerid);
@@ -247,8 +271,10 @@ public StartLoading(playerid)
 		return 1;
 	}
 	new string[100];
+
 	//		new nearveh = GetNearestVehicle(playerid);
 	new Float:X,Float:Y,Float:Z;
+
 	//	 new vehicle = GetPlayerVehicleID(playerid);
 	GetVehiclePos(GetPlayerVehicleID(playerid), X, Y, Z);
 	GetXYInFrontOfPlayer(playerid, X, Y, -4.5);
@@ -264,33 +290,35 @@ public StartLoading(playerid)
 	RemovePlayerFromVehicleRich(playerid);
 	GruzCP[playerid] = 1;
 	CP[playerid] = 0;
+
 	return 1;
 }
 forward ChangeName(playerid);
 stock ChangeName(playerid)
 {
-	
+
 	new string[256];
 	new key = PlayerInfo[playerid][pHouseKey];
+
 	// the old name has to be read before the house owner is compared with it (it used to be an empty string here)
-	
+
 	if(key >= 0 && key < sizeof(HouseInfo) && strcmp(PlayerInfo[playerid][pName], HouseInfo[key][hOwner], true) == 0)
 	{
 		strmid(HouseInfo[key][hOwner], changenam, 0, strlen(changenam), 255);
 	}
 	key = PlayerInfo[playerid][pBusinessKey];
-	if (key != NO_BUSINESS)
+	if(key != NO_BUSINESS)
 	{
-		if (key >= 100)
+		if(key >= 100)
 		{
 			key -= 100;
 
-			if (key < sizeof(SBizzInfo))
+			if(key < sizeof(SBizzInfo))
 			{
 				strmid(SBizzInfo[key][sbOwner], changenam, 0, strlen(changenam), 255);
 			}
 		}
-		else if (key >= 0 && key < sizeof(BizzInfo))
+		else if(key >= 0 && key < sizeof(BizzInfo))
 		{
 			strmid(BizzInfo[key][bOwner], changenam, 0, strlen(changenam), 255);
 		}
@@ -303,6 +331,7 @@ stock ChangeName(playerid)
 	SendClientMessageToAll(COLOR_LIGHTRED, " << %s сменил имя на %s >>",PlayerInfo[playerid][pName],changenam);
 	Dialog_Open(playerid, Dialog:Dlg_ChangeNick,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Смена пароля","    Введите Ваш новый пароль     ","Принять","");
 	PlayerInfo[playerid][pIpCheck] = 0;
+
 	return 1;
 }
 Convert(number)
@@ -311,6 +340,7 @@ Convert(number)
 	hours = floatround(number / 3600);
 	mins = floatround((number / 60) - (hours * 60));
 	secs = floatround(number - ((hours * 3600) + (mins * 60)));
+
 	if(hours > 0)
 	{
 		format(string, 100, "%i:%02im:%02is", hours, mins, secs);
@@ -319,14 +349,16 @@ Convert(number)
 	{
 		format(string, 100, "%i:%02i", mins, secs);
 	}
+
 	return string;
 }
 
 forward Afk_Count();
 stock Hit_Search(playerid)
 {
-	
+
 	new searchhit = 0;
+
 	foreach (new i : Player)
 	{
 		if(searchhit == 0)
@@ -355,17 +387,24 @@ stock Hit_Search(playerid)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "   Нету доступных контрактов!");
 	}
+
 	return 0;
 }
+
+
 stock Skill_BarText(Slashes,Points)
 {
 	new SlashesAndPoints[160];
 	new Slash[2] = "|";
 	new Point[2] = "'";
+
 	for(new i = 0; i < Slashes; i++) strcat(SlashesAndPoints, Slash);
 	for(new i = 0; i < Points; i++) strcat(SlashesAndPoints, Point);
+
 	return SlashesAndPoints;
 }
+
+
 stock SetPlayerSkills(playerid)
 {
 	if(PlayerInfo[playerid][pSilencedPistol] >= 100) SetPlayerSkillLevel(playerid, WEAPONSKILL_PISTOL_SILENCED, 999); else SetPlayerSkillLevel(playerid, WEAPONSKILL_PISTOL_SILENCED, 0);
@@ -374,6 +413,7 @@ stock SetPlayerSkills(playerid)
 	if(PlayerInfo[playerid][pMP5] >= 100) SetPlayerSkillLevel(playerid, WEAPONSKILL_MP5, 999); else SetPlayerSkillLevel(playerid, WEAPONSKILL_MP5, 0);
 	if(PlayerInfo[playerid][pAK47] >= 100) SetPlayerSkillLevel(playerid, WEAPONSKILL_AK47, 999); else SetPlayerSkillLevel(playerid, WEAPONSKILL_AK47, 0);
 	if(PlayerInfo[playerid][pM4] >= 100) SetPlayerSkillLevel(playerid, WEAPONSKILL_M4, 999); else SetPlayerSkillLevel(playerid, WEAPONSKILL_M4, 0);
+
 	return true;
 }
 
@@ -392,7 +432,7 @@ stock House_RefundTakings(playerid, house)
 {
 	new refund = HouseInfo[house][hTakings] - HOUSE_START_TAKINGS;
 
-	if (refund <= 0)
+	if(refund <= 0)
 	{
 		return 0;
 	}
@@ -407,10 +447,9 @@ stock House_RefundTakings(playerid, house)
 stock Hit_Release(hitman)
 {
 	new target = GoChase[hitman];
-
 	GoChase[hitman] = 999;
 
-	if (target < 0 || target >= MAX_PLAYERS || GotHit[target] == 0 || GetChased[target] != hitman)
+	if(target < 0 || target >= MAX_PLAYERS || GotHit[target] == 0 || GetChased[target] != hitman)
 	{
 		return 0;
 	}

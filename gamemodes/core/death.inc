@@ -30,7 +30,14 @@ hook OnPlayerDeath@1(playerid, killerid, WEAPON:reason)
 				{
 
 					Cash_Add(killerid, PlayerInfo[playerid][pBounty]); // the hitman who made the kill is paid, not the victim
-					format(string,128,"<< Наемник %s выполнил контракт на %s и получил $%i >>",PlayerInfo[killerid][pName],PlayerInfo[playerid][pName],PlayerInfo[playerid][pBounty]);
+					format(
+						string,
+						128,
+						"<< Наемник %s выполнил контракт на %s и получил $%i >>",
+						PlayerInfo[killerid][pName],
+						PlayerInfo[playerid][pName],
+						PlayerInfo[playerid][pBounty]
+					);
 					SendFamilyMessage(FACTION_HITMAN, COLOR_YELLOW, string);
 					SendClientMessage(playerid, COLOR_LIGHTRED," * Вы были убиты хитманом по заказу!");
 					PlayerInfo[playerid][pBounty] = 0;
@@ -134,6 +141,7 @@ hook OnPlayerDeath@3(playerid, killerid, WEAPON:reason)
 	//---------- Ганы
 	new weaponid;
 	new gunname[25];
+
 	GetWeaponName(WEAPON:weaponid, gunname, sizeof(gunname));
 	Weapons_Reset(playerid);
 	//-----------
@@ -142,7 +150,7 @@ hook OnPlayerDeath@3(playerid, killerid, WEAPON:reason)
 	hasArmyUniform[playerid] = 0;
 	proverkaforma[playerid] = 0;
 	new Float:px,Float:py,Float:pz;
-	
+
 	PlayerInfo[playerid][pLocation] = NO_LOCAL;
 	GetPlayerPos(playerid, px, py, pz);
 	Cp_Clear(playerid);
@@ -296,7 +304,7 @@ hook OnPlayerDeath@6(playerid, killerid, WEAPON:reason)
 			}
 		}
 	}
-	if (has_killer && (!IsAArm(killerid)|| !IsACop(killerid) || PlayerPaintballing[killerid] != 1))
+	if(has_killer && (!IsAArm(killerid)|| !IsACop(killerid) || PlayerPaintballing[killerid] != 1))
 	{
 		if(PlayerInfo[killerid][pJailed] > 0 || !IsAArm(killerid)|| !IsACop(killerid) || PlayerPaintballing[killerid] != 1)
 		{}
@@ -322,12 +330,13 @@ hook OnPlayerDeath@6(playerid, killerid, WEAPON:reason)
 // Death_Phone
 hook OnPlayerDeath@7(playerid, killerid, WEAPON:reason)
 {
-	if (gPlayerCheckpointStatus[playerid] > 4 && gPlayerCheckpointStatus[playerid] < 11)
+	if(gPlayerCheckpointStatus[playerid] > 4 && gPlayerCheckpointStatus[playerid] < 11)
 	{
 		Cp_Clear(playerid);
 		gPlayerCheckpointStatus[playerid] = CHECKPOINT_NONE;
 	}
 	new caller = Mobile[playerid];
+
 	if(caller != NO_PLAYER)
 	{
 		if(caller >= 0 && caller < MAX_PLAYERS)
@@ -357,10 +366,10 @@ hook OnPlayerDeath@8(playerid, killerid, WEAPON:reason)
 		PlayerPaintballKills[killerid] ++;
 		if(PlayerPaintballKills[killerid] > PaintballWinnerKills)
 		{
-			
+
 			PaintballWinner = killerid;
 			PaintballWinnerKills = PlayerPaintballKills[killerid];
-			
+
 			foreach (new i : Player)
 			{
 				if(PlayerPaintballing[i] != 0)
@@ -390,9 +399,9 @@ hook OnPlayerDeath@9(playerid, killerid, WEAPON:reason)
 
 		return Y_HOOKS_BREAK_RETURN_1;
 	}
-	
-	
-	
+
+
+
 	if(IsAGang(killerid))
 	{
 		if(PlayerInfo[playerid][pMember] == 19 || PlayerInfo[playerid][pMember] == 3)
@@ -434,7 +443,7 @@ hook OnPlayerDeath@9(playerid, killerid, WEAPON:reason)
 			}
 		}
 	}
-	if (gPlayerCheckpointStatus[playerid] > 4 && gPlayerCheckpointStatus[playerid] < 11)
+	if(gPlayerCheckpointStatus[playerid] > 4 && gPlayerCheckpointStatus[playerid] < 11)
 	{
 		Cp_Clear(playerid);
 		gPlayerCheckpointStatus[playerid] = CHECKPOINT_NONE;

@@ -170,7 +170,7 @@ stock bool:DB_Connect()
 	mysql_log(ERROR | WARNING);
 	g_sql = mysql_connect_file("mysql.ini");
 
-	if (g_sql == MYSQL_INVALID_HANDLE || mysql_errno(g_sql) != 0)
+	if(g_sql == MYSQL_INVALID_HANDLE || mysql_errno(g_sql) != 0)
 	{
 		print("[db] could not connect to MySQL, check mysql.ini");
 
@@ -182,7 +182,7 @@ stock bool:DB_Connect()
 	// Column list used by the full account load
 	g_acc_select[0] = EOS;
 
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
 		new part[32];
 
@@ -195,14 +195,16 @@ stock bool:DB_Connect()
 	return true;
 }
 
+
 stock DB_Disconnect()
 {
-	if (g_sql != MYSQL_INVALID_HANDLE)
+	if(g_sql != MYSQL_INVALID_HANDLE)
 	{
 		mysql_close(g_sql);
 		g_sql = MYSQL_INVALID_HANDLE;
 	}
 }
+
 
 hook OnGameModeInit()
 {
@@ -211,12 +213,14 @@ hook OnGameModeInit()
 	return 1;
 }
 
+
 public OnQueryError(errorid, const error[], const callback[], const query[], MySQL:handle)
 {
 	printf("[db] query error %i: %s (callback '%s')", errorid, error, callback);
 
 	return 1;
 }
+
 
 stock Acc_LoadQuery(accountid, query[], size)
 {
@@ -227,9 +231,9 @@ stock Acc_LoadQuery(accountid, query[], size)
 
 stock Acc_ColumnIndex(const column[])
 {
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
-		if (!strcmp(g_acc_cols[i][accName], column, false))
+		if(!strcmp(g_acc_cols[i][accName], column, false))
 		{
 			return i;
 		}
@@ -238,14 +242,15 @@ stock Acc_ColumnIndex(const column[])
 	return -1;
 }
 
+
 stock Acc_FindOnline(const name[])
 {
-	
+
 
 	foreach (new i : Player)
 	{
 
-		if (!strcmp(PlayerInfo[i][pName], name, true))
+		if(!strcmp(PlayerInfo[i][pName], name, true))
 		{
 			return i;
 		}
@@ -253,6 +258,7 @@ stock Acc_FindOnline(const name[])
 
 	return INVALID_PLAYER_ID;
 }
+
 
 stock Acc_Reset(playerid)
 {
@@ -284,12 +290,11 @@ stock bool:Acc_NameExists(const name[])
 stock Acc_GetString(playerid, pInfo:field, dest[], size = sizeof dest)
 {
 	new len = 0;
-
 	dest[0] = EOS;
 
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
-		if (g_acc_cols[i][accType] == ACC_STR && g_acc_cols[i][accIdx] == _:field)
+		if(g_acc_cols[i][accType] == ACC_STR && g_acc_cols[i][accIdx] == _:field)
 		{
 			len = g_acc_cols[i][accLen];
 
@@ -297,11 +302,11 @@ stock Acc_GetString(playerid, pInfo:field, dest[], size = sizeof dest)
 		}
 	}
 
-	for (new k = 0; k < len && k < size - 1; k++)
+	for(new k = 0; k < len && k < size - 1; k++)
 	{
 		dest[k] = PlayerInfo[playerid][pInfo:(_:field + k)];
 
-		if (!dest[k])
+		if(!dest[k])
 		{
 			break;
 		}
@@ -310,11 +315,13 @@ stock Acc_GetString(playerid, pInfo:field, dest[], size = sizeof dest)
 	}
 }
 
+
 stock Acc_Rename(accountid, const newname[])
 {
 	new query[160];
 
 	mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `name` = '%e' WHERE `id` = %i", newname, accountid);
+
 	mysql_tquery(g_sql, query);
 }
 
@@ -323,11 +330,11 @@ stock Acc_Rename(accountid, const newname[])
 // Reads row 0 of the active cache into PlayerInfo[playerid].
 stock Acc_Fill(playerid)
 {
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
 		new idx = g_acc_cols[i][accIdx];
 
-		switch (g_acc_cols[i][accType])
+		switch(g_acc_cols[i][accType])
 		{
 			case ACC_INT:
 			{
@@ -351,11 +358,11 @@ stock Acc_Fill(playerid)
 
 				cache_get_value_name(0, g_acc_cols[i][accName], text, sizeof text);
 
-				for (new k = 0; k < len; k++)
+				for(new k = 0; k < len; k++)
 				{
 					PlayerInfo[playerid][pInfo:(idx + k)] = text[k];
 
-					if (!text[k])
+					if(!text[k])
 					{
 						break;
 					}
@@ -370,7 +377,7 @@ stock Acc_Fill(playerid)
 // Remembers the loaded row as "what the database holds".
 stock Acc_SyncShadow(playerid)
 {
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
 		Acc_ShadowCopy(playerid, i);
 	}
@@ -378,47 +385,49 @@ stock Acc_SyncShadow(playerid)
 	g_acc_shadow_ok[playerid] = true;
 }
 
+
 stock Acc_ShadowCopy(playerid, col)
 {
 	new idx = g_acc_cols[col][accIdx];
 
-	if (g_acc_cols[col][accType] != ACC_STR)
+	if(g_acc_cols[col][accType] != ACC_STR)
 	{
 		g_acc_shadow[playerid][pInfo:idx] = PlayerInfo[playerid][pInfo:idx];
 
 		return;
 	}
 
-	for (new k = 0; k < g_acc_cols[col][accLen]; k++)
+	for(new k = 0; k < g_acc_cols[col][accLen]; k++)
 	{
 		g_acc_shadow[playerid][pInfo:(idx + k)] = PlayerInfo[playerid][pInfo:(idx + k)];
 
-		if (!PlayerInfo[playerid][pInfo:(idx + k)])
+		if(!PlayerInfo[playerid][pInfo:(idx + k)])
 		{
 			break;
 		}
 	}
 }
 
+
 stock bool:Acc_ColumnChanged(playerid, col)
 {
 	new idx = g_acc_cols[col][accIdx];
 
-	if (g_acc_cols[col][accType] != ACC_STR)
+	if(g_acc_cols[col][accType] != ACC_STR)
 	{
 		return (g_acc_shadow[playerid][pInfo:idx] != PlayerInfo[playerid][pInfo:idx]);
 	}
 
-	for (new k = 0; k < g_acc_cols[col][accLen]; k++)
+	for(new k = 0; k < g_acc_cols[col][accLen]; k++)
 	{
 		new current = PlayerInfo[playerid][pInfo:(idx + k)];
 
-		if (g_acc_shadow[playerid][pInfo:(idx + k)] != current)
+		if(g_acc_shadow[playerid][pInfo:(idx + k)] != current)
 		{
 			return true;
 		}
 
-		if (!current)
+		if(!current)
 		{
 			break;
 		}
@@ -430,7 +439,7 @@ stock bool:Acc_ColumnChanged(playerid, col)
 // Writes only the columns that differ from the last known database row. full = true writes every column (planned save before a restart).
 stock Acc_Save(playerid, bool:full = false)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid) || g_acc_id[playerid] <= 0)
+	if(playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid) || g_acc_id[playerid] <= 0)
 	{
 		return 0;
 	}
@@ -442,11 +451,11 @@ stock Acc_Save(playerid, bool:full = false)
 	GetPlayerHealth(playerid, PlayerInfo[playerid][pHealth]);
 
 	// pLastIp keeps the address of the last visit
-	for (new k = 0; k < sizeof ip; k++)
+	for(new k = 0; k < sizeof ip; k++)
 	{
 		PlayerInfo[playerid][pInfo:(_:pLastIp + k)] = ip[k];
 
-		if (!ip[k])
+		if(!ip[k])
 		{
 			break;
 		}
@@ -455,22 +464,21 @@ stock Acc_Save(playerid, bool:full = false)
 	new bool:everything = (full || !g_acc_shadow_ok[playerid]);
 	static bool:changed[ACC_COL_COUNT];
 	new count = 0;
-
 	g_acc_query[0] = EOS;
 	strcat(g_acc_query, "UPDATE `"ACC_TABLE"` SET ", sizeof g_acc_query);
 
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
 		changed[i] = (everything || Acc_ColumnChanged(playerid, i));
 
-		if (!changed[i])
+		if(!changed[i])
 		{
 			continue;
 		}
 
 		new part[192], idx = g_acc_cols[i][accIdx];
 
-		switch (g_acc_cols[i][accType])
+		switch(g_acc_cols[i][accType])
 		{
 			case ACC_INT:
 			{
@@ -486,11 +494,11 @@ stock Acc_Save(playerid, bool:full = false)
 			{
 				new text[128], escaped[260];
 
-				for (new k = 0; k < g_acc_cols[i][accLen]; k++)
+				for(new k = 0; k < g_acc_cols[i][accLen]; k++)
 				{
 					text[k] = PlayerInfo[playerid][pInfo:(idx + k)];
 
-					if (!text[k])
+					if(!text[k])
 					{
 						break;
 					}
@@ -506,7 +514,7 @@ stock Acc_Save(playerid, bool:full = false)
 		count++;
 	}
 
-	if (!count)
+	if(!count)
 	{
 		return 1;
 	}
@@ -516,7 +524,7 @@ stock Acc_Save(playerid, bool:full = false)
 	format(tail, sizeof tail, " WHERE `id` = %i", g_acc_id[playerid]);
 	strcat(g_acc_query, tail, sizeof g_acc_query);
 
-	if (strlen(g_acc_query) >= ACC_QUERY_SIZE - 64)
+	if(strlen(g_acc_query) >= ACC_QUERY_SIZE - 64)
 	{
 		print("[db] account save query is too long, enlarge ACC_QUERY_SIZE");
 
@@ -524,9 +532,9 @@ stock Acc_Save(playerid, bool:full = false)
 	}
 
 	// the shadow follows only what was queued; a failed query invalidates it (Acc_OnSaved) so the next save writes everything
-	for (new i = 0; i < ACC_COL_COUNT; i++)
+	for(new i = 0; i < ACC_COL_COUNT; i++)
 	{
-		if (changed[i])
+		if(changed[i])
 		{
 			Acc_ShadowCopy(playerid, i);
 		}
@@ -538,16 +546,17 @@ stock Acc_Save(playerid, bool:full = false)
 	return 1;
 }
 
+
 public Acc_OnSaved(playerid, session)
 {
-	if (mysql_errno(g_sql) == 0)
+	if(mysql_errno(g_sql) == 0)
 	{
 		return 1;
 	}
 
 	printf("[db] account save failed, errno %i", mysql_errno(g_sql));
 
-	if (playerid >= 0 && playerid < MAX_PLAYERS && IsPlayerConnected(playerid) && g_auth_session[playerid] == session)
+	if(playerid >= 0 && playerid < MAX_PLAYERS && IsPlayerConnected(playerid) && g_auth_session[playerid] == session)
 	{
 		g_acc_shadow_ok[playerid] = false;
 	}
@@ -563,23 +572,24 @@ stock Acc_Lookup(playerid)
 
 	Acc_Reset(playerid);
 
-	if (g_sql == MYSQL_INVALID_HANDLE)
+	if(g_sql == MYSQL_INVALID_HANDLE)
 	{
 		SendClientMessage(playerid, COLOR_LIGHTRED, "База данных недоступна, зайдите позже.");
 		DelayKick(playerid);
 
 		return;
 	}
-	
+
 	printf("[auth] account lookup for %i: '%s'", playerid, PlayerInfo[playerid][pName]); // audit auth trace
 	mysql_format(g_sql, query, sizeof query,
 		"SELECT `id`, `password_hash`, `admin_pin_hash`, `ip_key_hash` FROM `"ACC_TABLE"` WHERE `name` = '%e' LIMIT 1", PlayerInfo[playerid][pName]);
 	mysql_tquery(g_sql, query, "Acc_OnLookup", "ii", playerid, g_auth_session[playerid]);
 }
 
+
 public Acc_OnLookup(playerid, session)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid) || g_auth_session[playerid] != session)
+	if(playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid) || g_auth_session[playerid] != session)
 	{
 		return 0;
 	}
@@ -587,7 +597,7 @@ public Acc_OnLookup(playerid, session)
 	g_acc_ready[playerid] = true;
 	gPlayerAccount[playerid] = 0;
 
-	if (cache_num_rows() > 0)
+	if(cache_num_rows() > 0)
 	{
 		cache_get_value_name_int(0, "id", g_acc_id[playerid]);
 		cache_get_value_name(0, "password_hash", g_acc_hash[playerid], BCRYPT_HASH_LENGTH);
@@ -596,7 +606,7 @@ public Acc_OnLookup(playerid, session)
 		gPlayerAccount[playerid] = 1;
 	}
 
-	if (g_acc_wait_dialog[playerid])
+	if(g_acc_wait_dialog[playerid])
 	{
 		g_acc_wait_dialog[playerid] = false;
 		Auth_ShowEntry(playerid);
@@ -613,14 +623,14 @@ stock bool:Acc_SetInt(const name[], const column[], value)
 {
 	new col = Acc_ColumnIndex(column);
 
-	if (col == -1 || g_acc_cols[col][accType] != ACC_INT)
+	if(col == -1 || g_acc_cols[col][accType] != ACC_INT)
 	{
 		return false;
 	}
 
 	new online = Acc_FindOnline(name);
 
-	if (online != INVALID_PLAYER_ID && g_acc_id[online] > 0)
+	if(online != INVALID_PLAYER_ID && g_acc_id[online] > 0)
 	{
 		PlayerInfo[online][pInfo:g_acc_cols[col][accIdx]] = value;
 	}
@@ -628,31 +638,33 @@ stock bool:Acc_SetInt(const name[], const column[], value)
 	new query[192];
 
 	mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `%s` = %i WHERE `name` = '%e'", g_acc_cols[col][accName], value, name);
+
 	mysql_tquery(g_sql, query);
 
 	return true;
 }
 
+
 stock bool:Acc_SetStr(const name[], const column[], const value[])
 {
 	new col = Acc_ColumnIndex(column);
 
-	if (col == -1 || g_acc_cols[col][accType] != ACC_STR)
+	if(col == -1 || g_acc_cols[col][accType] != ACC_STR)
 	{
 		return false;
 	}
 
 	new online = Acc_FindOnline(name);
 
-	if (online != INVALID_PLAYER_ID && g_acc_id[online] > 0)
+	if(online != INVALID_PLAYER_ID && g_acc_id[online] > 0)
 	{
 		new idx = g_acc_cols[col][accIdx];
 
-		for (new k = 0; k < g_acc_cols[col][accLen]; k++)
+		for(new k = 0; k < g_acc_cols[col][accLen]; k++)
 		{
 			PlayerInfo[online][pInfo:(idx + k)] = value[k];
 
-			if (!value[k])
+			if(!value[k])
 			{
 				break;
 			}
@@ -664,14 +676,16 @@ stock bool:Acc_SetStr(const name[], const column[], const value[])
 	new query[320];
 
 	mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `%s` = '%e' WHERE `name` = '%e'", g_acc_cols[col][accName], value, name);
+
 	mysql_tquery(g_sql, query);
 
 	return true;
 }
 
+
 stock Acc_SetEmail(playerid, const email[])
 {
-	if (g_acc_id[playerid] <= 0)
+	if(g_acc_id[playerid] <= 0)
 	{
 		return 0;
 	}
@@ -679,6 +693,7 @@ stock Acc_SetEmail(playerid, const email[])
 	new query[192];
 
 	mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `email` = '%e' WHERE `id` = %i", email, g_acc_id[playerid]);
+
 	mysql_tquery(g_sql, query);
 
 	return 1;

@@ -8,6 +8,7 @@
 stock Broadcast_All(color,const string[])
 {
 	SendClientMessageToAll(color, "%s", string);
+
 	return 1;
 }
 
@@ -16,13 +17,15 @@ stock Broadcast_Admin(color,const string[],level)
 {
 	foreach (new i : Player)
 	{
-		if (PlayerInfo[i][pAdmin] >= level)
+		if(PlayerInfo[i][pAdmin] >= level)
 		{
 			SendClientMessage(i, color, "%s", string);
 		}
 	}
+
 	return 1;
 }
+
 
 stock Broadcast_Ooc(color,const string[])
 {
@@ -35,6 +38,7 @@ stock Broadcast_Ooc(color,const string[])
 	}
 }
 
+
 stock Broadcast_LsNews(color,const string[])
 {
 	foreach (new i : Player)
@@ -45,6 +49,7 @@ stock Broadcast_LsNews(color,const string[])
 		}
 	}
 }
+
 
 stock Broadcast_LvNews(color,const string[])
 {
@@ -57,6 +62,7 @@ stock Broadcast_LvNews(color,const string[])
 	}
 }
 
+
 stock Broadcast_News(color,const string[])
 {
 	foreach (new i : Player)
@@ -67,7 +73,6 @@ stock Broadcast_News(color,const string[])
 		}
 	}
 }
-
 
 
 stock SendTeamMessage(color, const string[])
@@ -84,7 +89,6 @@ stock SendTeamMessage(color, const string[])
 }
 
 
-
 stock SendRadioMessage(member, color, const string[])
 {
 	foreach (new i : Player)
@@ -95,6 +99,7 @@ stock SendRadioMessage(member, color, const string[])
 		}
 	}
 }
+
 
 stock SendJobMessage(job, color, const string[])
 {
@@ -122,6 +127,7 @@ stock SendFamilyMessage(family, color, const string[])
 	}
 }
 
+
 stock SendGangMessage(color, const string[])
 {
 	foreach (new i : Player)
@@ -137,6 +143,7 @@ stock SendGangMessage(color, const string[])
 
 	return 1;
 }
+
 
 stock SendCopsMessage(color, const string[])
 {

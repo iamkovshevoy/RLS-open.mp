@@ -13,7 +13,7 @@
 // Blocking read, used only while the gamemode starts. The variable keeps its value if the key is missing.
 stock Store_GetInt(const key[], &value)
 {
-	if (g_sql == MYSQL_INVALID_HANDLE)
+	if(g_sql == MYSQL_INVALID_HANDLE)
 	{
 		return 0;
 	}
@@ -24,7 +24,7 @@ stock Store_GetInt(const key[], &value)
 
 	new Cache:result = mysql_query(g_sql, query, true), bool:found = (cache_num_rows() > 0);
 
-	if (found)
+	if(found)
 	{
 		cache_get_value_name_int(0, "value", value);
 	}
@@ -34,9 +34,10 @@ stock Store_GetInt(const key[], &value)
 	return found;
 }
 
+
 stock Store_SetInt(const key[], value)
 {
-	if (g_sql == MYSQL_INVALID_HANDLE)
+	if(g_sql == MYSQL_INVALID_HANDLE)
 	{
 		return 0;
 	}

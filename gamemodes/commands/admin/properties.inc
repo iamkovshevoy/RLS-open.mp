@@ -9,7 +9,7 @@ cmd:house(playerid, params[])
 {
 	extract params -> new housenum; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /house [housenumber]");
 
-	if (housenum < 0 || housenum >= sizeof(HouseInfo))
+	if(housenum < 0 || housenum >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
@@ -20,12 +20,13 @@ cmd:house(playerid, params[])
 	return 1;
 }
 
+
 flags:sethousemats(CMD_ADMIN_6)
 cmd:sethousemats(playerid, params[])
 {
 	extract params -> new house, value; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /sethousemats [квартира] [маты дома]");
 
-	if (!CMD_IN_RANGE(house, HouseInfo))
+	if(!CMD_IN_RANGE(house, HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -37,12 +38,13 @@ cmd:sethousemats(playerid, params[])
 	return 1;
 }
 
+
 flags:setcena(CMD_ADMIN_6)
 cmd:setcena(playerid, params[])
 {
 	extract params -> new house, value; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setcena [квартира] [цена]");
 
-	if (!CMD_IN_RANGE(house, HouseInfo))
+	if(!CMD_IN_RANGE(house, HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -54,12 +56,13 @@ cmd:setcena(playerid, params[])
 	return 1;
 }
 
+
 flags:setbizcena(CMD_ADMIN_6)
 cmd:setbizcena(playerid, params[])
 {
 	extract params -> new bizz, value; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setbizcena [биз] [цена]");
 
-	if (!CMD_IN_RANGE(bizz, BizzInfo))
+	if(!CMD_IN_RANGE(bizz, BizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -72,12 +75,13 @@ cmd:setbizcena(playerid, params[])
 	return 1;
 }
 
+
 flags:setsbizcena(CMD_ADMIN_6)
 cmd:setsbizcena(playerid, params[])
 {
 	extract params -> new bizz, value; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setsbizcena [биз] [цена]");
 
-	if (!CMD_IN_RANGE(bizz, SBizzInfo))
+	if(!CMD_IN_RANGE(bizz, SBizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -94,12 +98,13 @@ cmd:setsbizcena(playerid, params[])
 	return 1;
 }
 
+
 flags:setbizprod(CMD_ADMIN_6)
 cmd:setbizprod(playerid, params[])
 {
 	extract params -> new bizz, value; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setbizprod [биз] [прод]");
 
-	if (!CMD_IN_RANGE(bizz, BizzInfo))
+	if(!CMD_IN_RANGE(bizz, BizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -112,12 +117,13 @@ cmd:setbizprod(playerid, params[])
 	return 1;
 }
 
+
 flags:setsbizprod(CMD_ADMIN_6)
 cmd:setsbizprod(playerid, params[])
 {
 	extract params -> new bizz, value; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setsbizprod [биз] [прод]");
 
-	if (!CMD_IN_RANGE(bizz, SBizzInfo))
+	if(!CMD_IN_RANGE(bizz, SBizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -130,12 +136,13 @@ cmd:setsbizprod(playerid, params[])
 	return 1;
 }
 
+
 flags:setmesto(CMD_ADMIN_6)
 cmd:setmesto(playerid, params[])
 {
 	extract params -> new biz; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setmesto [ мастерскую ]");
 
-	if (!CMD_IN_RANGE(biz, AvtoInfo))
+	if(!CMD_IN_RANGE(biz, AvtoInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -148,12 +155,13 @@ cmd:setmesto(playerid, params[])
 	return 1;
 }
 
+
 flags:setpic(CMD_ADMIN_6)
 cmd:setpic(playerid, params[])
 {
 	extract params -> new biz; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setpic [мастерская]");
 
-	if (!CMD_IN_RANGE(biz, AvtoInfo))
+	if(!CMD_IN_RANGE(biz, AvtoInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -172,12 +180,13 @@ cmd:setpic(playerid, params[])
 	return 1;
 }
 
+
 flags:setbizbar(CMD_ADMIN_6)
 cmd:setbizbar(playerid, params[])
 {
 	extract params -> new biz; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setbizbar [бизнес]");
 
-	if (!CMD_IN_RANGE(biz, BizzInfo))
+	if(!CMD_IN_RANGE(biz, BizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер!");
 	}
@@ -195,19 +204,20 @@ cmd:setbizbar(playerid, params[])
 	return 1;
 }
 
+
 flags:gzcolor(CMD_ADMIN_6)
 cmd:gzcolor(playerid, params[])
 {
 	extract params -> new gang; else return SendClientMessage(playerid, -1, "Введите: /gzcolor [банда]");
 
-	if (!IsInAllowedF(gang))
+	if(!IsInAllowedF(gang))
 	{
 		return SendClientMessage(playerid, -1, "Введите: /gzcolor [банда]");
 	}
 
-	for (new i = 0; i < sizeof(GZInfo); i++)
+	for(new i = 0; i < sizeof(GZInfo); i++)
 	{
-		if (Player_InRect(playerid, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3]))
+		if(Player_InRect(playerid, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3]))
 		{
 			GZInfo[i][gOwnerFaction] = gang;
 			GangZoneStopFlashForAll(GZInfo[i][gID]);
@@ -223,12 +233,13 @@ cmd:gzcolor(playerid, params[])
 	return 1;
 }
 
+
 flags:biz(CMD_ADMIN_5)
 cmd:biz(playerid, params[])
 {
 	extract params -> new num; else return SendClientMessage(playerid, COLOR_GRAD2, "Введите: /biz [biznumber]");
 
-	if (!CMD_IN_RANGE(num, BizzInfo))
+	if(!CMD_IN_RANGE(num, BizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер бизнеса!");
 	}
@@ -242,12 +253,13 @@ cmd:biz(playerid, params[])
 	return 1;
 }
 
+
 flags:mast(CMD_ADMIN_5)
 cmd:mast(playerid, params[])
 {
 	extract params -> new num; else return SendClientMessage(playerid, COLOR_GRAD2, "Введите: /mast [mast]");
 
-	if (!CMD_IN_RANGE(num, AvtoInfo))
+	if(!CMD_IN_RANGE(num, AvtoInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер мастерской!");
 	}
@@ -259,12 +271,13 @@ cmd:mast(playerid, params[])
 	return 1;
 }
 
+
 flags:sbiz(CMD_ADMIN_6)
 cmd:sbiz(playerid, params[])
 {
 	extract params -> new num; else return SendClientMessage(playerid, COLOR_GRAD2, "Введите: /sbiz [biznumber]");
 
-	if (!CMD_IN_RANGE(num, SBizzInfo))
+	if(!CMD_IN_RANGE(num, SBizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер бизнеса!");
 	}
@@ -274,19 +287,20 @@ cmd:sbiz(playerid, params[])
 	return 1;
 }
 
+
 flags:asellsbiz(CMD_ADMIN_6)
 cmd:asellsbiz(playerid, params[])
 {
 	extract params -> new sbiz; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /asellsbiz [sbizid]");
 
-	if (!CMD_IN_RANGE(sbiz, SBizzInfo))
+	if(!CMD_IN_RANGE(sbiz, SBizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер бизнеса!");
 	}
 
 	new msg[96];
 
-	if (SBizzInfo[sbiz][sbOwned])
+	if(SBizzInfo[sbiz][sbOwned])
 	{
 		Acc_SetInt(SBizzInfo[sbiz][sbOwner], "business_key", NO_BUSINESS); // audit mysql
 	}
@@ -303,21 +317,22 @@ cmd:asellsbiz(playerid, params[])
 	return 1;
 }
 
+
 flags:asellhouse(CMD_ADMIN_6)
 cmd:asellhouse(playerid, params[])
 {
 	extract params -> new house; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /asellhouse [houseid]");
 
-	if (!CMD_IN_RANGE(house, HouseInfo))
+	if(!CMD_IN_RANGE(house, HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
 
 	new
-		
+
 		msg[96];
 
-	if (HouseInfo[house][hOwned])
+	if(HouseInfo[house][hOwned])
 	{
 		Acc_SetInt(HouseInfo[house][hOwner], "house_key", NO_HOUSE); // audit mysql
 	}
@@ -327,13 +342,14 @@ cmd:asellhouse(playerid, params[])
 	HouseInfo[house][hOwned] = 0;
 	strmid(HouseInfo[house][hOwner], "The State", 0, strlen("The State"), 255);
 	SendClientMessage(playerid, COLOR_GREY, "Квартира продана");
-	
+
 	format(msg, sizeof msg, " * Admin %s sell house, House ID: %i", PlayerInfo[playerid][pName], house);
 	Log_Admin(msg);
 	BuyHouse();
 
 	return 1;
 }
+
 
 flags:setmats(CMD_ADMIN_6)
 cmd:setmats(playerid, params[])
@@ -349,53 +365,62 @@ cmd:setmats(playerid, params[])
 
 	new msg[64];
 
-	switch (stat)
+	switch(stat)
 	{
 		case 1:
 		{
 			armmatbi = amount;
 			format(msg, sizeof msg, "Маты LVA изменены на: %i", amount);
 		}
+
 		case 2:
 		{
 			armmatsf = amount;
 			format(msg, sizeof msg, "Маты SFA изменены на: %i", amount);
 		}
+
 		case 3:
 		{
 			fbimats = amount;
 			format(msg, sizeof msg, "Маты FBI изменены на: %i", amount);
 		}
+
 		case 4:
 		{
 			lspdmatbi = amount;
 			format(msg, sizeof msg, "Маты LSPD изменены на: %i", amount);
 		}
+
 		case 5:
 		{
 			sfpdmats = amount;
 			format(msg, sizeof msg, "Маты SFPD изменены на: %i", amount);
 		}
+
 		case 6:
 		{
 			lvpdmats = amount;
 			format(msg, sizeof msg, "Маты LVPD изменены на: %i", amount);
 		}
+
 		case 7:
 		{
 			yakuzamats = amount;
 			format(msg, sizeof msg, "Маты YAKUZA изменены на: %i", amount);
 		}
+
 		case 8:
 		{
 			lcnmats = amount;
 			format(msg, sizeof msg, "Маты LCN изменены на: %i", amount);
 		}
+
 		case 9:
 		{
 			rmmats = amount;
 			format(msg, sizeof msg, "Маты РМ изменены на: %i", amount);
 		}
+
 		default:
 		{
 			return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка]");
@@ -409,53 +434,54 @@ cmd:setmats(playerid, params[])
 	return 1;
 }
 
+
 cmd:tupdate(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 2)
+	if(PlayerInfo[playerid][pJob] != 2)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не механик!");
 	}
 
-	if (!Workshop_Near(playerid))
+	if(!Workshop_Near(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в мастерской!");
 	}
 
-	if (IsPlayerInAnyVehicle(playerid))
+	if(IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя использовать в машине");
 	}
 
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /tupdate [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (!ProxDetectorS(10.0, playerid, targetid))
+	if(!ProxDetectorS(10.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек далеко от Вас");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (tuneOrdered[targetid] == 0)
+	if(tuneOrdered[targetid] == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек ничего не заказывал!");
 	}
 
-	if (!IsPlayerInAnyVehicle(targetid))
+	if(!IsPlayerInAnyVehicle(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек не в машине!");
 	}
 
 	new workshop = mechanicJob[playerid];
 
-	if (workshop < 0 || workshop >= sizeof(AvtoInfo))
+	if(workshop < 0 || workshop >= sizeof(AvtoInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в мастерской!");
 	}
@@ -465,49 +491,49 @@ cmd:tupdate(playerid, params[])
 	ApplyAnimation(playerid, "GANGS", "hndshkba", 4.1, false, true, true, true, 1, FORCE_SYNC:1);
 	clearanim[playerid] = 7;
 
-	if (carWheels[targetid] > 0)
+	if(carWheels[targetid] > 0)
 	{
 		PlayerInfo[targetid][pCarWheels] = carWheels[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Колёса установлены!");
 	}
 
-	if (carSpoiler[targetid] > 0)
+	if(carSpoiler[targetid] > 0)
 	{
 		PlayerInfo[targetid][pSpoiler] = carSpoiler[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Spoiler установлен!");
 	}
 
-	if (carBumper1[targetid] > 0)
+	if(carBumper1[targetid] > 0)
 	{
 		PlayerInfo[targetid][pCarBumper1] = carBumper1[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Передний бампер установлен!");
 	}
 
-	if (carBumper2[targetid] > 0)
+	if(carBumper2[targetid] > 0)
 	{
 		PlayerInfo[targetid][pCarBumper2] = carBumper2[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Задний бампер установлен!");
 	}
 
-	if (carColor[targetid] < 255)
+	if(carColor[targetid] < 255)
 	{
 		PlayerInfo[targetid][pCarColor] = carColor[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Цвет установлен!");
 	}
 
-	if (carNitro[targetid] > 0)
+	if(carNitro[targetid] > 0)
 	{
 		PlayerInfo[targetid][pCarNitro] = carNitro[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Нитро установлено!");
 	}
 
-	if (carHydraulics[targetid] > 0)
+	if(carHydraulics[targetid] > 0)
 	{
 		PlayerInfo[targetid][pCarHydraulics] = carHydraulics[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Гидравлика установлена!");
 	}
 
-	if (repairdvig[targetid] > 0)
+	if(repairdvig[targetid] > 0)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "Данный клиент еще заказывал ремонт двигателя, введите /repairdvig!");
 	}
@@ -531,7 +557,7 @@ cmd:tupdate(playerid, params[])
 	SetPlayerCameraLookAt(targetid, 608.4196, -14.1343, 1000.5436);
 	tuneOrdered[targetid] = 0;
 
-	if (carPaintjob[targetid] < 255)
+	if(carPaintjob[targetid] < 255)
 	{
 		PlayerInfo[targetid][pCarPaintjob] = carPaintjob[targetid];
 		SendClientMessage(playerid, COLOR_WHITE, "Покраска установлена!");
@@ -541,7 +567,7 @@ cmd:tupdate(playerid, params[])
 
 	AvtoInfo[workshop][abTill] += 1000;
 
-	if (AvtoInfo[workshop][abTill] < AvtoInfo[workshop][abSalary])
+	if(AvtoInfo[workshop][abTill] < AvtoInfo[workshop][abSalary])
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "На счету автомастерской нет денег!");
 	}
@@ -556,12 +582,13 @@ cmd:tupdate(playerid, params[])
 	return 1;
 }
 
+
 flags:asellbiz(CMD_ADMIN_5)
 cmd:asellbiz(playerid, params[])
 {
 	extract params -> new biz; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /asellbiz [bizid]");
 
-	if (!CMD_IN_RANGE(biz, BizzInfo))
+	if(!CMD_IN_RANGE(biz, BizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер бизнеса!");
 	}
@@ -570,7 +597,7 @@ cmd:asellbiz(playerid, params[])
 		owner = Player_FindByName(BizzInfo[biz][bOwner]),
 		text[96];
 
-	if (owner != INVALID_PLAYER_ID)
+	if(owner != INVALID_PLAYER_ID)
 	{
 		PlayerInfo[owner][pBusinessKey] = NO_BUSINESS;
 	}
@@ -585,7 +612,7 @@ cmd:asellbiz(playerid, params[])
 	format(text, sizeof text, "Цена: %i\nБизнес продаётся", BizzInfo[biz][bBuyPrice]);
 	Update3DTextLabelText(BizzInfo[biz][bLabel], COLOR_YELLOW, text);
 	OnPropUpdate();
-	
+
 	format(text, sizeof text, " * Admin %s sell house, Bizz ID: %i", PlayerInfo[playerid][pName], biz);
 	Log_Admin(text);
 	SendAdminActionToAdmins(playerid, "продал бизнес");
@@ -593,12 +620,13 @@ cmd:asellbiz(playerid, params[])
 	return 1;
 }
 
+
 flags:aselltune(CMD_ADMIN_5)
 cmd:aselltune(playerid, params[])
 {
 	extract params -> new workshop; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /aselltune [тюн]");
 
-	if (!CMD_IN_RANGE(workshop, AvtoInfo))
+	if(!CMD_IN_RANGE(workshop, AvtoInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер мастерской!");
 	}
@@ -607,7 +635,7 @@ cmd:aselltune(playerid, params[])
 		owner = Player_FindByName(AvtoInfo[workshop][abOwner]),
 		text[96];
 
-	if (owner != INVALID_PLAYER_ID)
+	if(owner != INVALID_PLAYER_ID)
 	{
 		PlayerInfo[owner][pWorkshopKey] = NO_WORKSHOP;
 	}

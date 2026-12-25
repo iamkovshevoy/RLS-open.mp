@@ -18,12 +18,13 @@ cmd:hpall(playerid, params[])
 	return 1;
 }
 
+
 flags:setklass(CMD_ADMIN_6)
 cmd:setklass(playerid, params[])
 {
 	extract params -> new house, klass; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setklass [квартира] [класс]");
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
@@ -35,12 +36,13 @@ cmd:setklass(playerid, params[])
 	return 1;
 }
 
+
 flags:getschet(CMD_ADMIN_6)
 cmd:getschet(playerid, params[])
 {
 	extract params -> new house; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /getschet [квартира]");
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
@@ -51,12 +53,13 @@ cmd:getschet(playerid, params[])
 	return 1;
 }
 
+
 flags:setschet(CMD_ADMIN_6)
 cmd:setschet(playerid, params[])
 {
 	extract params -> new house, cena; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setschet [квартира] [счет дома]");
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный номер дома!");
 	}
@@ -92,7 +95,7 @@ cmd:skin(playerid, params[])
 {
 	extract params -> new skinid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /skin [id скина]");
 
-	if (skinid < 1 || skinid > 299)
+	if(skinid < 1 || skinid > 299)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неправильный ID скина!");
 	}
@@ -105,10 +108,11 @@ cmd:skin(playerid, params[])
 	return 1;
 }
 
+
 flags:hp(CMD_ADMIN_1)
 cmd:hp(playerid, params[])
 {
-	if (IsPlayerInAnyVehicle(playerid))
+	if(IsPlayerInAnyVehicle(playerid))
 	{
 		new vehicleid = GetPlayerVehicleID(playerid);
 
@@ -124,27 +128,28 @@ cmd:hp(playerid, params[])
 	return 1;
 }
 
+
 flags:givegun(CMD_ADMIN_5)
 cmd:givegun(playerid, params[])
 {
 	extract params -> new player:targetid, gun, ammo; else return SendClientMessage(playerid, COLOR_WHITE, "Используйте: /givegun [id] [id оружия] [патроны]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (gun < 1 || gun > 46)
+	if(gun < 1 || gun > 46)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Неверный ID оружия!");
 	}
 
-	if (ammo < 1 || ammo > 9999)
+	if(ammo < 1 || ammo > 9999)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Нельзя меньше 1 или больше 9999 патронов!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -156,17 +161,18 @@ cmd:givegun(playerid, params[])
 	return 1;
 }
 
+
 flags:givemoney(CMD_ADMIN_6)
 cmd:givemoney(playerid, params[])
 {
 	extract params -> new player:targetid, money; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /givemoney [ид] [сумма]");
 
-	if (money < 1)
+	if(money < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Сумма должна быть больше нуля!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -182,13 +188,13 @@ cmd:givemoney(playerid, params[])
 	SendClientMessage(targetid, COLOR_WHITE, "- Пополнение счёта на сумму: %i вирт", money);
 	SendClientMessage(targetid, COLOR_WHITE, "- Ваши наличные: %i вирт", PlayerInfo[targetid][pCash]);
 
-	if (PlayerInfo[targetid][pDonateScore] >= 1000000)
+	if(PlayerInfo[targetid][pDonateScore] >= 1000000)
 	{
 		SendClientMessage(targetid, COLOR_WHITE, "- Вы получили статус: {FFA500}BRONZE VIP");
 		PlayerInfo[targetid][pDonateRank] = 1;
 	}
 
-	if (PlayerInfo[targetid][pDonateScore] >= 10000000)
+	if(PlayerInfo[targetid][pDonateScore] >= 10000000)
 	{
 		SendClientMessage(targetid, COLOR_WHITE, "- Вы получили статус: {FFA500}GOLD VIP");
 		PlayerInfo[targetid][pDonateRank] = 2;
@@ -200,12 +206,13 @@ cmd:givemoney(playerid, params[])
 	return 1;
 }
 
+
 flags:gm(CMD_ADMIN_2)
 cmd:gm(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /gm [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "[Ошибка] Игрок не найден!");
 	}
@@ -224,17 +231,18 @@ cmd:gm(playerid, params[])
 	return 1;
 }
 
+
 flags:freeze(CMD_ADMIN_2)
 cmd:freeze(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /freeze [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pAdmin] > 0)
+	if(PlayerInfo[targetid][pAdmin] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Администратор не может быть заморожен!");
 	}
@@ -243,7 +251,7 @@ cmd:freeze(playerid, params[])
 
 		msg[128];
 
-	
+
 	TogglePlayerControllable(targetid, false);
 	printf("Admin %s froze %s", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
 	format(msg, sizeof msg, "%s был заморожен администратором %s", PlayerInfo[targetid][pName], PlayerInfo[playerid][pName]);
@@ -252,12 +260,13 @@ cmd:freeze(playerid, params[])
 	return 1;
 }
 
+
 flags:unfreeze(CMD_ADMIN_2)
 cmd:unfreeze(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /unfreeze [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -266,7 +275,7 @@ cmd:unfreeze(playerid, params[])
 
 		msg[128];
 
-	
+
 	TogglePlayerControllable(targetid, true);
 	printf("Admin %s unfroze %s", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
 	format(msg, sizeof msg, "Администратор %s разморозил %s ", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
@@ -275,23 +284,24 @@ cmd:unfreeze(playerid, params[])
 	return 1;
 }
 
+
 flags:forceskin(CMD_ADMIN_3)
 cmd:forceskin(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_GRAD2, "Введите: /forceskin [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pMember] < 1)
+	if(PlayerInfo[targetid][pMember] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек ни где не состоит");
 	}
 
 	new
-		
+
 		string[96],
 		spawn = random(sizeof(gInviteSpawns));
 
@@ -320,17 +330,18 @@ cmd:forceskin(playerid, params[])
 	return 1;
 }
 
+
 flags:setskin(CMD_ADMIN_6)
 cmd:setskin(playerid, params[])
 {
 	extract params -> new player:targetid, skin; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setskin [id игрока/ник] [id скина]");
 
-	if (skin > 299 || skin < 1)
+	if(skin > 299 || skin < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неправильный ID скина!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -339,7 +350,7 @@ cmd:setskin(playerid, params[])
 
 		string[96];
 
-	
+
 	PlayerInfo[targetid][pSkin] = skin;
 	SetPlayerSkin(targetid, skin);
 
@@ -359,14 +370,14 @@ cmd:getstats(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /getstats [id]");
 
-	if (adminAccess[playerid] != 1)
+	if(adminAccess[playerid] != 1)
 	{
 		Auth_ShowPinDialog(playerid);
 
 		return 1;
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка] Человек не найден!");
 	}
@@ -380,12 +391,12 @@ cmd:getstats(playerid, params[])
 
 	text[0] = EOS;
 
-	if (faction < 0 || faction >= sizeof g_stats_org)
+	if(faction < 0 || faction >= sizeof g_stats_org)
 	{
 		faction = 0;
 	}
 
-	if (vip < 0 || vip >= sizeof g_stats_vip)
+	if(vip < 0 || vip >= sizeof g_stats_vip)
 	{
 		vip = 0;
 	}
@@ -404,17 +415,18 @@ cmd:getstats(playerid, params[])
 	return 1;
 }
 
+
 flags:uval(CMD_ADMIN_3)
 cmd:uval(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /uval [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pMember] <= 0)
+	if(PlayerInfo[targetid][pMember] <= 0)
 	{
 		return 1;
 	}
@@ -438,12 +450,13 @@ cmd:uval(playerid, params[])
 	return 1;
 }
 
+
 flags:sethp(CMD_ADMIN_5)
 cmd:sethp(playerid, params[])
 {
 	extract params -> new player:targetid, health; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /sethp [id] [уровень hp]");
 
-	if (!IsPlayerConnected(targetid) || health < 0 || health > 200)
+	if(!IsPlayerConnected(targetid) || health < 0 || health > 200)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный игрок или hp (0 - 200)");
 	}
@@ -455,18 +468,19 @@ cmd:sethp(playerid, params[])
 	return SendClientMessage(playerid, COLOR_WHITE, "Уровень hp игроку установлен");
 }
 
+
 flags:money(CMD_ADMIN_6)
 cmd:money(playerid, params[])
 {
 	extract params -> new player:targetid, amount; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /money [ид] [сумма]");
 
-	if (!IsPlayerConnected(targetid) || amount == 0 || amount < -1000000000 || amount > 1000000000)
+	if(!IsPlayerConnected(targetid) || amount == 0 || amount < -1000000000 || amount > 1000000000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неверный игрок или сумма");
 	}
 
 
-	
+
 	SendClientMessage(playerid, COLOR_WHITE, " %i вирт переведены на счёт игроку %s", amount, PlayerInfo[targetid][pName]);
 	PlayerInfo[targetid][pBank] += amount;
 	SendClientMessage(targetid, COLOR_WHITE, "- Пополнение счёта на сумму: %i вирт", amount);
@@ -538,14 +552,14 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 	new bool:ok = true;
 
 	// plain "set a numeric field within a range" stats
-	for (new i = 0; i < sizeof g_setstat; i++)
+	for(new i = 0; i < sizeof g_setstat; i++)
 	{
-		if (g_setstat[i][ssStat] != stat)
+		if(g_setstat[i][ssStat] != stat)
 		{
 			continue;
 		}
 
-		if (amount < g_setstat[i][ssMin] || amount > g_setstat[i][ssMax])
+		if(amount < g_setstat[i][ssMin] || amount > g_setstat[i][ssMax])
 		{
 			format(text, size, "[Ошибка] Значение вне допустимого диапазона");
 
@@ -558,19 +572,19 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 		return true;
 	}
 
-	switch (stat)
+	switch(stat)
 	{
 
 		case 8:
 		{
-			if (amount == 255)
+			if(amount == 255)
 			{
 				amount = NO_HOUSE; // 255 is still accepted as "no house"
 			}
 
 			ok = amount == NO_HOUSE || (amount >= 0 && amount < sizeof(HouseInfo));
 
-			if (ok)
+			if(ok)
 			{
 				PlayerInfo[targetid][pHouseKey] = amount;
 				format(text, size, "Дом игрока изменён на: %i", amount);
@@ -579,14 +593,14 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 
 		case 9:
 		{
-			if (amount == 255)
+			if(amount == 255)
 			{
 				amount = NO_BUSINESS; // 255 is still accepted as "no business"
 			}
 
 			ok = Setstat_BizKeyValid(amount);
 
-			if (ok)
+			if(ok)
 			{
 				PlayerInfo[targetid][pBusinessKey] = amount;
 				format(text, size, "Бизнес игрока изменён на: %i", amount);
@@ -597,7 +611,7 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 		{
 			ok = amount >= 0 && amount <= 24;
 
-			if (ok)
+			if(ok)
 			{
 				PlayerInfo[targetid][pMember] = amount;
 				PlayerInfo[targetid][pRank] = 1;
@@ -608,12 +622,11 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 		case 27, 28:
 		{
 			new house = PlayerInfo[targetid][pHouseKey];
-
 			ok = amount >= 0 && amount <= 255 && house >= 0 && house < sizeof(HouseInfo);
 
-			if (ok)
+			if(ok)
 			{
-				if (stat == 27)
+				if(stat == 27)
 				{
 					HouseInfo[house][hVehicleColor1] = amount;
 				}
@@ -630,7 +643,7 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 		{
 			ok = amount >= 0 && amount <= 1000000000;
 
-			if (ok)
+			if(ok)
 			{
 				PlayerInfo[targetid][pMarriedTo] = amount;
 				ClearMarriage(targetid);
@@ -640,14 +653,14 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 
 		case 34:
 		{
-			if (amount == 255)
+			if(amount == 255)
 			{
 				amount = NO_WORKSHOP; // 255 is still accepted as "no workshop"
 			}
 
 			ok = amount == NO_WORKSHOP || (amount >= 0 && amount < sizeof(AvtoInfo));
 
-			if (ok)
+			if(ok)
 			{
 				PlayerInfo[targetid][pWorkshopKey] = amount;
 				format(text, size, "Автомастерская: %i", amount);
@@ -662,7 +675,7 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 		}
 	}
 
-	if (!ok)
+	if(!ok)
 	{
 		format(text, size, "[Ошибка] Значение вне допустимого диапазона");
 	}
@@ -670,24 +683,25 @@ static bool:Setstat_Apply(targetid, stat, amount, text[], size)
 	return ok;
 }
 
+
 flags:setstat(CMD_ADMIN_6)
 cmd:setstat(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	extract params -> new player:targetid, stat, amount; else return Setstat_ShowUsage(playerid);
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	new text[96];
 
-	if (Setstat_Apply(targetid, stat, amount, text, sizeof text))
+	if(Setstat_Apply(targetid, stat, amount, text, sizeof text))
 	{
 		SendAdminActionToAdmins(playerid, "изменил параметр игрока (/setstat)");
 		OnPlayerUpdateRL(targetid);

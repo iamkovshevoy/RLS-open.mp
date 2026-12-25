@@ -8,7 +8,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 {
 	new string[512];
 
-	
+
 	for(new h = 0; h < sizeof(BizzInfo); h++)
 	{
 		new cena = BizzInfo[h][bPrice];
@@ -17,13 +17,15 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 		new cena4 = BizzInfo[h][bPrice] * 4;
 		new cena5 = BizzInfo[h][bPrice] * 5;
 		new cena6 = BizzInfo[h][bPrice] * 6;
+
 		if(response)
 		{
 			if(listitem == 0)
 			{
 				new Float:health;
+
 				GetPlayerHealth(playerid,health);
-				if (PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
+				if(PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
 				{
 					if(BizzInfo[h][bProducts] <= 0) return SendClientMessage(playerid, COLOR_GREY,"Нет продуктов");
 					if(PlayerInfo[playerid][pCash] < cena) return SendClientMessage(playerid, COLOR_GREY, "У вас нет столько денег на руках!");
@@ -41,6 +43,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 			else if(listitem == 1)////////////////////////////////////////////////////////////////
 			{
 				new Float:health;
+
 				GetPlayerHealth(playerid,health);
 				if(PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
 				{
@@ -60,6 +63,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 			else if(listitem == 2)
 			{
 				new Float:health;
+
 				GetPlayerHealth(playerid,health);
 				if(PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
 				{
@@ -79,6 +83,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 			else if(listitem == 3)
 			{
 				new Float:health;
+
 				GetPlayerHealth(playerid,health);
 				if(PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
 				{
@@ -100,6 +105,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 			else if(listitem == 4)////
 			{
 				new Float:health;
+
 				GetPlayerHealth(playerid,health);
 				if(PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
 				{
@@ -119,6 +125,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 			else if(listitem == 5)
 			{
 				new Float:health;
+
 				GetPlayerHealth(playerid,health);
 				if(PlayerToPoint(3, playerid,BizzInfo[h][bBarX], BizzInfo[h][bBarY], BizzInfo[h][bBarZ]))
 				{
@@ -145,6 +152,7 @@ DialogResponse:Dlg_MainMenu(playerid, response, listitem, inputtext[])
 
 	return 1;
 }
+
 
 DialogResponse:Dlg_ServicePick(playerid, response, listitem, inputtext[])
 {
@@ -220,6 +228,7 @@ DialogResponse:Dlg_ServicePick(playerid, response, listitem, inputtext[])
 	{
 		SetPlayerSpecialAction(playerid,SPECIAL_ACTION:SPECIAL_ACTION_STOPUSECELLPHONE);
 	}
+
 	return 1;
 
 }
@@ -252,9 +261,9 @@ static const g_directory[][E_DIRECTORY] =
 // Lists the online players who match a directory row (profession or faction) with their phone numbers
 stock Directory_Show(playerid, item)
 {
-	for (new r = 0; r < sizeof g_directory; r++)
+	for(new r = 0; r < sizeof g_directory; r++)
 	{
-		if (g_directory[r][drItem] != item)
+		if(g_directory[r][drItem] != item)
 		{
 			continue;
 		}
@@ -263,17 +272,17 @@ stock Directory_Show(playerid, item)
 
 		foreach (new i : Player)
 		{
-			if (g_directory[r][drMember] != -1 && PlayerInfo[i][pMember] != g_directory[r][drMember] && PlayerInfo[i][pMember] != g_directory[r][drMember2])
+			if(g_directory[r][drMember] != -1 && PlayerInfo[i][pMember] != g_directory[r][drMember] && PlayerInfo[i][pMember] != g_directory[r][drMember2])
 			{
 				continue;
 			}
 
-			if (g_directory[r][drRank] != -1 && PlayerInfo[i][pRank] != g_directory[r][drRank])
+			if(g_directory[r][drRank] != -1 && PlayerInfo[i][pRank] != g_directory[r][drRank])
 			{
 				continue;
 			}
 
-			if (g_directory[r][drJob] != -1 && PlayerInfo[i][pJob] != g_directory[r][drJob])
+			if(g_directory[r][drJob] != -1 && PlayerInfo[i][pJob] != g_directory[r][drJob])
 			{
 				continue;
 			}
@@ -331,7 +340,14 @@ DialogResponse:Dlg_DirectoryMenu(playerid, response, listitem, inputtext[])
 				{
 					if(PlayerInfo[i][pLeader]>0)
 					{
-						SendClientMessage(playerid, 0xF5DEB3AA, "%s: %s | Тел: %i", g_directory_leaders[PlayerInfo[i][pLeader] < sizeof g_directory_leaders ? PlayerInfo[i][pLeader] : 0], PlayerInfo[i][pName], PlayerInfo[i][pPhoneNumber]);
+						SendClientMessage(
+							playerid,
+							0xF5DEB3AA,
+							"%s: %s | Тел: %i",
+							g_directory_leaders[PlayerInfo[i][pLeader] < sizeof g_directory_leaders ? PlayerInfo[i][pLeader] : 0],
+							PlayerInfo[i][pName],
+							PlayerInfo[i][pPhoneNumber]
+						);
 					}
 				}
 			}
@@ -346,33 +362,74 @@ DialogResponse:Dlg_DirectoryMenu(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GpsMenu(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		if(listitem == 0)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_GpsPlaces, DIALOG_STYLE:DIALOG_STYLE_LIST, " Важные места", "[1] Автошкола\n[2] Банк Лос Сантос\n[3] Мэрия\n[4] Полицейский участок Лос Сантоса\n[5] Аэропорт Лос Сантоса\n[6] Аэропорт Сан Фиерро\n[7] Аэропорт Лас Вентураса\n[8] Заброшенный аэропорт Лас Вентураса\n[9] Церковь\n[10] Банк Сан Фиерро", "Выбрать", "<< Назад");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_GpsPlaces,
+				DIALOG_STYLE:DIALOG_STYLE_LIST,
+				" Важные места",
+				"[1] Автошкола\n[2] Банк Лос Сантос\n[3] Мэрия\n[4] Полицейский участок Лос Сантоса\n[5] Аэропорт Лос Сантоса\n[6] Аэропорт Сан Фиерро\n[7] Аэропорт Лас Вентураса\n[8] Заброшенный аэропорт Лас Вентураса\n[9] Церковь\n[10] Банк Сан Фиерро",
+				"Выбрать",
+				"<< Назад"
+			);
 			return 1;
 		}
 		else if(listitem == 1)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_GpsJobs, DIALOG_STYLE:DIALOG_STYLE_LIST, " Работы", "[1] Автопарк\n[2] Таксопарк\n[3] Стоянка машин ХотДогов\n[4] Склад продуктов\n[5] Нефтезавод\n[6] Работа грузчика\n[7] Развозчик материалов\n[8] Транспорт инкассаторов\n[9] Транспорт водителя мусоровоза", "Выбрать", "<< Назад");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_GpsJobs,
+				DIALOG_STYLE:DIALOG_STYLE_LIST,
+				" Работы",
+				"[1] Автопарк\n[2] Таксопарк\n[3] Стоянка машин ХотДогов\n[4] Склад продуктов\n[5] Нефтезавод\n[6] Работа грузчика\n[7] Развозчик материалов\n[8] Транспорт инкассаторов\n[9] Транспорт водителя мусоровоза",
+				"Выбрать",
+				"<< Назад"
+			);
 			return 1;
 		}
 		else if(listitem == 2)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_GpsFun, DIALOG_STYLE:DIALOG_STYLE_LIST, " Развлечения", "[1] Автомастерская ЛС \n[2] Автомастерская СФ\n[3] Автомастерская ЛВ\n[4] Лоурайдер Тюнинг ЛС \n[5] Архангелы Тюнинг СФ\n[6] Аренда автомобилей Los Santos\n[7] Аренда автомобилей San Fiero\n[8] Клуб Alhambra\n[9] Клуб Pig Pen\n[10] Бар Grove SG\n[11] Бар Мисти\n[12] Клуб Jizzy\n[13] Магазин одежды VicTim\n[14] Магазин одежды ZIP\n[15] PainBall\n[16] Казино Rich\n[17] Стадион Лос Сантос", "Выбрать", "<< Назад");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_GpsFun,
+				DIALOG_STYLE:DIALOG_STYLE_LIST,
+				" Развлечения",
+				"[1] Автомастерская ЛС \n[2] Автомастерская СФ\n[3] Автомастерская ЛВ\n[4] Лоурайдер Тюнинг ЛС \n[5] Архангелы Тюнинг СФ\n[6] Аренда автомобилей Los Santos\n[7] Аренда автомобилей San Fiero\n[8] Клуб Alhambra\n[9] Клуб Pig Pen\n[10] Бар Grove SG\n[11] Бар Мисти\n[12] Клуб Jizzy\n[13] Магазин одежды VicTim\n[14] Магазин одежды ZIP\n[15] PainBall\n[16] Казино Rich\n[17] Стадион Лос Сантос",
+				"Выбрать",
+				"<< Назад"
+			);
 			return 1;
 		}
 		else if(listitem == 3)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_TrafficRules, DIALOG_STYLE:DIALOG_STYLE_LIST, " Автосалоны", "[1] Автосалон Nope класс\n[2] Автосалон B класс\n[3] Автосалон A класс", "Выбрать", "Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_TrafficRules,
+				DIALOG_STYLE:DIALOG_STYLE_LIST,
+				" Автосалоны",
+				"[1] Автосалон Nope класс\n[2] Автосалон B класс\n[3] Автосалон A класс",
+				"Выбрать",
+				"Отмена"
+			);
 			return 1;
 		}
 		else if(listitem == 4)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_FactionBases, DIALOG_STYLE:DIALOG_STYLE_LIST, "Базы организаций", "[1] ЛСПД\n[2] FBI\n[3] Армия: Авианосец\n[4] Больница СФ\n[5] Мафия ЛКН\n[6] Мафия Якудза\n[7] Мэрия\n[8] SF NEWS\n[9] SFPD\n[10] Инструкторы\n[11] The Vagos\n[12] The Ballas\n[13] Grove\n[14] LS NEWS\n[15] The Aztec\n[16] The Rifa\n[17] Зона 51\n[18] LV NEWS\n[19] LVPD", "Выбрать", "<< Назад");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_FactionBases,
+				DIALOG_STYLE:DIALOG_STYLE_LIST,
+				"Базы организаций",
+				"[1] ЛСПД\n[2] FBI\n[3] Армия: Авианосец\n[4] Больница СФ\n[5] Мафия ЛКН\n[6] Мафия Якудза\n[7] Мэрия\n[8] SF NEWS\n[9] SFPD\n[10] Инструкторы\n[11] The Vagos\n[12] The Ballas\n[13] Grove\n[14] LS NEWS\n[15] The Aztec\n[16] The Rifa\n[17] Зона 51\n[18] LV NEWS\n[19] LVPD",
+				"Выбрать",
+				"<< Назад"
+			);
 			return 1;
 		}
 		else if(listitem == 5)
@@ -409,9 +466,17 @@ static const g_gps_places[][E_GPS_POINT] =
 
 DialogResponse:Dlg_GpsPlaces(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GpsMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "GPS", "[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS", "Выбрать", "Отмена");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GpsMenu,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"GPS",
+			"[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS",
+			"Выбрать",
+			"Отмена"
+		);
 
 		return 1;
 	}
@@ -434,9 +499,17 @@ static const g_gps_jobs[][E_GPS_POINT] =
 
 DialogResponse:Dlg_GpsJobs(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GpsMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "GPS", "[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS", "Выбрать", "Отмена");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GpsMenu,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"GPS",
+			"[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS",
+			"Выбрать",
+			"Отмена"
+		);
 
 		return 1;
 	}
@@ -467,9 +540,17 @@ static const g_gps_fun[][E_GPS_POINT] =
 
 DialogResponse:Dlg_GpsFun(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GpsMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "GPS", "[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS", "Выбрать", "Отмена");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GpsMenu,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"GPS",
+			"[1] Важные места\n[2] По работе\n[3] Развлечения\n[4] Автосалоны\n[5] Базы организаций\n[6] Отключить GPS",
+			"Выбрать",
+			"Отмена"
+		);
 
 		return 1;
 	}

@@ -111,8 +111,11 @@ stock LoadBankMafia()
 	Store_GetInt("mafia_bank_lcn", MafiaBank[0][nLcn]);
 	Store_GetInt("mafia_bank_yakuza", MafiaBank[0][nYakuza]);
 	Store_GetInt("mafia_bank_rm", MafiaBank[0][nRm]);
+
 	return 1;
 }
+
+
 public Vehicle_EngineCheck()
 {
 	foreach (new i : Player)
@@ -135,6 +138,7 @@ public Vehicle_EngineCheck()
 	return 1;
 }
 
+
 stock LoadBankFrac()
 {
 	Store_GetInt("faction_bank_ls_news", FracBank[0][fLsnews]);
@@ -146,8 +150,11 @@ stock LoadBankFrac()
 	Store_GetInt("faction_bank_aztek", FracBank[0][fAztek]);
 	Store_GetInt("faction_bank_rifa", FracBank[0][fRifa]);
 	Store_GetInt("faction_bank_treasury", FracBank[0][fKazna]);
+
 	return 1;
 }
+
+
 stock LoadMaterials()
 {
 	Store_GetInt("mats_army_area51", armmatbi);
@@ -164,8 +171,11 @@ stock LoadMaterials()
 	Store_GetInt("mats_lcn", lcnmats);
 	Store_GetInt("mats_sfpd", sfpdmats);
 	Store_GetInt("mats_lvpd", lvpdmats);
+
 	return 1;
 }
+
+
 public SaveBankFrac()
 {
 #if defined __DEBUG
@@ -180,8 +190,11 @@ public SaveBankFrac()
 	Store_SetInt("faction_bank_aztek", FracBank[0][fAztek]);
 	Store_SetInt("faction_bank_rifa", FracBank[0][fRifa]);
 	Store_SetInt("faction_bank_treasury", FracBank[0][fKazna]);
+
 	return 1;
 }
+
+
 public SaveBankMafia()
 {
 #if defined __DEBUG
@@ -190,8 +203,11 @@ public SaveBankMafia()
 	Store_SetInt("mafia_bank_lcn", MafiaBank[0][nLcn]);
 	Store_SetInt("mafia_bank_yakuza", MafiaBank[0][nYakuza]);
 	Store_SetInt("mafia_bank_rm", MafiaBank[0][nRm]);
+
 	return 1;
 }
+
+
 stock Encrypt(string[])
 {
 #if defined __DEBUG
@@ -205,8 +221,11 @@ stock Encrypt(string[])
 			string[s] -= 256;
 		}
 	}
+
 	return 1;
 }
+
+
 stock SaveMaterials()
 {
 	Store_SetInt("mats_army_area51", armmatbi);
@@ -223,18 +242,22 @@ stock SaveMaterials()
 	Store_SetInt("mats_lcn", lcnmats);
 	Store_SetInt("mats_sfpd", sfpdmats);
 	Store_SetInt("mats_lvpd", lvpdmats);
+
 	return 1;
 }
+
 
 public Float:GetDistanceBetweenPlayers(p1,p2)
 {
 	new Float:x1,Float:y1,Float:z1,Float:x2,Float:y2,Float:z2;
+
 	if(!IsPlayerConnected(p1) || !IsPlayerConnected(p2))
 	{
 		return -1.00;
 	}
 	GetPlayerPos(p1,x1,y1,z1);
 	GetPlayerPos(p2,x2,y2,z2);
+
 	return floatsqroot(floatpower(floatabs(floatsub(x2,x1)),2)+floatpower(floatabs(floatsub(y2,y1)),2)+floatpower(floatabs(floatsub(z2,z1)),2));
 }
 

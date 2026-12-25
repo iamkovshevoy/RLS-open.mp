@@ -6,8 +6,9 @@
 
 public OnPlayerUpdate(playerid)
 {
-	
+
 	new carid = GetPlayerVehicleID(playerid);
+
 	if(Works[playerid] == true && JobCP[playerid] == 2)
 	{
 		if(IsPlayerApplyAnimation(playerid, "FALL_back") ||
@@ -33,12 +34,13 @@ public OnPlayerUpdate(playerid)
 		}
 	}
 	iNewPlayerAmmo[playerid] = GetPlayerAmmo(playerid);
+
 	if(iNewPlayerAmmo[playerid] != iPlayerAmmo[playerid])
 	{
 		OnPlayerAmmoChange(playerid, iNewPlayerAmmo[playerid], iPlayerAmmo[playerid]);
 		iPlayerAmmo[playerid] = iNewPlayerAmmo[playerid];
 	}
-	
+
 	//	new State = GetPlayerState(playerid);
 	if(carid != 0)
 	{
@@ -78,21 +80,30 @@ public OnPlayerUpdate(playerid)
 		PlayerEx[playerid][TickEx]++;
 	}
 	new vehicleID;
+
 	vehicleID = GetPlayerVehicleID(playerid);
 	new WEAPON:heldWeapon = GetPlayerWeapon(playerid);
-	if (vehicleID != 0 && (heldWeapon == WEAPON_DEAGLE || heldWeapon == WEAPON_SHOTGSPA || heldWeapon == WEAPON_SAWEDOFF || heldWeapon == WEAPON_MINIGUN || heldWeapon == WEAPON_MP5))
+
+	if(vehicleID != 0 && (heldWeapon == WEAPON_DEAGLE || heldWeapon == WEAPON_SHOTGSPA || heldWeapon == WEAPON_SAWEDOFF || heldWeapon == WEAPON_MINIGUN || heldWeapon == WEAPON_MP5))
 	{//если игрок в тачке и у него в руках десерт игл, обрезы, боевой дробовик или миниган(добавил, потому что глупо смотрится)
 		SetPlayerArmedWeapon(playerid,WEAPON:0);//то меняем оружие на кулаки
 	}
+
 	return 1;
 }
+
 
 public OnPlayerClickPlayer(playerid, clickedplayerid, CLICK_SOURCE:source)//Клик меню
 {
 	if(PlayerInfo[playerid][pAdmin] >= 1)
 	{
 		new string[300];
-		format(string,sizeof(string),"- Статистика персонажа\n- Тп к игроку\n- Тп к себе\n- Бан чата\n- Изменить аккаунт\n- Посадить игрока\n- Следить\n- Уволить");
+
+		format(
+			string,
+			sizeof(string),
+			"- Статистика персонажа\n- Тп к игроку\n- Тп к себе\n- Бан чата\n- Изменить аккаунт\n- Посадить игрока\n- Следить\n- Уволить"
+		);
 		Dialog_Open(playerid, Dialog:Dlg_AdminPanel,DIALOG_STYLE:DIALOG_STYLE_LIST,"Админ панель",string,"Ок","Отмена");
 		ChosenPlayer[playerid] = clickedplayerid;
 	}
@@ -100,11 +111,14 @@ public OnPlayerClickPlayer(playerid, clickedplayerid, CLICK_SOURCE:source)//Клик
 	{
 		if(duty[playerid] ==0) return SendClientMessage(playerid,COLOR_GRAD1,"Вам нужно начать рабочий день в автошколе");
 		new listitems[] = "- Водительские права\n- Лицензия на полёты\n- Лицензия на рыбную ловлю\n- Лицензия на вождение водного транспорта\n- Лицензия на оружие\n- Начать урок\n- Завершить урок\n- Лицензия на бизнес\n- Автомобильный номер";
+
 		Dialog_Open(playerid, Dialog:Dlg_GiveLicenses, DIALOG_STYLE:DIALOG_STYLE_LIST, "Выдача лицензий:", listitems, "Ок", "Отмена");
 		ChosenPlayer[playerid] = clickedplayerid;
 	}
+
 	return 1;
 }
+
 
 public OnPlayerAmmoChange(playerid, newammo, oldammo)
 {
@@ -121,5 +135,6 @@ public OnPlayerAmmoChange(playerid, newammo, oldammo)
 			case 31: if(Shot[playerid] >= 50 && PlayerInfo[playerid][pM4] < 100) PlayerInfo[playerid][pM4]++, Shot[playerid] = 0, SaveAccounts();
 		}
 	}
+
 	return true;
 }

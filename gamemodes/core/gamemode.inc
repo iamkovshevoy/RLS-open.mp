@@ -20,8 +20,9 @@ public OnRconLoginAttempt(ip[], password[], success)
 	{
 		printf("FAILED RCON LOGIN BY IP %s",ip);
 		new pip[16];
-		
+
 		new string[64];
+
 		foreach (new i : Player) //Loop through all players
 		{
 			GetPlayerIp(i, pip, sizeof(pip));
@@ -37,6 +38,7 @@ public OnRconLoginAttempt(ip[], password[], success)
 			}
 		}
 	}
+
 	return 1;
 }
 
@@ -56,20 +58,25 @@ public GameModeExitFunc()
 	KillTimer(CheckStatusTimer);
 	KillTimer(g_surf_timer);
 	GameModeExit();
+
 	return 1;
 }
+
 
 public OnGameModeExit()
 {
 	OnPropUpdate();
 	SaveMaterials();
 	DB_Disconnect(); // audit mysql
+
 	return 1;
 }
+
 
 stock Prop_LoadBusinesses()
 {
 	Prop_Load(PROP_BIZZ); // audit mysql: see modules/properties.inc
+
 	return 1;
 }
 
@@ -77,12 +84,15 @@ stock Prop_LoadBusinesses()
 stock Prop_LoadShops()
 {
 	Prop_Load(PROP_SBIZZ); // audit mysql: see modules/properties.inc
+
 	return 1;
 }
+
 
 stock Prop_LoadWorkshops()
 {
 	Prop_Load(PROP_AVTO); // audit mysql: see modules/properties.inc
+
 	return 1;
 }
 
@@ -90,6 +100,7 @@ stock Prop_LoadWorkshops()
 stock Prop_LoadHouses()
 {
 	Prop_Load(PROP_HOUSE); // audit mysql: see modules/properties.inc
+
 	return 1;
 }
 
@@ -108,6 +119,7 @@ hook OnGameModeInit@0()
 	DisableInteriorEnterExits();
 	SetWeather(10);
 	new tmphour, tmpminute, tmpsecond;
+
 	gettime(tmphour, tmpminute, tmpsecond);
 	Time_ShiftHour(tmphour);
 	tmphour = shifthour;
@@ -550,6 +562,7 @@ hook OnGameModeInit@6()
 hook OnGameModeInit@7()
 {
 	new string2[100];
+
 	for(new h = 0; h < sizeof(BizzInfo); h++)
 	{
 		if(BizzInfo[h][bOwned] == 0)
@@ -600,7 +613,14 @@ hook OnGameModeInit@7()
 		}
 		if(SBizzInfo[h][sbOwned] == 1)
 		{
-			format(string2,sizeof(string2), "%s\nВладелец:\n %s\nЦена бензина: %i вирт", SBizzInfo[h][sbMessage], SBizzInfo[h][sbOwner],SBizzInfo[h][sbProductPrice]);
+			format(
+				string2,
+				sizeof(string2),
+				"%s\nВладелец:\n %s\nЦена бензина: %i вирт",
+				SBizzInfo[h][sbMessage],
+				SBizzInfo[h][sbOwner],
+				SBizzInfo[h][sbProductPrice]
+			);
 			SBizzInfo[h][sbLabel] = Create3DTextLabel(string2,TEAM_GROVE_COLOR,SBizzInfo[h][sbEntranceX], SBizzInfo[h][sbEntranceY], SBizzInfo[h][sbEntranceZ],5.0,0,true);
 		}
 		CreateDynamicMapIcon(SBizzInfo[h][sbEntranceX], SBizzInfo[h][sbEntranceY], SBizzInfo[h][sbEntranceZ],56,0);
@@ -670,7 +690,7 @@ stock SaveAccounts(bool:full = false)
 {
 	foreach (new i : Player)
 	{
-		if (gPlayerLogged[i] == 1)
+		if(gPlayerLogged[i] == 1)
 		{
 			Acc_Save(i, full);
 		}
@@ -684,15 +704,17 @@ stock Acc_SaveNow(playerid)
 }
 
 
-
 stock Prop_SaveNow()
 {
 	Prop_Save(true); // audit mysql: see modules/properties.inc
+
 	return 1;
 }
+
 
 public OnPropUpdate()
 {
 	Prop_Save(false); // audit mysql: see modules/properties.inc
+
 	return 1;
 }

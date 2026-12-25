@@ -32,7 +32,7 @@ hook OnPlayerKeyStateChange@1(playerid, KEY:newkeys, KEY:oldkeys)
 		// the house is identified by the virtual world (house id + 50): no need to scan all houses
 		new house_exit = GetPlayerVirtualWorld(playerid) - 50;
 
-		if (house_exit >= 0 && house_exit < sizeof(HouseInfo) && PlayerToPoint(3, playerid, HouseInfo[house_exit][hExitX], HouseInfo[house_exit][hExitY], HouseInfo[house_exit][hExitZ]))
+		if(house_exit >= 0 && house_exit < sizeof(HouseInfo) && PlayerToPoint(3, playerid, HouseInfo[house_exit][hExitX], HouseInfo[house_exit][hExitY], HouseInfo[house_exit][hExitZ]))
 		{
 			Dialog_Open(playerid, Dialog:Dlg_HouseExit,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Выход из дома","Хотите выйти из дома?", "Да", "Нет");
 		}
@@ -44,7 +44,7 @@ hook OnPlayerKeyStateChange@1(playerid, KEY:newkeys, KEY:oldkeys)
 // Key_CharSelect
 hook OnPlayerKeyStateChange@2(playerid, KEY:newkeys, KEY:oldkeys)
 {
-	if (newkeys == KEY:16)
+	if(newkeys == KEY:16)
 	{
 		if(SelectCharPlace[playerid] != 0)
 		{
@@ -84,7 +84,7 @@ hook OnPlayerKeyStateChange@2(playerid, KEY:newkeys, KEY:oldkeys)
 // Key_Showroom
 hook OnPlayerKeyStateChange@3(playerid, KEY:newkeys, KEY:oldkeys)
 {
-	if (newkeys == KEY:64)
+	if(newkeys == KEY:64)
 	{
 		if(IsPlayerInRangeOfPoint(playerid,30,-1655.9785,1209.4010,20.9879))
 		{
@@ -98,21 +98,21 @@ hook OnPlayerKeyStateChange@3(playerid, KEY:newkeys, KEY:oldkeys)
 			callcmd::selestcolorhh(playerid, g_noParams);
 		}
 	}
-	if (newkeys == KEY:128)
+	if(newkeys == KEY:128)
 	{
 		if(IsPlayerInRangeOfPoint(playerid,30,-1655.9785,1209.4010,20.9879))
 		{
 			callcmd::changecolorss(playerid, g_noParams);
 		}
 	}
-	if (newkeys == KEY:8192)
+	if(newkeys == KEY:8192)
 	{
 		if(IsPlayerInRangeOfPoint(playerid,30,-1655.9785,1209.4010,20.9879))
 		{
 			callcmd::selestcolorhhss(playerid, g_noParams);
 		}
 	}
-	if (newkeys == KEY:2)
+	if(newkeys == KEY:2)
 	{
 		if(IsPlayerInRangeOfPoint(playerid,30,-1655.9785,1209.4010,20.9879))
 		{
@@ -159,7 +159,7 @@ hook OnPlayerKeyStateChange@4(playerid, KEY:newkeys, KEY:oldkeys)
 // Key_ShowroomEnter
 hook OnPlayerKeyStateChange@5(playerid, KEY:newkeys, KEY:oldkeys)
 {
-	if (newkeys == KEY:16)
+	if(newkeys == KEY:16)
 	{
 		if(IsPlayerInRangeOfPoint(playerid,30,-1655.9785,1209.4010,20.9879))
 		{
@@ -233,6 +233,7 @@ hook OnPlayerKeyStateChange@7(playerid, KEY:newkeys, KEY:oldkeys)
 		if(PlayerToPoint(3.0,playerid,1644.0469,2196.9868,10.8203))
 		{
 			new tmpcar = GetPlayerVehicleID(playerid);
+
 			if(tmpcar == 0 || tmpcar != caridhouse[playerid])
 			{
 				SendClientMessage(playerid,COLOR_GREY,"Вы не в своей машине...");
@@ -293,6 +294,7 @@ hook OnPlayerKeyStateChange@7(playerid, KEY:newkeys, KEY:oldkeys)
 		if(PlayerToPoint(3.0,playerid,-1786.8265,1206.1196,25.1250))
 		{
 			new tmpcar = GetPlayerVehicleID(playerid);
+
 			if(tmpcar == 0 || tmpcar != caridhouse[playerid])
 			{
 				SendClientMessage(playerid,COLOR_GREY,"Вы не в своей машине...");
@@ -353,6 +355,7 @@ hook OnPlayerKeyStateChange@7(playerid, KEY:newkeys, KEY:oldkeys)
 		if(PlayerToPoint(3.0,playerid,844.7690,-600.3463,18.4219))
 		{
 			new tmpcar = GetPlayerVehicleID(playerid);
+
 			if(tmpcar == 0 || tmpcar != caridhouse[playerid])
 			{
 				SendClientMessage(playerid,COLOR_GREY,"Вы не в своей машине...");
@@ -415,7 +418,7 @@ hook OnPlayerKeyStateChange@7(playerid, KEY:newkeys, KEY:oldkeys)
 			{
 				if(PlayerToPoint(8.0,playerid,290.2172,1822.6295,17.6406))
 				{
-					if (GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+					if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 					{
 						if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 416 || GetVehicleModel(GetPlayerVehicleID(playerid)) == 432 || GetVehicleModel(GetPlayerVehicleID(playerid)) == 433)
 						{
@@ -423,6 +426,7 @@ hook OnPlayerKeyStateChange@7(playerid, KEY:newkeys, KEY:oldkeys)
 							return Y_HOOKS_BREAK_RETURN_1;
 						}
 						new tmpcar = GetPlayerVehicleID(playerid);
+
 						SetVehiclePos(tmpcar, 282.0428, 1822.5503, 17.6406);
 					}
 				}
@@ -434,6 +438,7 @@ hook OnPlayerKeyStateChange@7(playerid, KEY:newkeys, KEY:oldkeys)
 						return Y_HOOKS_BREAK_RETURN_1;
 					}
 					new tmpcar = GetPlayerVehicleID(playerid);
+
 					SetVehiclePos(tmpcar, 290.2172,1822.6295,17.6406);
 					return Y_HOOKS_BREAK_RETURN_1;
 				}
@@ -631,7 +636,7 @@ hook OnPlayerKeyStateChange@9(playerid, KEY:newkeys, KEY:oldkeys)
 			}
 		}
 	}
-	else if (newkeys == KEY_SUBMISSION)
+	else if(newkeys == KEY_SUBMISSION)
 	{
 #if defined __DEBUG
 		print("OnPlayerCommandText(playerid");
@@ -660,7 +665,7 @@ hook OnPlayerKeyStateChange@10(playerid, KEY:newkeys, KEY:oldkeys)
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
 	}
-	if ((newkeys & KEY_JUMP) && !(oldkeys & KEY_JUMP))
+	if((newkeys & KEY_JUMP) && !(oldkeys & KEY_JUMP))
 	{
 		if(Works[playerid] == true && JobCP[playerid] == 2)
 		{
@@ -722,6 +727,7 @@ hook OnPlayerKeyStateChange@11(playerid, KEY:newkeys, KEY:oldkeys)
 				if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) { return Y_HOOKS_BREAK_RETURN_1; }
 				ApplyAnimation(playerid,"CRIB","CRIB_Use_Switch",4.0,false,false,false,false,0);
 				new listitems[] = "- Снять наличные\n- Баланс\n- Домашний счёт\n- Оплата сотовой связи\n- Подать объявление\n- Отправить объявления по банкоматам\n- INFO";
+
 				Dialog_Open(playerid, Dialog:Dlg_PaymentTerminal, DIALOG_STYLE:DIALOG_STYLE_LIST, "Терминал приёма платежей", listitems, "Далее >>", "Выход");
 				return Y_HOOKS_BREAK_RETURN_1;
 			}
@@ -730,6 +736,7 @@ hook OnPlayerKeyStateChange@11(playerid, KEY:newkeys, KEY:oldkeys)
 				if(GetPlayerState(playerid) != PLAYER_STATE_ONFOOT) { return Y_HOOKS_BREAK_RETURN_1; }
 				ApplyAnimation(playerid,"CRIB","CRIB_Use_Switch",4.0,false,false,false,false,0);
 				new listitems[] = "[1] Снять со счёта\n[2] Положить на счёт\n[3] Информация\n[4] Пополнить счёт бизнеса\n[5] Забрать деньги за дом";
+
 				Dialog_Open(playerid, Dialog:Dlg_BankMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Банковские услуги", listitems, "Выбрать", "Закрыть");
 				return Y_HOOKS_BREAK_RETURN_1;
 			}
@@ -816,7 +823,15 @@ hook OnPlayerKeyStateChange@14(playerid, KEY:newkeys, KEY:oldkeys)
 		{
 			if(!IsPlayerInAnyVehicle(playerid))
 			{
-				Dialog_Open(playerid, Dialog:Dlg_MessagePick,DIALOG_STYLE:DIALOG_STYLE_LIST,"Выберите сообщение","- Без происшествий!\n- Нужна помощь!\n- Замечен нарушитель!\n- Подтверждаю!\n- Накаленная обстановка, вооруженное нападение!\n- Проникновение\n- Доложите обстановку!","Выбрать","Отмена");
+				Dialog_Open(
+					playerid,
+					Dialog:Dlg_MessagePick,
+					DIALOG_STYLE:DIALOG_STYLE_LIST,
+					"Выберите сообщение",
+					"- Без происшествий!\n- Нужна помощь!\n- Замечен нарушитель!\n- Подтверждаю!\n- Накаленная обстановка, вооруженное нападение!\n- Проникновение\n- Доложите обстановку!",
+					"Выбрать",
+					"Отмена"
+				);
 				return Y_HOOKS_BREAK_RETURN_1;
 			}
 		}

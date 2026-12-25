@@ -53,9 +53,10 @@ public SurfGuard_Check()
 	{
 		new car = GetPlayerSurfingVehicleID(i);
 
-		if (car > 0 && car < MAX_VEHICLES && g_surf_guard[car])
+		if(car > 0 && car < MAX_VEHICLES && g_surf_guard[car])
 		{
 			new Float:p[3]; GetPlayerPos(i,p[0],p[1],p[2]);
+
 			GetXYInBackOfPlayer(i,p[0],p[1],2.0);
 			SetPlayerPos(i,p[0],p[1],p[2]);
 		}
@@ -71,7 +72,7 @@ static Phone_Tick(i)
 	new other = Mobile[i];
 
 	// the other side may be gone or invalid: end the call instead of counting forever
-	if (other != NO_PLAYER && (other < 0 || other >= MAX_PLAYERS || !IsPlayerConnected(other)))
+	if(other != NO_PLAYER && (other < 0 || other >= MAX_PLAYERS || !IsPlayerConnected(other)))
 	{
 		Mobile[i] = NO_PLAYER;
 		CellTime[i] = 0;
@@ -80,11 +81,11 @@ static Phone_Tick(i)
 		return;
 	}
 
-	if (CellTime[i] == cchargetime)
+	if(CellTime[i] == cchargetime)
 	{
 		CellTime[i] = 1;
 
-		if (other != NO_PLAYER && Mobile[other] == i)
+		if(other != NO_PLAYER && Mobile[other] == i)
 		{
 			CallCost[i] += callcost;
 		}
@@ -93,7 +94,7 @@ static Phone_Tick(i)
 	CellTime[i]++;
 
 	// nobody answered yet: the called player's phone rings once, after 5 ticks
-	if (other != NO_PLAYER && Mobile[other] == NO_PLAYER && CellTime[i] == 5)
+	if(other != NO_PLAYER && Mobile[other] == NO_PLAYER && CellTime[i] == 5)
 	{
 		new text[64];
 
@@ -102,24 +103,25 @@ static Phone_Tick(i)
 	}
 }
 
+
 public OtherTimer()
 {
 	new string[64];
 
 	foreach (new i : Player)
 	{
-		if (gPlayerLogged[i] == 1 && SafeTime[i] > 0)
+		if(gPlayerLogged[i] == 1 && SafeTime[i] > 0)
 		{
 			SafeTime[i]--;
 		}
 
-		if (CellTime[i] > 0)
+		if(CellTime[i] > 0)
 		{
 			Phone_Tick(i);
 		}
 
 		// the bill of a finished call is charged once the call is over
-		if (CellTime[i] == 0 && CallCost[i] > 0)
+		if(CellTime[i] == 0 && CallCost[i] > 0)
 		{
 			format(string, sizeof string, "~w~Phone~n~~r~%i", CallCost[i]);
 			Cash_Add(i, -CallCost[i]); // the bill is charged, not paid out
@@ -130,7 +132,6 @@ public OtherTimer()
 
 	return 1;
 }
-
 
 
 stock Timer_Hourly()
@@ -147,18 +148,19 @@ stock Timer_Hourly()
 	gettime(tmphour, tmpminute, tmpsecond);
 	Time_ShiftHour(tmphour);
 	tmphour = shifthour;
-	if ((tmphour > ghour) || (tmphour == 0 && ghour == 23))
+	if((tmphour > ghour) || (tmphour == 0 && ghour == 23))
 	{
 		format(string, sizeof(string), " Сейчас времени %i:00 часов",tmphour);
 		Broadcast_All(COLOR_WHITE,string);
 		ghour = tmphour;
 		PayDay();
-		if (realtime)
+		if(realtime)
 		{
 			SetWorldTime(tmphour);
 		}
 	}
 }
+
 
 stock Timer_Narko(i, bool:narko_time)
 {
@@ -167,6 +169,7 @@ stock Timer_Narko(i, bool:narko_time)
 		startnarko[i] = 1;
 	}
 }
+
 
 stock Timer_JobBag(i)
 {
@@ -178,6 +181,7 @@ stock Timer_JobBag(i)
 		}
 	}
 }
+
 
 stock Timer_Counters(i)
 {
@@ -205,6 +209,7 @@ stock Timer_Counters(i)
 	}
 }
 
+
 stock Timer_Mute(i)
 {
 	if(PlayerInfo[i][pMuteTime] > 0 && PlayerInfo[i][pMuted] == 1)
@@ -217,6 +222,7 @@ stock Timer_Mute(i)
 		}
 	}
 }
+
 
 stock Timer_Ping(i)
 {
@@ -246,12 +252,14 @@ stock Timer_Ping(i)
 	// кик пинг
 }
 
+
 stock Timer_Cheat(i)
 {
 	if(PlayerInfo[i][pCheatWarns] == 1)
 	{
 		new inters = GetPlayerInterior(i);
 		new worlds = GetPlayerVirtualWorld(i);
+
 		if(inters != 18 && worlds != 10)
 		{
 			if(!PlayerToPoint(6.0,i,-219.7144,1410.6461,27.7734))
@@ -265,6 +273,7 @@ stock Timer_Cheat(i)
 		}
 	}
 }
+
 
 stock Timer_Jail(i)
 {
@@ -321,6 +330,7 @@ stock Timer_Jail(i)
 		}
 	}
 }
+
 
 stock Timer_BusStop(i)
 {
@@ -444,6 +454,7 @@ stock Timer_BusStop(i)
 	}
 }
 
+
 stock Timer_JobCar(i)
 {
 	new string[300];
@@ -461,6 +472,7 @@ stock Timer_JobCar(i)
 			new bus_pay = AutoBusCheck[i] * (32 + random(2)); // one roll: the paid sum and the message used two different random() calls
 
 			Cash_Add(i, bus_pay);
+
 			SendClientMessage(i, TEAM_BLUE_COLOR, "Вами заработано: %i вирт.", bus_pay);
 			Label_Free(taxiFareLabel3d[i]);
 			AutoBusJob[i] = 0;
@@ -470,6 +482,7 @@ stock Timer_JobCar(i)
 		}
 	}
 }
+
 
 stock Timer_Taze(i)
 {
@@ -500,6 +513,7 @@ stock Timer_Taze(i)
 		}
 	}
 }
+
 
 stock Timer_Cuffs(i)
 {
@@ -536,6 +550,7 @@ stock Timer_Cuffs(i)
 	}
 }
 
+
 stock Timer_Logs(hour, minute, second)
 {
 	if(hour == 00 && minute == 00 && second == 00)
@@ -549,6 +564,7 @@ stock Timer_Logs(hour, minute, second)
 		Broadcast_Admin(COLOR_LIGHTRED,"Логи включены",6);
 	}
 }
+
 
 stock Timer_Restart(hour, minute, second)
 {
@@ -588,6 +604,7 @@ stock Timer_Restart(hour, minute, second)
 	}
 }
 
+
 stock Timer_Paintball(hour, minute)
 {
 	new string[300];
@@ -605,6 +622,7 @@ stock Timer_Paintball(hour, minute)
 	}
 }
 
+
 stock Timer_KartRace(hour, minute)
 {
 	new string[300];
@@ -620,6 +638,7 @@ stock Timer_KartRace(hour, minute)
 		}
 	}
 }
+
 
 stock Timer_MotoRace(hour, minute)
 {
@@ -637,10 +656,12 @@ stock Timer_MotoRace(hour, minute)
 	}
 }
 
+
 public Timer_Second()
 {
 	AFKProcessor();
 	new hour, minute, second;
+
 	gettime(hour, minute, second);
 	Timer_Hourly();
 	new bool:narko_time = (hour >= 12 && minute == 10 && second == 0);
@@ -668,14 +689,18 @@ public Timer_Second()
 	Timer_Paintball(hour, minute);
 	Timer_KartRace(hour, minute);
 	Timer_MotoRace(hour, minute);
+
 	return 1;
 }
+
 
 public SetPlayerUnjail() //
 {
 	new hour, minute, second;
+
 	gettime(hour, minute, second);
 	new string[300];
+
 	for(new b =0;b<120;b++)
 	{
 		if(GZSafeTime[b]>0)
@@ -724,6 +749,7 @@ public SetPlayerUnjail() //
 	}
 }
 
+
 public Timer_Sync()
 {
 #if defined __DEBUG
@@ -733,13 +759,13 @@ public Timer_Sync()
 }
 
 
-
 stock Pay_Level(i)
 {
-	
+
 	new exp = PlayerInfo[i][pExp];
 	new nxtlevel = PlayerInfo[i][pLevel]+1;
 	new expamount = nxtlevel*levelexp;
+
 	if(exp == expamount)
 	{
 		PlayerInfo[i][pLevel] += 1;
@@ -758,6 +784,7 @@ stock Pay_Level(i)
 		PlayerInfo[i][pWantedStars] -=1;
 	}
 }
+
 
 stock Pay_Bonuses(i)
 {
@@ -821,6 +848,7 @@ stock Pay_Bonuses(i)
 	}
 }
 
+
 stock Pay_Deductions(i)
 {
 
@@ -857,10 +885,11 @@ stock Pay_Deductions(i)
 	}
 }
 
+
 stock Pay_Business(i, bouse)
 {
 	new string[128];
-	
+
 
 	if(PlayerInfo[i][pBusinessKey] != NO_BUSINESS)
 	{
@@ -945,14 +974,16 @@ stock Pay_Business(i, bouse)
 	}
 }
 
+
 stock Pay_Workshop(i)
 {
 	new string[128];
-	
+
 
 	if(PlayerInfo[i][pWorkshopKey] != NO_WORKSHOP)
 	{
 		new avtos = PlayerInfo[i][pWorkshopKey];
+
 		SendClientMessage(i, COLOR_WHITE, "- Плата за аренду помещения мастерской: 500 вирт");
 		AvtoInfo[avtos][abRent] -=500;
 		if(AvtoInfo[avtos][abRent] <=0)
@@ -981,9 +1012,10 @@ stock Pay_Workshop(i)
 	}
 }
 
+
 stock Pay_House(i, house)
 {
-	
+
 
 	if(PlayerInfo[i][pHouseKey] != NO_HOUSE)
 	{
@@ -1027,6 +1059,7 @@ stock Pay_House(i, house)
 	}
 }
 
+
 stock Pay_Donate(i)
 {
 	//////////////////////////////////квартира////////////////////////////
@@ -1039,6 +1072,7 @@ stock Pay_Donate(i)
 		SendClientMessage(i,COLOR_GRAD1,"=====================================");
 	}
 }
+
 
 stock Pay_Unwarn(i)
 {
@@ -1057,9 +1091,10 @@ stock Pay_Unwarn(i)
 	}
 }
 
+
 stock Pay_LevelUp(i)
 {
-	
+
 
 	if(PlayerInfo[i][pLevel] >= 2 && PlayerInfo[i][pExp] == 1)
 	{
@@ -1078,9 +1113,11 @@ stock Pay_LevelUp(i)
 	}
 }
 
+
 stock PayDay()
 {
 	new string[128];
+
 	SaveBankFrac();
 	SaveBankMafia();
 	for(new h = 0; h < sizeof(HouseInfo); h++)
@@ -1094,13 +1131,14 @@ stock PayDay()
 			}
 		}
 		// an online owner pays the house upkeep (classes 0..4 cost the same); matched by the exact name, not by a partial nick
-		if (HouseInfo[h][hOwned] == 1 && HouseInfo[h][hClass] >= 0 && HouseInfo[h][hClass] <= 4 && Acc_FindOnline(HouseInfo[h][hOwner]) != INVALID_PLAYER_ID)
+		if(HouseInfo[h][hOwned] == 1 && HouseInfo[h][hClass] >= 0 && HouseInfo[h][hClass] <= 4 && Acc_FindOnline(HouseInfo[h][hOwner]) != INVALID_PLAYER_ID)
 		{
 			HouseInfo[h][hTakings] -= 10;
 		}
 		if(HouseInfo[h][hTakings] <= 0 && HouseInfo[h][hOwned] == 1)
 		{
 			new housecash = HouseInfo[h][hValue];
+
 			Acc_SetInt(HouseInfo[h][hOwner], "house_key", NO_HOUSE); // audit mysql
 			Acc_SetInt(HouseInfo[h][hOwner], "house_cash", housecash);
 			Acc_SetInt(HouseInfo[h][hOwner], "text", 1);
@@ -1115,6 +1153,7 @@ stock PayDay()
 	foreach (new i : Player)
 	{
 		new house = PlayerInfo[i][pHouseKey];
+
 		if(IsPlayerConnected(i))
 		{
 			if(PlayerInfo[i][pLevel] > 0)
@@ -1126,6 +1165,7 @@ stock PayDay()
 				PlayerInfo[i][pExp]++;
 				PlayerPlayMusic(i);
 				new checks = PlayerInfo[i][pPayCheck];
+
 				format(string, sizeof(string), "~w~PayDay");
 				GameTextForPlayer(i, string, 5000, 1);
 				//-------------------------- Работам -------------------
@@ -1138,6 +1178,7 @@ stock PayDay()
 				PlayerInfo[i][pLawPoints] += 1;
 				FracBank[0][fKazna] +=100;
 				new bouse = PlayerInfo[i][pBusinessKey];
+
 				Pay_Business(i, bouse);
 				Pay_Workshop(i);
 				Pay_House(i, house);
@@ -1155,37 +1196,43 @@ stock PayDay()
 		}
 	}
 	OnPropUpdate();
+
 	return 1;
 }
-
 
 
 stock Time_ShiftHour(hour)
 {
 	hour = timeshift+hour;
-	if (hour < 0)
+	if(hour < 0)
 	{
 		hour = hour+24;
 	}
-	else if (hour > 23)
+	else if(hour > 23)
 	{
 		hour = hour-24;
 	}
 	shifthour = hour;
+
 	return 1;
 }
+
 
 public Dchat_Enable()
 {
 	dchat=1;
+
 	return 1;
 }
+
 
 public Ads_Enable()
 {
 	adds=1;
+
 	return 1;
 }
+
 
 public Timer_Advert()
 {
@@ -1196,6 +1243,7 @@ public Timer_Advert()
 	SendClientMessageToAll(COLOR_LIGHTGREEN," Для связи с администрацией введите /mm Далее выберите Репорт");
 	SendClientMessageToAll(COLOR_LIGHTGREEN,"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
 }
+
 
 public Afk_Count()
 {
@@ -1210,8 +1258,10 @@ public Afk_Count()
 		}
 		PlayerEx[x][ChekEx] = PlayerEx[x][TickEx];
 	}
+
 	return 1;
 }
+
 
 stock AFKProcessor()
 {
@@ -1242,10 +1292,12 @@ stock AFKProcessor()
 		if(PlayerEx[x][VarEx] > 1)
 		{
 			new stringF[50];
+
 			format(stringF,sizeof(stringF),"[AFK] [%s секунд]",Convert(PlayerEx[x][VarEx]));
 			SetPlayerChatBubble(x, stringF, COLOR_GREEN, 30.0, 1200);
 		}
 	}
+
 	return 1;
 }
 
@@ -1255,6 +1307,7 @@ public Gate_CloseMedic (playerid)
 	MoveObject(gatemedic, -2561.60009766,618.29998779,14.69999981, 2);
 	// куда будут двигаться ворота (gateactekos == переменная которой мы обозначили объект в public OnGameModeInit, 1810.90 -1893.91, 15.2 == координаты Y,X,Z куда двигаются ворота,  2 == скорость движения ворот (2 оптимальная))
 	KillTimer(gatetimeract);// убивает таймер
+
 	return 1;
 }
 
@@ -1272,5 +1325,6 @@ stock Vehicle_Repair(vehicleid)
 		}
 	}
 	RepairVehicle(vehicleid);
+
 	return 1;
 }

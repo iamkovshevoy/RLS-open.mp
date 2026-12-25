@@ -19,10 +19,11 @@ cmd:spawncars(playerid, params[])
 	return 1;
 }
 
+
 flags:carfillall(CMD_ADMIN_1)
 cmd:carfillall(playerid, params[])
 {
-	for (new i = 0; i < sizeof(Fuell); i++)
+	for(new i = 0; i < sizeof(Fuell); i++)
 	{
 		Fuell[i] = 200;
 	}
@@ -32,6 +33,7 @@ cmd:carfillall(playerid, params[])
 	return 1;
 }
 
+
 flags:spcar(CMD_ADMIN_5)
 cmd:spcar(playerid, params[])
 {
@@ -40,10 +42,11 @@ cmd:spcar(playerid, params[])
 	return 1;
 }
 
+
 flags:spcars(CMD_ADMIN_5)
 cmd:spcars(playerid, params[])
 {
-	for (new i = 0; i < 2000; i++)
+	for(new i = 0; i < 2000; i++)
 	{
 		SetVehicleToRespawn(i);
 	}
@@ -53,12 +56,13 @@ cmd:spcars(playerid, params[])
 	return 1;
 }
 
+
 flags:spveh(CMD_ADMIN_4)
 cmd:spveh(playerid, params[])
 {
 	extract params -> new Float:radius; else return SendClientMessage(playerid, COLOR_GRAD2, "Введите: /spveh [радиус]");
 
-	if (radius <= 0.0 || radius > 3000.0)
+	if(radius <= 0.0 || radius > 3000.0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Радиус должен быть в пределах 1-3000!");
 	}
@@ -70,11 +74,11 @@ cmd:spveh(playerid, params[])
 
 	foreach (new veh : Vehicle)
 	{
-		if (GetVehicleModel(veh) > 399)
+		if(GetVehicleModel(veh) > 399)
 		{
 			GetVehiclePos(veh, carx, cary, carz);
 
-			if (IsPlayerInRangeOfPoint(playerid, radius, carx, cary, carz))
+			if(IsPlayerInRangeOfPoint(playerid, radius, carx, cary, carz))
 			{
 				SetVehicleToRespawn(veh);
 			}
@@ -86,12 +90,13 @@ cmd:spveh(playerid, params[])
 	return 1;
 }
 
+
 flags:delveh(CMD_ADMIN_5)
 cmd:delveh(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (vehicleid <= 0 || vehicleid >= MAX_VEHICLES || vehcreat[vehicleid] != 1)
+	if(vehicleid <= 0 || vehicleid >= MAX_VEHICLES || vehcreat[vehicleid] != 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Эту машину удалять нельзя");
 	}
@@ -103,12 +108,13 @@ cmd:delveh(playerid, params[])
 	return 1;
 }
 
+
 flags:alock(CMD_ADMIN_2)
 cmd:alock(playerid, params[])
 {
 	new carid = GetNearestVehicle(playerid);
 
-	if (carid <= 0 || carid >= MAX_VEHICLES)
+	if(carid <= 0 || carid >= MAX_VEHICLES)
 	{
 		return 1;
 	}
@@ -120,7 +126,7 @@ cmd:alock(playerid, params[])
 
 	GetVehiclePos(carid, cx, cy, cz);
 
-	if (PlayerToPoint(4.0, playerid, cx, cy, cz))
+	if(PlayerToPoint(4.0, playerid, cx, cy, cz))
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Машина открыта!");
 		UnLockCar(carid);
@@ -130,10 +136,11 @@ cmd:alock(playerid, params[])
 	return 1;
 }
 
+
 flags:paint(CMD_ADMIN_5 | CMD_RCON_OK)
 cmd:paint(playerid, params[])
 {
-	if (PaintballRound == 0)
+	if(PaintballRound == 0)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Paint Ball уже начат!");
 	}
@@ -145,17 +152,18 @@ cmd:paint(playerid, params[])
 	return 1;
 }
 
+
 flags:veh(CMD_ADMIN_5)
 cmd:veh(playerid, params[])
 {
 	extract params -> new car, color1, color2; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /veh [carid] [цвет1] [цвет2]  (522: NRG | 560: Султан)");
 
-	if (car < 400 || car > 611)
+	if(car < 400 || car > 611)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Номер машины не может быть меньше 400 и больше чем 611!");
 	}
 
-	if (color1 < 0 || color1 > 126 || color2 < 0 || color2 > 126)
+	if(color1 < 0 || color1 > 126 || color2 < 0 || color2 > 126)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Номер цвета не может быть меньше 0 и больше 126!");
 	}
@@ -169,19 +177,19 @@ cmd:veh(playerid, params[])
 	GetPlayerPos(playerid, x, y, z);
 	vehicleid = CreateVehicle(car, x, y, z, 0.0, color1, color2, 60000);
 
-	if (vehicleid == INVALID_VEHICLE_ID)
+	if(vehicleid == INVALID_VEHICLE_ID)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не удалось создать машину!");
 	}
 
 	createdvehs++;
 
-	if (createdvehs < sizeof(createdvehicles))
+	if(createdvehs < sizeof(createdvehicles))
 	{
 		createdvehicles[createdvehs] = vehicleid;
 	}
 
-	if (CreatedCar >= 0 && CreatedCar < sizeof(CreatedCars))
+	if(CreatedCar >= 0 && CreatedCar < sizeof(CreatedCars))
 	{
 		CreatedCars[CreatedCar] = vehicleid;
 	}

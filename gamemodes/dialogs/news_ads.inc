@@ -50,9 +50,9 @@ static const g_news_price[][E_NEWS_PRICE] =
 
 static News_RoomOfFaction(faction)
 {
-	for (new room; room < NEWSROOMS; room++)
+	for(new room; room < NEWSROOMS; room++)
 	{
-		if (g_newsroom[room][nrFaction] == faction)
+		if(g_newsroom[room][nrFaction] == faction)
 		{
 			return room;
 		}
@@ -63,7 +63,7 @@ static News_RoomOfFaction(faction)
 
 static News_SetSms(room, bool:enabled)
 {
-	switch (room)
+	switch(room)
 	{
 		case 0: smsls = enabled;
 		case 1: smssf = enabled;
@@ -73,12 +73,13 @@ static News_SetSms(room, bool:enabled)
 
 static News_SetPrice(room, kind, value)
 {
-	switch (kind)
+	switch(kind)
 	{
 		case NEWS_PRICE_RING:
 		{
-			switch (room)
+			switch(room)
 			{
+
 				case 0: ringls = value;
 				case 1: ringsf = value;
 				case 2: ringlv = value;
@@ -87,8 +88,9 @@ static News_SetPrice(room, kind, value)
 
 		case NEWS_PRICE_SMS:
 		{
-			switch (room)
+			switch(room)
 			{
+
 				case 0: smsPriceLs = value;
 				case 1: smsPriceSf = value;
 				case 2: smsPriceLv = value;
@@ -101,7 +103,7 @@ static News_SetPrice(room, kind, value)
 
 static bool:News_InCar(room, vehicleid)
 {
-	switch (room)
+	switch(room)
 	{
 		case 0: return vehicleid >= lsnewscar[0] && vehicleid <= lsnewscar[5];
 		case 1: return (vehicleid >= cnncar[0] && vehicleid <= cnncar[4]) || vehicleid == cnnmav;
@@ -119,7 +121,7 @@ static News_OpenPrice(playerid, room, kind)
 
 	format(dialog, sizeof dialog, "Dlg_%sPrice%s", g_news_price[kind][npName], g_newsroom[room][nrSuffix]);
 
-	if (kind == NEWS_PRICE_SMS)
+	if(kind == NEWS_PRICE_SMS)
 	{
 		format(caption, sizeof caption, "%s на номер %i", g_news_price[kind][npCaption], g_newsroom[room][nrNumber]);
 	}
@@ -133,26 +135,26 @@ static News_OpenPrice(playerid, room, kind)
 
 static News_PriceDialog(playerid, response, inputtext[], room, kind)
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pLeader] != g_newsroom[room][nrFaction])
+	if(PlayerInfo[playerid][pLeader] != g_newsroom[room][nrFaction])
 	{
 		return 1;
 	}
 
 	Dialog_Sanitize(inputtext);
 
-	if (!strlen(inputtext))
+	if(!strlen(inputtext))
 	{
 		return News_OpenPrice(playerid, room, kind);
 	}
 
 	new value = strval(inputtext);
 
-	if (value < 1 || value > g_news_price[kind][npMax])
+	if(value < 1 || value > g_news_price[kind][npMax])
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Минимальная сумма - 1, максимальная - %i!", g_news_price[kind][npMax]);
 
@@ -170,7 +172,7 @@ static News_PriceDialog(playerid, response, inputtext[], room, kind)
 
 static News_Menu(playerid, response, listitem, room)
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
@@ -180,11 +182,11 @@ static News_Menu(playerid, response, listitem, room)
 		bool:leader = PlayerInfo[playerid][pLeader] == faction,
 		string[128];
 
-	switch (listitem)
+	switch(listitem)
 	{
 		case 0:
 		{
-			if (leader)
+			if(leader)
 			{
 				News_OpenPrice(playerid, room, NEWS_PRICE_SMS);
 			}
@@ -192,19 +194,26 @@ static News_Menu(playerid, response, listitem, room)
 
 		case 1, 2:
 		{
-			format(string, sizeof string, "[%s] %s %s приём звонков от слушателей", g_newsroom[room][nrTag], PlayerInfo[playerid][pName], listitem == 1 ? "завершил(а)" : "начал(а)");
+			format(
+				string,
+				sizeof string,
+				"[%s] %s %s приём звонков от слушателей",
+				g_newsroom[room][nrTag],
+				PlayerInfo[playerid][pName],
+				listitem == 1 ? "завершил(а)" : "начал(а)"
+			);
 			SendFamilyMessage(faction, g_newsroom[room][nrColor], string);
 			News_SetSms(room, listitem == 2);
 		}
 
 		case 3:
 		{
-			if (!News_InCar(room, GetPlayerVehicleID(playerid)))
+			if(!News_InCar(room, GetPlayerVehicleID(playerid)))
 			{
 				return SendClientMessage(playerid, COLOR_GREY, "Вы не в репортёрской машине / вертолёте!");
 			}
 
-			if (PEfir[playerid] == 999)
+			if(PEfir[playerid] == 999)
 			{
 				return SendClientMessage(playerid, COLOR_WHITE, "Вы уже в эфире");
 			}
@@ -216,7 +225,7 @@ static News_Menu(playerid, response, listitem, room)
 
 		case 4:
 		{
-			if (PEfir[playerid] == 255)
+			if(PEfir[playerid] == 255)
 			{
 				return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в эфире");
 			}
@@ -228,7 +237,7 @@ static News_Menu(playerid, response, listitem, room)
 
 		case 5:
 		{
-			if (leader)
+			if(leader)
 			{
 				News_OpenPrice(playerid, room, NEWS_PRICE_AD);
 			}
@@ -236,7 +245,7 @@ static News_Menu(playerid, response, listitem, room)
 
 		case 6:
 		{
-			if (leader)
+			if(leader)
 			{
 				News_OpenPrice(playerid, room, NEWS_PRICE_RING);
 			}
@@ -250,14 +259,14 @@ static News_Menu(playerid, response, listitem, room)
 
 static News_AdSubmit(playerid, response, inputtext[], room)
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
 	Dialog_Sanitize(inputtext);
 
-	if (!strlen(inputtext))
+	if(!strlen(inputtext))
 	{
 		new dialog[MAX_FUNCTION_NAME], caption[32];
 
@@ -267,22 +276,22 @@ static News_AdSubmit(playerid, response, inputtext[], room)
 		return Dialog_Open(playerid, dialog, DIALOG_STYLE:DIALOG_STYLE_INPUT, caption, "        Введите ваше объявление    ", "Ок", "Отмена");
 	}
 
-	if (PlayerInfo[playerid][pLevel] < 3)
+	if(PlayerInfo[playerid][pLevel] < 3)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Объявление можно подать с 3-х лет проживания!");
 	}
 
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас бан чата! До снятия: %i секунд(ы)", PlayerInfo[playerid][pMuteTime]);
 	}
 
-	if (!adds)
+	if(!adds)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Сообщение можно отправить через 60 секунд!");
 	}
 
-	if (PlayerInfo[playerid][pCash] < addd[room])
+	if(PlayerInfo[playerid][pCash] < addd[room])
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "У Вас не достаточно денег");
 	}
@@ -299,7 +308,7 @@ static News_AdSubmit(playerid, response, inputtext[], room)
 	SendClientMessage(playerid, COLOR_YELLOW2, "Ваше объявление было отправлено");
 	Cash_Add(playerid, -addd[room]);
 
-	if (PlayerInfo[playerid][pAdmin] < 999999999)
+	if(PlayerInfo[playerid][pAdmin] < 999999999)
 	{
 		SetTimer("Ads_Enable", addtimer, false);
 		adds = 0;
@@ -311,7 +320,7 @@ static News_AdSubmit(playerid, response, inputtext[], room)
 // The editor's own newsroom decides the text, so Dlg_AdEditSf also serves Las Venturas (the /editad command opens it for faction 20)
 static News_AdEdit(playerid, response, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
@@ -322,14 +331,14 @@ static News_AdEdit(playerid, response, inputtext[])
 		room = News_RoomOfFaction(PlayerInfo[playerid][pMember]),
 		target = adEditTarget[playerid];
 
-	if (room == -1)
+	if(room == -1)
 	{
 		return 1;
 	}
 
 	adEditTarget[playerid] = 501;
 
-	if (target < 0 || target >= MAX_PLAYERS || !IsPlayerConnected(target))
+	if(target < 0 || target >= MAX_PLAYERS || !IsPlayerConnected(target))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Автор объявления вышел с сервера");
 	}
@@ -344,85 +353,102 @@ static News_AdEdit(playerid, response, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_AdEditLs(playerid, response, listitem, inputtext[])
 {
 	return News_AdEdit(playerid, response, inputtext);
 }
+
 
 DialogResponse:Dlg_AdEditSf(playerid, response, listitem, inputtext[])
 {
 	return News_AdEdit(playerid, response, inputtext);
 }
 
+
 DialogResponse:Dlg_NewsMenuLs(playerid, response, listitem, inputtext[])
 {
 	return News_Menu(playerid, response, listitem, 0);
 }
+
 
 DialogResponse:Dlg_NewsMenuSf(playerid, response, listitem, inputtext[])
 {
 	return News_Menu(playerid, response, listitem, 1);
 }
 
+
 DialogResponse:Dlg_NewsMenuLv(playerid, response, listitem, inputtext[])
 {
 	return News_Menu(playerid, response, listitem, 2);
 }
+
 
 DialogResponse:Dlg_RingPriceLs(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 0, NEWS_PRICE_RING);
 }
 
+
 DialogResponse:Dlg_RingPriceSf(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 1, NEWS_PRICE_RING);
 }
+
 
 DialogResponse:Dlg_RingPriceLv(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 2, NEWS_PRICE_RING);
 }
 
+
 DialogResponse:Dlg_SmsPriceLs(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 0, NEWS_PRICE_SMS);
 }
+
 
 DialogResponse:Dlg_SmsPriceSf(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 1, NEWS_PRICE_SMS);
 }
 
+
 DialogResponse:Dlg_SmsPriceLv(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 2, NEWS_PRICE_SMS);
 }
+
 
 DialogResponse:Dlg_AdPriceLs(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 0, NEWS_PRICE_AD);
 }
 
+
 DialogResponse:Dlg_AdPriceSf(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 1, NEWS_PRICE_AD);
 }
+
 
 DialogResponse:Dlg_AdPriceLv(playerid, response, listitem, inputtext[])
 {
 	return News_PriceDialog(playerid, response, inputtext, 2, NEWS_PRICE_AD);
 }
 
+
 DialogResponse:Dlg_AdSubmitLs(playerid, response, listitem, inputtext[])
 {
 	return News_AdSubmit(playerid, response, inputtext, 0);
 }
 
+
 DialogResponse:Dlg_AdSubmitSf(playerid, response, listitem, inputtext[])
 {
 	return News_AdSubmit(playerid, response, inputtext, 1);
 }
+
 
 DialogResponse:Dlg_AdSubmitLv(playerid, response, listitem, inputtext[])
 {
@@ -458,6 +484,7 @@ DialogResponse:Dlg_NewsStationMenu(playerid, response, listitem, inputtext[])
 	else
 	{
 		new listitems[] = "- Снять наличные\n- Баланс\n- Домашний счёт\n- Оплата сотовой связи\n- Подать объявление\n- Отправить объявления по банкоматам\n- INFO";
+
 		Dialog_Open(playerid, Dialog:Dlg_PaymentTerminal, DIALOG_STYLE:DIALOG_STYLE_LIST, "Терминал приёма платежей", listitems, "Далее >>", "Выход");
 		return 1;
 	}
@@ -465,6 +492,7 @@ DialogResponse:Dlg_NewsStationMenu(playerid, response, listitem, inputtext[])
 
 	return 1;
 }
+
 
 DialogResponse:Dlg_AdBoard(playerid, response, listitem, inputtext[])
 {
@@ -473,12 +501,21 @@ DialogResponse:Dlg_AdBoard(playerid, response, listitem, inputtext[])
 		if(PlayerInfo[playerid][pLevel] < 5) return SendClientMessage(playerid, COLOR_GREY, "Подача объявления возможна с 5 лвл'a");
 		if(PlayerInfo[playerid][pCash] < 5000) return SendClientMessage(playerid, COLOR_GREY, "У вас нет 5000 вирт!");
 		if(PlayerInfo[playerid][pBank] < 100000) return SendClientMessage(playerid, COLOR_GREY, "На вашем счету в банке меньше 100 000 вирт!");
-		Dialog_Open(playerid, Dialog:Dlg_AdSubmit,DIALOG_STYLE:1,"Подача объявления:","Введите текст объявления\nОбъявление обойдётся вам в: 5000 вирт","Отправить","<< Назад");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_AdSubmit,
+			DIALOG_STYLE:1,
+			"Подача объявления:",
+			"Введите текст объявления\nОбъявление обойдётся вам в: 5000 вирт",
+			"Отправить",
+			"<< Назад"
+		);
 		ChatStat[playerid] = 0;
 	}
 	else
 	{
 		new listitems[] = "- Снять наличные\n- Баланс\n- Домашний счёт\n- Оплата сотовой связи\n- Подать объявление\n- Отправить объявления по банкоматам\n- INFO";
+
 		Dialog_Open(playerid, Dialog:Dlg_PaymentTerminal, DIALOG_STYLE:DIALOG_STYLE_LIST, "Терминал приёма платежей", listitems, "Далее >>", "Выход");
 	}
 
@@ -486,11 +523,13 @@ DialogResponse:Dlg_AdBoard(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_AdSubmit(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
 		new listitems[] = "- Снять наличные\n- Баланс\n- Домашний счёт\n- Оплата сотовой связи\n- Подать объявление\n- Отправить объявления по банкоматам\n- INFO";
+
 		Dialog_Open(playerid, Dialog:Dlg_PaymentTerminal, DIALOG_STYLE:DIALOG_STYLE_LIST, "Терминал приёма платежей", listitems, "Далее >>", "Выход");
 
 		return 1;
@@ -498,13 +537,13 @@ DialogResponse:Dlg_AdSubmit(playerid, response, listitem, inputtext[])
 
 	Dialog_Sanitize(inputtext);
 
-	if (!strlen(inputtext))
+	if(!strlen(inputtext))
 	{
 		return Dialog_Open(playerid, Dialog:Dlg_AdBoard, DIALOG_STYLE:0, "Объявления:", ChatText, "Ок", "<< Назад");
 	}
 
 	// the board is a shared text; the player may have spent the money since Dlg_AdBoard checked it
-	if (PlayerInfo[playerid][pCash] < 5000)
+	if(PlayerInfo[playerid][pCash] < 5000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет 5000 вирт!");
 	}
@@ -514,7 +553,7 @@ DialogResponse:Dlg_AdSubmit(playerid, response, listitem, inputtext[])
 	format(entry, sizeof entry, "\nПрислал(а): %s | %s | Тел: %i", PlayerInfo[playerid][pName], inputtext, PlayerInfo[playerid][pPhoneNumber]);
 
 	// when the board is full the oldest ads are dropped instead of losing the new one
-	if (strlen(ChatText) + strlen(entry) >= sizeof ChatText)
+	if(strlen(ChatText) + strlen(entry) >= sizeof ChatText)
 	{
 		ChatText = " ";
 	}

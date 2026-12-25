@@ -6,14 +6,14 @@
 
 static bool:Chat_Allowed(playerid)
 {
-	if (Flood[playerid] > 0)
+	if(Flood[playerid] > 0)
 	{
 		SendClientMessage(playerid, COLOR_LIGHTRED, "Не флуди!");
 
 		return false;
 	}
 
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас бан чата");
 
@@ -23,25 +23,26 @@ static bool:Chat_Allowed(playerid)
 	return true;
 }
 
+
 cmd:me(playerid, params[])
 {
-	if (!Chat_Allowed(playerid))
+	if(!Chat_Allowed(playerid))
 	{
 		return 1;
 	}
 
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: /me [действие]");
 	}
 
 	new
-		
+
 		result[64],
 		string[128];
 
 	strmid(result, params, 0, strlen(params), sizeof result);
-	
+
 	format(string, sizeof string, "%s %s", PlayerInfo[playerid][pName], result);
 	ProxDetector(30.0, playerid, string, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE);
 	SetPlayerChatBubble(playerid, result, COLOR_PURPLE, 30.0, 10000);
@@ -53,28 +54,28 @@ cmd:me(playerid, params[])
 alias:shout("s")
 cmd:shout(playerid, params[])
 {
-	if (!Chat_Allowed(playerid))
+	if(!Chat_Allowed(playerid))
 	{
 		return 1;
 	}
 
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: (/s)hout [текст]");
 	}
 
 	new
-		
+
 		result[64],
 		string[128];
 
 	strmid(result, params, 0, strlen(params), sizeof result);
-	
+
 	format(string, sizeof string, "- %s кричит: %s!", PlayerInfo[playerid][pName], result);
 	ProxDetector(60.0, playerid, string, COLOR_WHITE, COLOR_WHITE, COLOR_WHITE, COLOR_FADE1, COLOR_FADE2);
 	Flood[playerid] = 4;
 
-	if (GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
 		ApplyAnimation(playerid, "ON_LOOKERS", "shout_01", 1000.0, false, false, false, false, 0, FORCE_SYNC:1);
 	}
@@ -84,20 +85,21 @@ cmd:shout(playerid, params[])
 	return 1;
 }
 
+
 cmd:b(playerid, params[])
 {
-	if (!Chat_Allowed(playerid))
+	if(!Chat_Allowed(playerid))
 	{
 		return 1;
 	}
 
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: /b [сообщение]");
 	}
 
 	new
-		
+
 		result[64],
 		string[128];
 
@@ -106,15 +108,15 @@ cmd:b(playerid, params[])
 	// same text as the previous chat line: treat it as flood
 	new same;
 
-	for (new i; i < strlen(result) && i < sizeof(PText[]); i++)
+	for(new i; i < strlen(result) && i < sizeof(PText[]); i++)
 	{
-		if (PText[playerid][i] == result[i])
+		if(PText[playerid][i] == result[i])
 		{
 			same++;
 		}
 	}
 
-	if (same == strlen(result))
+	if(same == strlen(result))
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "Не флуди!");
 	}
@@ -130,12 +132,12 @@ cmd:b(playerid, params[])
 alias:ooc("o")
 cmd:ooc(playerid, params[])
 {
-	if (noooc && PlayerInfo[playerid][pAdmin] < 1)
+	if(noooc && PlayerInfo[playerid][pAdmin] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Общий чат выключен администратором!");
 	}
 
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		new string[80];
 
@@ -144,19 +146,19 @@ cmd:ooc(playerid, params[])
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "%s", string);
 	}
 
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: (/o)oc [текст]");
 	}
 
 	new
-		
+
 		result[64],
 		string[256];
 
 
 	// IP-like spam: report to admins, do not broadcast
-	if (Chat_CountNumbers(params) >= 4)
+	if(Chat_CountNumbers(params) >= 4)
 	{
 		format(string, sizeof string, "В /o | Игрок %s | ID| %i: %s", PlayerInfo[playerid][pName], playerid, params);
 		Broadcast_Admin(COLOR_LIGHTRED, string, 1);
@@ -164,7 +166,7 @@ cmd:ooc(playerid, params[])
 		return 1;
 	}
 
-	if (Rekl[playerid] == 1 && (strfind(params, "www", true) != -1 || strfind(params, ".ru", true) != -1
+	if(Rekl[playerid] == 1 && (strfind(params, "www", true) != -1 || strfind(params, ".ru", true) != -1
 		|| strfind(params, ".net", true) != -1 || strfind(params, ".com", true) != -1 || strfind(params, "http", true) != -1))
 	{
 		format(string, sizeof string, "В /o | Игрок %s| ID | %i | Текст: %s", PlayerInfo[playerid][pName], playerid, params);
@@ -180,17 +182,18 @@ cmd:ooc(playerid, params[])
 	return 1;
 }
 
+
 cmd:id(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /id [id/ник]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	new
-		
+
 		string[80];
 
 	format(string, sizeof string, "[%i] %s", targetid, PlayerInfo[targetid][pName]);
@@ -198,15 +201,16 @@ cmd:id(playerid, params[])
 	return SendClientMessage(playerid, COLOR_WHITE, "%s", string);
 }
 
+
 cmd:time(playerid, params[])
 {
 	new
-		
+
 		string[160],
 		year, month, day,
 		hour, minute, second;
 
-	if (GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
+	if(GetPlayerState(playerid) == PLAYER_STATE_ONFOOT)
 	{
 		ApplyAnimation(playerid, "COP_AMBIENT", "Coplook_watch", 4.1, false, false, false, false, 0);
 	}
@@ -219,14 +223,23 @@ cmd:time(playerid, params[])
 	Time_ShiftHour(hour);
 	hour = shifthour;
 
-	if (month < 1 || month > 12)
+	if(month < 1 || month > 12)
 	{
 		month = 1;
 	}
 
-	if (PlayerInfo[playerid][pJailTime] > 0)
+	if(PlayerInfo[playerid][pJailTime] > 0)
 	{
-		format(string, sizeof string, "~y~%i %s~n~~g~~w~%i:%02i~n~~w~Jail Time Left: %i sec~n~~g~Server 01", day, g_month_names[month - 1], hour, minute, PlayerInfo[playerid][pJailTime]);
+		format(
+			string,
+			sizeof string,
+			"~y~%i %s~n~~g~~w~%i:%02i~n~~w~Jail Time Left: %i sec~n~~g~Server 01",
+			day,
+			g_month_names[month - 1],
+			hour,
+			minute,
+			PlayerInfo[playerid][pJailTime]
+		);
 	}
 	else
 	{
@@ -238,13 +251,14 @@ cmd:time(playerid, params[])
 	return 1;
 }
 
+
 flags:pm(CMD_ADMIN_1)
 alias:pm("ot")
 cmd:pm(playerid, params[])
 {
 	extract params -> new player:targetid, string:text[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /pm [id] [текст]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -253,7 +267,7 @@ cmd:pm(playerid, params[])
 
 		string[144];
 
-	
+
 
 	SendClientMessage(targetid, COLOR_YELLOW, "Ответ от %s: %s", PlayerInfo[playerid][pName], text);
 	format(string, sizeof string, "<-Ответ к %s[%i]: %s", PlayerInfo[targetid][pName], targetid, text);
@@ -262,20 +276,21 @@ cmd:pm(playerid, params[])
 	return 1;
 }
 
+
 cmd:surr(playerid, params[])
 {
-	if (PlayerInfo[playerid][pCrimes] < 1)
+	if(PlayerInfo[playerid][pCrimes] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "Вы не в розыске!");
 	}
 
-	if (PlayerCuffed[playerid] > 0)
+	if(PlayerCuffed[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "Вы не можете поднять руки!");
 	}
 
 	new
-		
+
 		string[128];
 
 	SendClientMessage(playerid, COLOR_YELLOW2, "Вы подготовились к арресту...");
@@ -291,16 +306,17 @@ cmd:surr(playerid, params[])
 	return 1;
 }
 
+
 cmd:radio(playerid, params[])
 {
 	extract params -> new station; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /radio [0,1,2,3]");
 
-	if (!IsPlayerInAnyVehicle(playerid))
+	if(!IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы должны находиться в машине!");
 	}
 
-	switch (station)
+	switch(station)
 	{
 		case 0:
 		{

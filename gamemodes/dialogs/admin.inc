@@ -27,11 +27,13 @@ DialogResponse:Dlg_AdminReport(playerid, response, listitem, inputtext[])
 	else
 	{
 		new listitems[] = "{D1DBD0}[1] Команды сервера\n{FEBC41}[2] Статистика персонажа\n{D1DBD0}[3] Репорт\n{D1DBD0}[4] Правила\n{D1DBD0}[5] Настройки\n{D1DBD0}[6] Слив денег\n{D1DBD0}[7] Безопасность\n{D1DBD0}[8] Доступ к игре\n{D1DBD0}[9] Донат";
+
 		Dialog_Open(playerid, Dialog:Dlg_PersonalMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Личное меню", listitems, "Выбрать", "Отмена");
 		return 1;
 	}
 
 }
+
 
 DialogResponse:Dlg_ControlPanel(playerid, response, listitem, inputtext[])
 {
@@ -73,13 +75,15 @@ DialogResponse:Dlg_ControlPanel(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_AdminPanel(playerid, response, listitem, inputtext[])
 {
 
 	if(response)
 	{
 		new Float:PX,Float:PY,Float:PZ,Float:X,Float:Y,Float:Z,Float:Angle; GetPlayerPos(playerid,X,Y,Z); GetPlayerFacingAngle(playerid,Angle); GetPlayerPos(ChosenPlayer[playerid],PX,PY,PZ);
-		if (!IsPlayerConnected(ChosenPlayer[playerid]))
+
+		if(!IsPlayerConnected(ChosenPlayer[playerid]))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 		}
@@ -90,6 +94,7 @@ DialogResponse:Dlg_AdminPanel(playerid, response, listitem, inputtext[])
 		}
 		new Float:plocx,Float:plocy,Float:plocz;
 		new Float:xx,Float:yy,Float:zz;
+
 		GetPlayerPos(playerid, plocx, plocy, plocz);
 		GetPlayerPos(ChosenPlayer[playerid], xx, yy, zz);
 		if(listitem == 1)//Тп к игроку
@@ -114,14 +119,24 @@ DialogResponse:Dlg_AdminPanel(playerid, response, listitem, inputtext[])
 		{
 			if(PlayerInfo[ChosenPlayer[playerid]][pMuted] == 0)
 			{
-				SendClientMessageToAll(COLOR_LIGHTRED, "%s получил бан чата от администратора %s ",PlayerInfo[ChosenPlayer[playerid]][pName], PlayerInfo[playerid][pName]);
+				SendClientMessageToAll(
+					COLOR_LIGHTRED,
+					"%s получил бан чата от администратора %s ",
+					PlayerInfo[ChosenPlayer[playerid]][pName],
+					PlayerInfo[playerid][pName]
+				);
 				PlayerInfo[ChosenPlayer[playerid]][pMuteTime] = 300;
 				PlayerInfo[ChosenPlayer[playerid]][pMuted] = 1;
 				return 1;
 			}
 			else
 			{
-				SendClientMessageToAll(COLOR_LIGHTRED, "Администратор %s снял бан чата у %s ", PlayerInfo[playerid][pName],PlayerInfo[ChosenPlayer[playerid]][pName]);
+				SendClientMessageToAll(
+					COLOR_LIGHTRED,
+					"Администратор %s снял бан чата у %s ",
+					PlayerInfo[playerid][pName],
+					PlayerInfo[ChosenPlayer[playerid]][pName]
+				);
 				PlayerInfo[ChosenPlayer[playerid]][pMuteTime] = 0;
 				PlayerInfo[ChosenPlayer[playerid]][pMuted] = 0;
 				return 1;
@@ -157,7 +172,7 @@ DialogResponse:Dlg_AdminPanel(playerid, response, listitem, inputtext[])
 		{
 			if(PlayerInfo[playerid][pAdmin] >=3)
 			{
-				if (PlayerInfo[ChosenPlayer[playerid]][pMember] > 0)
+				if(PlayerInfo[ChosenPlayer[playerid]][pMember] > 0)
 				{
 					SendClientMessage(ChosenPlayer[playerid], 0x6495EDFF, "Вы уволены из организации администратором %s", PlayerInfo[playerid][pName]);
 					SendClientMessage(playerid, 0x6495EDFF, "Вы выгнали %s из организации", PlayerInfo[ChosenPlayer[playerid]][pName]);
@@ -179,6 +194,7 @@ DialogResponse:Dlg_AdminPanel(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_NoticeWarning(playerid, response, listitem, inputtext[])
 {
 	Dialog_Sanitize(inputtext);
@@ -187,7 +203,15 @@ DialogResponse:Dlg_NoticeWarning(playerid, response, listitem, inputtext[])
 	{
 		if(!strlen(inputtext))
 		{
-			Dialog_Open(playerid, Dialog:Dlg_NoticeWarning,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Внимание!","Ваш IP адрес сменился, Введите Ваш ключ безопасности","Ок","Отмена");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_NoticeWarning,
+				DIALOG_STYLE:DIALOG_STYLE_INPUT,
+				"Внимание!",
+				"Ваш IP адрес сменился, Введите Ваш ключ безопасности",
+				"Ок",
+				"Отмена"
+			);
 			SetPlayerInterior(playerid,0);
 			SetPlayerFacingAngle(playerid, 266.9181);
 			SetPlayerCameraPos(playerid,-1856.5886,875.8010,198.8736); //Камера вход
@@ -199,7 +223,15 @@ DialogResponse:Dlg_NoticeWarning(playerid, response, listitem, inputtext[])
 		if(g_auth_busy[playerid]) return 1;
 		if(!Auth_BeginSecretCheck(playerid, AUTH_SECRET_IPKEY, inputtext)) // audit bcrypt: the key is checked against its bcrypt hash
 		{
-			Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Ошибка","{FF6347}Вы были кикнуты с сервера\nПричина: 'Ключ безопасности не задан'\nВведите '/q', чтобы выйти","Ок","");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_InfoOnly,
+				DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+				"Ошибка",
+				"{FF6347}Вы были кикнуты с сервера\nПричина: 'Ключ безопасности не задан'\nВведите '/q', чтобы выйти",
+				"Ок",
+				""
+			);
 			DelayKick(playerid);
 		}
 		return 1;
@@ -252,14 +284,14 @@ static const g_admin_tele[][E_ADMIN_TELE] =
 // Admin teleport list: rows of the table; returns true when the list item was a table row
 stock AdminTeleport_Go(playerid, listitem)
 {
-	for (new i = 0; i < sizeof g_admin_tele; i++)
+	for(new i = 0; i < sizeof g_admin_tele; i++)
 	{
-		if (g_admin_tele[i][tlItem] != listitem)
+		if(g_admin_tele[i][tlItem] != listitem)
 		{
 			continue;
 		}
 
-		if (GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+		if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 		{
 			SetVehiclePos(GetPlayerVehicleID(playerid), g_admin_tele[i][tlX], g_admin_tele[i][tlY], g_admin_tele[i][tlZ]);
 
@@ -271,7 +303,7 @@ stock AdminTeleport_Go(playerid, listitem)
 		SetPlayerInterior(playerid, g_admin_tele[i][tlInterior]);
 		SetPlayerVirtualWorld(playerid, g_admin_tele[i][tlWorld]);
 
-		if (g_admin_tele[i][tlResetInt])
+		if(g_admin_tele[i][tlResetInt])
 		{
 			PlayerInfo[playerid][pInterior] = 0;
 		}
@@ -282,14 +314,15 @@ stock AdminTeleport_Go(playerid, listitem)
 	return false;
 }
 
+
 DialogResponse:Dlg_TeleportList(playerid, response, listitem, inputtext[])
 {
 	new string[512];
 
-	
+
 	if(response)
 	{
-		if (AdminTeleport_Go(playerid, listitem))
+		if(AdminTeleport_Go(playerid, listitem))
 		{
 			return 1;
 		}
@@ -298,9 +331,10 @@ DialogResponse:Dlg_TeleportList(playerid, response, listitem, inputtext[])
 		{
 			case 22:
 			{
-				if (GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+				if(GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
 				{
 					new tmpcar = GetPlayerVehicleID(playerid);
+
 					SetVehiclePos(tmpcar, 2695.5076,-1704.6638,11.8438);
 				}
 				else
@@ -314,6 +348,7 @@ DialogResponse:Dlg_TeleportList(playerid, response, listitem, inputtext[])
 				format(string, sizeof(string), "%s -> Велогонка", PlayerInfo[playerid][pName]);
 				return 1;
 			}
+
 			case 23:
 			{
 				SetPlayerPos(playerid, 265.0579,78.0565,1004.6830);
@@ -321,6 +356,7 @@ DialogResponse:Dlg_TeleportList(playerid, response, listitem, inputtext[])
 				SetPlayerInterior(playerid,6);
 				return 1;
 			}
+
 			case 24:
 			{
 				SetPlayerPos(playerid, -219.1858,1410.8696,30.5167);

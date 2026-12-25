@@ -38,7 +38,7 @@ static const g_salary[SALARY_FACTIONS][SALARY_RANKS] =
 
 stock Salary_Get(faction, rank)
 {
-	if (faction < 0 || faction >= SALARY_FACTIONS || rank < 0 || rank >= SALARY_RANKS)
+	if(faction < 0 || faction >= SALARY_FACTIONS || rank < 0 || rank >= SALARY_RANKS)
 	{
 		return 0;
 	}

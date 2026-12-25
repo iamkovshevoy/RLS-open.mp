@@ -6,14 +6,14 @@
 
 cmd:route(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 1)
+	if(PlayerInfo[playerid][pJob] != 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам недоступна данная функция!");
 	}
 
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (AutoBusJob[playerid] != 0)
+	if(AutoBusJob[playerid] != 0)
 	{
 
 		TransportDuty[playerid] = 0;
@@ -30,7 +30,7 @@ cmd:route(playerid, params[])
 		return 1;
 	}
 
-	if (vehicleid < bus[0] || vehicleid > bus[24])
+	if(vehicleid < bus[0] || vehicleid > bus[24])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы должны находится в служебном транспорте!");
 	}
@@ -38,19 +38,20 @@ cmd:route(playerid, params[])
 	return Dialog_Open(playerid, Dialog:Dlg_BusRoutePick, DIALOG_STYLE:DIALOG_STYLE_LIST, "Выберите маршрут", "- ВнутриГородской LS\n- Лос Сантос - Сан Фиерро\n- АвтоВокзал - Форт Карсон", "Принять", "Отмена");
 }
 
+
 cmd:fare(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 4)
+	if(PlayerInfo[playerid][pJob] != 4)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не таксист / не в машине!");
 	}
 
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (TransportDuty[playerid] > 0)
+	if(TransportDuty[playerid] > 0)
 	{
 
-		if (vehicleid > 0 && vehicleid < MAX_VEHICLES)
+		if(vehicleid > 0 && vehicleid < MAX_VEHICLES)
 		{
 			Label_Free(taxiLabel3d[vehicleid]);
 		}
@@ -60,19 +61,19 @@ cmd:fare(playerid, params[])
 		return SendClientMessage(playerid, 0x6495EDFF, "Вы закончили рабочий день");
 	}
 
-	if (vehicleid < taxicar[0] || vehicleid > taxicar[40])
+	if(vehicleid < taxicar[0] || vehicleid > taxicar[40])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не на службе!");
 	}
 
-	if (GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
+	if(GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не таксист / не в машине!");
 	}
 
 	extract params -> new price; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /fare [тариф]");
 
-	if (price < 1 || price > 1000)
+	if(price < 1 || price > 1000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не меньше 1 и не больше $1000");
 	}
@@ -89,14 +90,15 @@ cmd:fare(playerid, params[])
 	return 1;
 }
 
+
 cmd:out(playerid, params[])
 {
-	if (!IsPlayerInAnyVehicle(playerid))
+	if(!IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в машине!");
 	}
 
-	if (!Workshop_Near(playerid))
+	if(!Workshop_Near(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в мастерской!");
 	}
@@ -106,7 +108,7 @@ cmd:out(playerid, params[])
 	SetVehicleVirtualWorld(vehicleid, 0);
 	tune[playerid] = 0;
 
-	if (Workshop_ReleaseVehicle(vehicleid, mesto[playerid]))
+	if(Workshop_ReleaseVehicle(vehicleid, mesto[playerid]))
 	{
 		mesto[playerid] = 999;
 	}
@@ -122,44 +124,44 @@ cmd:out(playerid, params[])
 // audit cmd-migration: general commands, batch 19 - workshop panel, business locks, drugs
 cmd:next(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 2)
+	if(PlayerInfo[playerid][pJob] != 2)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не механик!");
 	}
 
-	if (!Workshop_Near(playerid))
+	if(!Workshop_Near(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в мастерской!");
 	}
 
-	if (IsPlayerInAnyVehicle(playerid))
+	if(IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя использовать в машине");
 	}
 
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /next [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (!ProxDetectorS(10.0, playerid, targetid))
+	if(!ProxDetectorS(10.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек далеко от Вас");
 	}
 
-	if (repairdvig[targetid] == 1)
+	if(repairdvig[targetid] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Человек заказывал ремонт двигателя!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (!IsPlayerInAnyVehicle(targetid))
+	if(!IsPlayerInAnyVehicle(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек не в машине!");
 	}

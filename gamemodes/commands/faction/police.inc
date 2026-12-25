@@ -12,34 +12,34 @@ cmd:cuff(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /cuff [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Этот игрок в оффлайн!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете надеть наручники на самого себя!");
 	}
 
-	if (IsACop(targetid))
+	if(IsACop(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете надеть наручники на законника !");
 	}
 
-	if (PlayerCuffed[targetid] > 0)
+	if(PlayerCuffed[targetid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок уже в наручниках !");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Рядом с вами никого нет !");
 	}
 
 	new car = GetPlayerVehicleID(playerid);
 
-	if (!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) != PLAYER_STATE_DRIVER || !IsPlayerInVehicle(targetid, car))
+	if(!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) != PLAYER_STATE_DRIVER || !IsPlayerInVehicle(targetid, car))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок не в машине, или вы не водитель !");
 	}
@@ -48,7 +48,7 @@ cmd:cuff(playerid, params[])
 
 		msg[128];
 
-	
+
 	SendClientMessage(targetid, 0x6495EDFF, "На Вас надел наручники %s.", PlayerInfo[playerid][pName]);
 	SendClientMessage(playerid, 0x6495EDFF, "Вы надели наручники на %s.", PlayerInfo[targetid][pName]);
 	format(msg, sizeof msg, "%s надел(а) на %s наручники.", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
@@ -60,27 +60,28 @@ cmd:cuff(playerid, params[])
 	return 1;
 }
 
+
 flags:uncuff(CMD_FRAC_COP)
 cmd:uncuff(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /uncuff [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете снять наручники с самого себя!");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Рядом с вами никого нет !");
 	}
 
-	if (!PlayerCuffed[targetid])
+	if(!PlayerCuffed[targetid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Этот игрок не в наручниках !");
 	}
@@ -95,48 +96,49 @@ cmd:uncuff(playerid, params[])
 	return 1;
 }
 
+
 flags:tazer(CMD_FRAC_COP | CMD_FRAC(7))
 cmd:tazer(playerid, params[])
 {
 	// faction 7 may use the tazer only with rank 3
-	if (!IsACop(playerid) && PlayerInfo[playerid][pRank] != 3)
+	if(!IsACop(playerid) && PlayerInfo[playerid][pRank] != 3)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не доступна данная команда!");
 	}
 
-	if (IsPlayerInAnyVehicle(playerid))
+	if(IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Невозможно использовать в машине!");
 	}
 
-	if (Tazer[playerid] == 1)
+	if(Tazer[playerid] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Перезарядка тайзера ещё не прошла!");
 	}
 
 	new suspect = GetClosestPlayer(playerid);
 
-	if (suspect < 0 || suspect >= MAX_PLAYERS || !IsPlayerConnected(suspect))
+	if(suspect < 0 || suspect >= MAX_PLAYERS || !IsPlayerConnected(suspect))
 	{
 		return 1;
 	}
 
-	if (PlayerCuffed[suspect] > 0)
+	if(PlayerCuffed[suspect] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок уже в наручниках !");
 	}
 
-	if (GetDistanceBetweenPlayers(playerid, suspect) >= 5)
+	if(GetDistanceBetweenPlayers(playerid, suspect) >= 5)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Рядом с тобой никого нет!");
 	}
 
-	if (IsACop(suspect))
+	if(IsACop(suspect))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете ударить тазером законника");
 	}
 
-	if (IsPlayerInAnyVehicle(suspect))
+	if(IsPlayerInAnyVehicle(suspect))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек в машине!");
 	}
@@ -145,7 +147,7 @@ cmd:tazer(playerid, params[])
 
 		msg[128];
 
-	
+
 	SendClientMessage(suspect, 0x6495EDFF, "Вас обездвижил электрошокером %s на 15 секунд.", PlayerInfo[playerid][pName]);
 	SendClientMessage(playerid, 0x6495EDFF, "Вы обездвижили электрошокером %s на 15 секунд.", PlayerInfo[suspect][pName]);
 	format(msg, sizeof msg, "%s проводит задержание %s ", PlayerInfo[playerid][pName], PlayerInfo[suspect][pName]);
@@ -160,22 +162,23 @@ cmd:tazer(playerid, params[])
 	return 1;
 }
 
+
 flags:frisk(CMD_FRAC_COP)
 cmd:frisk(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /frisk [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете обыскать себя!");
 	}
 
-	if (!ProxDetectorS(3.0, playerid, targetid))
+	if(!ProxDetectorS(3.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Этого игрока рядом с вами нет !");
 	}
@@ -184,7 +187,7 @@ cmd:frisk(playerid, params[])
 
 		msg[96];
 
-	
+
 	SendClientMessage(playerid, COLOR_WHITE, "Вещи %s", PlayerInfo[targetid][pName]);
 	SendClientMessage(playerid, COLOR_GREY, (PlayerInfo[targetid][pDrugs] > 0) ? ("Наркотики.") : ("Пустой карман."));
 	SendClientMessage(playerid, COLOR_GREY, (PlayerInfo[targetid][pMats] > 0) ? ("Материалы.") : ("Пустой карман."));
@@ -195,6 +198,7 @@ cmd:frisk(playerid, params[])
 	return 1;
 }
 
+
 flags:clear(CMD_FRAC_COP)
 cmd:clear(playerid, params[])
 {
@@ -203,12 +207,12 @@ cmd:clear(playerid, params[])
 		model,
 		bool:needsDistance = true;
 
-	if (PlayerInfo[playerid][pRank] < 2)
+	if(PlayerInfo[playerid][pRank] < 2)
 	{
 		return 1;
 	}
 
-	switch (member)
+	switch(member)
 	{
 		case 1: model = 596;
 		case 10: model = 597;
@@ -218,27 +222,28 @@ cmd:clear(playerid, params[])
 			model = 490;
 			needsDistance = false; // FBI works from range
 		}
+
 		default: return 1;
 	}
 
-	if (GetVehicleModel(GetPlayerVehicleID(playerid)) != model)
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != model)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, (member == 2) ? ("Вы не в машине FBI") : ("Вы не в полицейской машине"));
 	}
 
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /clear [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (needsDistance && !ProxDetectorS(5.0, playerid, targetid))
+	if(needsDistance && !ProxDetectorS(5.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек далеко от вас!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете снять розыск себе!");
 	}
@@ -250,7 +255,7 @@ cmd:clear(playerid, params[])
 	WantedPoints[targetid] = 0;
 	WantedLevel[targetid] = 0;
 
-	if (member == 1)
+	if(member == 1)
 	{
 		PlayerInfo[targetid][pWantedStars] = 0;
 	}
@@ -265,9 +270,9 @@ cmd:clear(playerid, params[])
 flags:ram(CMD_FRAC_ARM | CMD_ADMIN_3)
 cmd:ram(playerid, params[])
 {
-	for (new i = 0; i < sizeof(HouseInfo); i++)
+	for(new i = 0; i < sizeof(HouseInfo); i++)
 	{
-		if (PlayerToPoint(3, playerid, HouseInfo[i][hEntranceX], HouseInfo[i][hEntranceY], HouseInfo[i][hEntranceZ]))
+		if(PlayerToPoint(3, playerid, HouseInfo[i][hEntranceX], HouseInfo[i][hEntranceY], HouseInfo[i][hEntranceZ]))
 		{
 			SetPlayerVirtualWorld(playerid, i + 50);
 			SetPlayerInterior(playerid, HouseInfo[i][hInt]);
@@ -282,6 +287,7 @@ cmd:ram(playerid, params[])
 	return 1;
 }
 
+
 flags:wanted(CMD_FRAC_COP)
 cmd:wanted(playerid, params[])
 {
@@ -294,14 +300,14 @@ cmd:wanted(playerid, params[])
 
 	foreach (new i : Player)
 	{
-		if (PlayerInfo[i][pWantedStars] < 1)
+		if(PlayerInfo[i][pWantedStars] < 1)
 		{
 			continue;
 		}
 
 		format(entry, sizeof entry, "%s: %i", PlayerInfo[i][pName], PlayerInfo[i][pWantedStars]);
 
-		if (count > 0)
+		if(count > 0)
 		{
 			strcat(line, ", ", sizeof line);
 		}
@@ -309,7 +315,7 @@ cmd:wanted(playerid, params[])
 		strcat(line, entry, sizeof line);
 		count++;
 
-		if (count == 4)
+		if(count == 4)
 		{
 			SendClientMessage(playerid, COLOR_YELLOW, "%s", line);
 			line[0] = EOS;
@@ -317,7 +323,7 @@ cmd:wanted(playerid, params[])
 		}
 	}
 
-	if (count > 0)
+	if(count > 0)
 	{
 		strcat(line, ".", sizeof line);
 		SendClientMessage(playerid, COLOR_SALMON, "%s", line);
@@ -326,17 +332,18 @@ cmd:wanted(playerid, params[])
 	return 1;
 }
 
+
 flags:find(CMD_FRAC_COP)
 cmd:find(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /find [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок не в сети");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали свой ID");
 	}
@@ -349,12 +356,13 @@ cmd:find(playerid, params[])
 	return 1;
 }
 
+
 flags:givecopkeys(CMD_FRAC_COP)
 cmd:givecopkeys(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /givecopkeys [ид]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок не в сети");
 	}
@@ -371,28 +379,29 @@ cmd:givecopkeys(playerid, params[])
 	return 1;
 }
 
+
 flags:tazerall(CMD_FRAC(2))
 cmd:tazerall(playerid, params[])
 {
-	if (PlayerInfo[playerid][pRank] < 3)
+	if(PlayerInfo[playerid][pRank] < 3)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не доступна данная команда!");
 	}
 
-	if (IsPlayerInAnyVehicle(playerid))
+	if(IsPlayerInAnyVehicle(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Невозможно использовать в машине!");
 	}
 
 	new suspect = GetClosestPlayer(playerid);
 
-	if (suspect < 0 || suspect >= MAX_PLAYERS || !IsPlayerConnected(suspect) || !ProxDetectorS(6.0, playerid, suspect))
+	if(suspect < 0 || suspect >= MAX_PLAYERS || !IsPlayerConnected(suspect) || !ProxDetectorS(6.0, playerid, suspect))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нет ни кого рядом");
 	}
 
 	new
-		
+
 		msg[96];
 
 	format(msg, sizeof msg, "Агент FBI %s оглушил всех на 15 секунд", PlayerInfo[playerid][pName]);
@@ -410,36 +419,36 @@ cmd:tazerall(playerid, params[])
 flags:tie(CMD_FRAC(5) | CMD_FRAC(6) | CMD_FRAC(14))
 cmd:tie(playerid, params[])
 {
-	if (PlayerInfo[playerid][pRank] < 3)
+	if(PlayerInfo[playerid][pRank] < 3)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы должны быть 3 рангом");
 	}
 
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /tie [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя связать самого себя!");
 	}
 
-	if (PlayerTied[targetid] > 0)
+	if(PlayerTied[targetid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек уже связан!");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек не рядом с вами!");
 	}
 
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) != PLAYER_STATE_DRIVER || !IsPlayerInVehicle(targetid, vehicleid))
+	if(!IsPlayerInAnyVehicle(playerid) || GetPlayerState(playerid) != PLAYER_STATE_DRIVER || !IsPlayerInVehicle(targetid, vehicleid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек не в машине!");
 	}
@@ -448,7 +457,7 @@ cmd:tie(playerid, params[])
 
 		string[96];
 
-	
+
 	SendClientMessage(targetid, 0x6495EDFF, "Вас связал %s.", PlayerInfo[playerid][pName]);
 	format(string, sizeof string, "%s связал %s", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
 	ProxDetector(30.0, playerid, string, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE);
@@ -459,32 +468,33 @@ cmd:tie(playerid, params[])
 	return 1;
 }
 
+
 flags:untie(CMD_FRAC(2) | CMD_FRAC(5) | CMD_FRAC(6) | CMD_FRAC(14))
 cmd:untie(playerid, params[])
 {
-	if (PlayerInfo[playerid][pRank] < 3)
+	if(PlayerInfo[playerid][pRank] < 3)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы должны быть 3 рангом!");
 	}
 
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /untie [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы далеко от этого человека!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя связывать себя!");
 	}
 
-	if (!PlayerTied[targetid])
+	if(!PlayerTied[targetid])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Этот человек не связан!");
 	}
@@ -493,7 +503,7 @@ cmd:untie(playerid, params[])
 
 		string[96];
 
-	
+
 	SendClientMessage(targetid, 0x6495EDFF, "Вы были развязаны %s.", PlayerInfo[playerid][pName]);
 	format(string, sizeof string, "%s развязал %s", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
 	ProxDetector(30.0, playerid, string, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE);
@@ -504,36 +514,37 @@ cmd:untie(playerid, params[])
 	return 1;
 }
 
+
 cmd:ticket(playerid, params[])
 {
-	if (!IsACop(playerid))
+	if(!IsACop(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не полицейский!");
 	}
 
 	extract params -> new player:targetid, price, string:reason[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /ticket [id] [цена] [причина]");
 
-	if (price < 1 || price > 10000)
+	if(price < 1 || price > 10000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Штраф не должен превышать 10000 и не должен быть меньше 0 вирт!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Этот Человек далеко от вас!");
 	}
 
-	if (Cash_Get(targetid) < price)
+	if(Cash_Get(targetid) < price)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У этого  нет столько денег!");
 	}
@@ -556,9 +567,9 @@ cmd:arrest(playerid, params[])
 {
 	new place = -1;
 
-	for (new i; i < sizeof g_jail_door; i++)
+	for(new i; i < sizeof g_jail_door; i++)
 	{
-		if (PlayerToPoint(6.0, playerid, g_jail_door[i][0], g_jail_door[i][1], g_jail_door[i][2]))
+		if(PlayerToPoint(6.0, playerid, g_jail_door[i][0], g_jail_door[i][1], g_jail_door[i][2]))
 		{
 			place = i;
 
@@ -566,36 +577,36 @@ cmd:arrest(playerid, params[])
 		}
 	}
 
-	if (place == -1)
+	if(place == -1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы далеко от тюрьмы!");
 	}
 
 	extract params -> new minutes; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /arrest [время]");
 
-	if (minutes < 1 || minutes > 20)
+	if(minutes < 1 || minutes > 20)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "От 1 минуты до 20!!");
 	}
 
 	new suspect = GetClosestPlayer(playerid);
 
-	if (!IsPlayerConnected(suspect) || suspect == playerid || !ProxDetectorS(4.0, playerid, suspect))
+	if(!IsPlayerConnected(suspect) || suspect == playerid || !ProxDetectorS(4.0, playerid, suspect))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Рядом с вами никого нет!");
 	}
 
-	if (IsACop(suspect) || IsAArm(suspect))
+	if(IsACop(suspect) || IsAArm(suspect))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя арестовать сотрудника правоохранительных органов!");
 	}
 
-	if (PlayerInfo[suspect][pJailed] != 0)
+	if(PlayerInfo[suspect][pJailed] != 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Этот человек уже в тюрьме!");
 	}
 
-	if (WantedLevel[suspect] < 1)
+	if(WantedLevel[suspect] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек должен иметь хотя бы один уровень розыска!");
 	}
@@ -604,13 +615,13 @@ cmd:arrest(playerid, params[])
 
 		string[96];
 
-	
+
 
 	format(string, sizeof string, "Вы арестовали %s", PlayerInfo[suspect][pName]);
 	SendClientMessage(playerid, COLOR_WHITE, "%s", string);
 
 	// symbolic $1 fee, only when the suspect really has it (the cash never goes negative)
-	if (PlayerInfo[suspect][pCash] >= 1)
+	if(PlayerInfo[suspect][pCash] >= 1)
 	{
 		Cash_Add(suspect, -1);
 		Cash_Add(playerid, 1);
@@ -622,11 +633,11 @@ cmd:arrest(playerid, params[])
 
 	new rank = PlayerInfo[playerid][pLeader] != 0 ? PlayerInfo[playerid][pLeader] : PlayerInfo[playerid][pMember];
 
-	if (PlayerInfo[playerid][pMember] == 2 || PlayerInfo[playerid][pLeader] == 2)
+	if(PlayerInfo[playerid][pMember] == 2 || PlayerInfo[playerid][pLeader] == 2)
 	{
 		SendClientMessageToAll(COLOR_LIGHTRED, "<< Агент ФБР %s арестовал %s >>", PlayerInfo[playerid][pName], PlayerInfo[suspect][pName]);
 	}
-	else if (rank == 1 || rank == 10 || rank == 21 || PlayerInfo[playerid][pMember] == 1 || PlayerInfo[playerid][pMember] == 10 || PlayerInfo[playerid][pMember] == 21)
+	else if(rank == 1 || rank == 10 || rank == 21 || PlayerInfo[playerid][pMember] == 1 || PlayerInfo[playerid][pMember] == 10 || PlayerInfo[playerid][pMember] == 21)
 	{
 		SendClientMessageToAll(COLOR_LIGHTRED, "<< Офицер %s арестовал %s >>", PlayerInfo[playerid][pName], PlayerInfo[suspect][pName]);
 	}
@@ -645,28 +656,29 @@ cmd:arrest(playerid, params[])
 	return 1;
 }
 
+
 flags:suspect(CMD_FRAC(1) | CMD_FRAC(2) | CMD_FRAC(10) | CMD_FRAC(21))
 alias:suspect("su")
 cmd:suspect(playerid, params[])
 {
 	extract params -> new player:targetid, string:crime[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: (/su)spect [id] [преступление]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (PlayerInfo[targetid][pJailed] != 0)
+	if(PlayerInfo[targetid][pJailed] != 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Этот Человек в тюрьме!");
 	}
 
-	if (WantedPoints[targetid] >= 6)
+	if(WantedPoints[targetid] >= 6)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У данного игрока уже 6 уровней розыска!");
 	}
 
-	if (IsACop(targetid))
+	if(IsACop(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Вы не можете давать розыск законникам!");
 	}
@@ -677,12 +689,13 @@ cmd:suspect(playerid, params[])
 	return 1;
 }
 
+
 flags:showudost(CMD_FRAC_COP)
 cmd:showudost(playerid, params[])
 {
 	new targetid = Doc_Target(playerid, params, "Введите: /showudost [id]");
 
-	if (targetid == INVALID_PLAYER_ID)
+	if(targetid == INVALID_PLAYER_ID)
 	{
 		return 1;
 	}
@@ -692,9 +705,18 @@ cmd:showudost(playerid, params[])
 		member = PlayerInfo[playerid][pMember],
 		string[160];
 
-	
 
-	format(string, sizeof string, "Имя: %s\nТелефон: %i\nВозраст: %i\nПодразделение: %s\nРанг: %i", PlayerInfo[playerid][pName], PlayerInfo[playerid][pPhoneNumber], PlayerInfo[playerid][pLevel], (member >= 0 && member < sizeof g_org_name) ? g_org_name[member] : "-", PlayerInfo[playerid][pRank]);
+
+	format(
+		string,
+		sizeof string,
+		"Имя: %s\nТелефон: %i\nВозраст: %i\nПодразделение: %s\nРанг: %i",
+		PlayerInfo[playerid][pName],
+		PlayerInfo[playerid][pPhoneNumber],
+		PlayerInfo[playerid][pLevel],
+		(member >= 0 && member < sizeof g_org_name) ? g_org_name[member] : "-",
+		PlayerInfo[playerid][pRank]
+	);
 	Dialog_Open(targetid, Dialog:Dlg_InfoOnly, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Удостоверение", string, "Ок", "");
 
 	format(string, sizeof string, "%s показал своё удостоверение %s'у", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
@@ -705,27 +727,28 @@ cmd:showudost(playerid, params[])
 	return 1;
 }
 
+
 flags:tah(CMD_FRAC_COP)
 cmd:tah(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_GREY, "Используйте: /tah [playerid]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (IsPlayerInAnyVehicle(playerid) || IsPlayerInAnyVehicle(targetid))
+	if(IsPlayerInAnyVehicle(playerid) || IsPlayerInAnyVehicle(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы или тот игрок находитесь в тачке!");
 	}
 
-	if (PlayerCuffed[targetid] <= 0)
+	if(PlayerCuffed[targetid] <= 0)
 	{
 		return 1;
 	}
 
-	if (!ProxDetectorS(10.0, playerid, targetid))
+	if(!ProxDetectorS(10.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_RED, "Вы слишком далеко от игрока!");
 	}
@@ -748,7 +771,7 @@ cmd:megaphone(playerid, params[])
 		rank[16],
 		vehicleName[24];
 
-	switch (faction)
+	switch(faction)
 	{
 		case 1: { model = model == 596 ? 0 : -1; strcat(rank, "Полицейский", sizeof rank); strcat(vehicleName, "полицейской машине", sizeof vehicleName); }
 		case 10: { model = model == 597 ? 0 : -1; strcat(rank, "Полицейский", sizeof rank); strcat(vehicleName, "полицейской машине", sizeof vehicleName); }
@@ -757,12 +780,12 @@ cmd:megaphone(playerid, params[])
 		default: return 1;
 	}
 
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: (/m)egaphone [текст ]");
 	}
 
-	if (model != 0)
+	if(model != 0)
 	{
 		new text[48];
 
@@ -772,7 +795,7 @@ cmd:megaphone(playerid, params[])
 	}
 
 	new
-		
+
 		result[64],
 		text[144];
 

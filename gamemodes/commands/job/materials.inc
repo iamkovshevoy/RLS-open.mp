@@ -8,7 +8,7 @@ static const g_gang_name[][] = {"Ballas", "Vagos", "Grove", "Aztec", "Rifa"};
 
 stock Gang_StoreName(faction, name[], size)
 {
-	switch (faction)
+	switch(faction)
 	{
 		case 12: strcat(name, g_gang_name[0], size);
 		case 13: strcat(name, g_gang_name[1], size);
@@ -20,34 +20,35 @@ stock Gang_StoreName(faction, name[], size)
 	return 1;
 }
 
+
 cmd:materialsput(playerid, params[])
 {
 	new
 		vehicleid = GetPlayerVehicleID(playerid),
 		faction = PlayerInfo[playerid][pMember];
 
-	if (GetVehicleModel(vehicleid) != 482)
+	if(GetVehicleModel(vehicleid) != 482)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в фургоне!");
 	}
 
 	new base = Gang_VanBase(faction);
 
-	if (base == -1)
+	if(base == -1)
 	{
 		return 1;
 	}
 
 	new slot = vehicleid - base;
 
-	if (slot < 0 || slot >= sizeof(Furi))
+	if(slot < 0 || slot >= sizeof(Furi))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Это не фургон вашей банды!");
 	}
 
 	new text[64];
 
-	if (PlayerInfo[playerid][pMats] < 250)
+	if(PlayerInfo[playerid][pMats] < 250)
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "У вас нет материалов");
 		format(text, sizeof text, "Материалы в фургоне: %i/5000", Gang_VanContent(faction, slot));
@@ -55,7 +56,7 @@ cmd:materialsput(playerid, params[])
 		return SendClientMessage(playerid, TEAM_GROVE_COLOR, "%s", text);
 	}
 
-	if (Gang_VanContent(faction, slot) >= 5000)
+	if(Gang_VanContent(faction, slot) >= 5000)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Фургон заполнен");
 	}
@@ -70,9 +71,10 @@ cmd:materialsput(playerid, params[])
 	return SendClientMessage(playerid, TEAM_GROVE_COLOR, "%s", text);
 }
 
+
 cmd:putmaterials(playerid, params[])
 {
-	if (!IsATerra(playerid))
+	if(!IsATerra(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не на своей базе");
 	}
@@ -81,17 +83,17 @@ cmd:putmaterials(playerid, params[])
 		faction = PlayerInfo[playerid][pMember],
 		store = Gang_Store(faction);
 
-	if (store == -1)
+	if(store == -1)
 	{
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pMats] < 250)
+	if(PlayerInfo[playerid][pMats] < 250)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У Вас не достаточно матов!");
 	}
 
-	if (store >= 50000)
+	if(store >= 50000)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Склад полон!");
 	}
@@ -103,7 +105,7 @@ cmd:putmaterials(playerid, params[])
 	Gang_StoreName(faction, gang, sizeof gang);
 	Gang_StoreAdd(faction, 250);
 	PlayerInfo[playerid][pMats] -= 250;
-	
+
 	SendClientMessage(playerid, 0x6495EDFF, "Вы положили на склад банды %s 250 матов", gang);
 	format(text, sizeof text, "%s положил на склад банды 250 материалов", PlayerInfo[playerid][pName]);
 	SendFamilyMessage(faction, COLOR_YELLOW, text);
@@ -111,9 +113,10 @@ cmd:putmaterials(playerid, params[])
 	return 1;
 }
 
+
 cmd:getmaterials(playerid, params[])
 {
-	if (!IsATerra(playerid))
+	if(!IsATerra(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не на своей базе");
 	}
@@ -122,55 +125,56 @@ cmd:getmaterials(playerid, params[])
 		faction = PlayerInfo[playerid][pMember],
 		store = Gang_Store(faction);
 
-	if (store == -1 || PlayerInfo[playerid][pRank] < 3)
+	if(store == -1 || PlayerInfo[playerid][pRank] < 3)
 	{
 		return 1;
 	}
 
-	if (store < 500)
+	if(store < 500)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "На складе нет материалов");
 	}
 
-	if (PlayerInfo[playerid][pMats] > 1000)
+	if(PlayerInfo[playerid][pMats] > 1000)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Нельзя взять больше");
 	}
 
 	new
-		
+
 		text[96];
 
 	Gang_StoreAdd(faction, -500);
 	PlayerInfo[playerid][pMats] += 500;
 	SendClientMessage(playerid, 0x6495EDFF, "Вы взяли 500 матов со склада банды");
-	
+
 	format(text, sizeof text, "%s взял со склада банды 500 материалов", PlayerInfo[playerid][pName]);
 	SendFamilyMessage(faction, COLOR_YELLOW2, text);
 
 	return 1;
 }
 
+
 cmd:materialsget(playerid, params[])
 {
-	if (!IsAGang(playerid))
+	if(!IsAGang(playerid))
 	{
 		return 1;
 	}
 
 	new bool:isSf = bool: PlayerToPoint(10.0, playerid, -1290.9072, 501.4489, 11.1953);
 
-	if (!isSf && !PlayerToPoint(10.0, playerid, 316.8127, -167.5395, 999.5938))
+	if(!isSf && !PlayerToPoint(10.0, playerid, 316.8127, -167.5395, 999.5938))
 	{
 		return 1;
 	}
 
-	if ((isSf ? armmatsf : armmatbi) < 250)
+	if((isSf ? armmatsf : armmatbi) < 250)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Склад армии пуст");
 	}
 
-	if (PlayerInfo[playerid][pMats] >= 250)
+	if(PlayerInfo[playerid][pMats] >= 250)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не можете взять больше");
 	}
@@ -182,7 +186,7 @@ cmd:materialsget(playerid, params[])
 	ApplyAnimation(playerid, "CARRY", "crry_prtial", 4.0, true, false, false, true, 1, FORCE_SYNC:1);
 	usemats[playerid] = 1;
 
-	if (isSf)
+	if(isSf)
 	{
 		armmatsf -= 250;
 	}
@@ -194,9 +198,10 @@ cmd:materialsget(playerid, params[])
 	return 1;
 }
 
+
 cmd:kickbox(playerid, params[])
 {
-	if (PlayerInfo[playerid][pKickboxSkill] < 5000)
+	if(PlayerInfo[playerid][pKickboxSkill] < 5000)
 	{
 		return SendClientMessage(playerid, 0x8C7447AA, "Ваш навык владения данным видом боевого искусства слишком низок");
 	}
@@ -206,21 +211,22 @@ cmd:kickbox(playerid, params[])
 	return SendClientMessage(playerid, COLOR_WHITE, "КикБокс стиль");
 }
 
+
 cmd:sloading(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 7 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 7 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
-	if (!PlayerToPoint(15.0, playerid, 2192.8320, -2262.8274, 13.5469))
+	if(!PlayerToPoint(15.0, playerid, 2192.8320, -2262.8274, 13.5469))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не у места загрузки!");
 	}
 
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (GetVehicleModel(vehicleid) != 499)
+	if(GetVehicleModel(vehicleid) != 499)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в машине с материалами!");
 	}
@@ -234,14 +240,15 @@ cmd:sloading(playerid, params[])
 	return 1;
 }
 
+
 cmd:loadz(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 7 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 7 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
-	if (GetVehicleModel(GetPlayerVehicleID(playerid)) != 499)
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 499)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в машине с материалами!");
 	}
@@ -253,14 +260,15 @@ cmd:loadz(playerid, params[])
 	return 1;
 }
 
+
 cmd:load(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
-	if (GetVehicleModel(GetPlayerVehicleID(playerid)) != 440)
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 440)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в машине развозки продуктов!");
 	}
@@ -273,14 +281,15 @@ cmd:load(playerid, params[])
 	return 1;
 }
 
+
 cmd:loadbenz(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
-	if (GetVehicleModel(GetPlayerVehicleID(playerid)) != 403)
+	if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 403)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в бензовозе!");
 	}
@@ -293,11 +302,12 @@ cmd:loadbenz(playerid, params[])
 	return 1;
 }
 
+
 cmd:en(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (vehicleid == INVALID_VEHICLE_ID || vehicleid == 0 || GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
+	if(vehicleid == INVALID_VEHICLE_ID || vehicleid == 0 || GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
 	{
 		return 1;
 	}
@@ -306,9 +316,9 @@ cmd:en(playerid, params[])
 
 	GetVehicleParamsEx(vehicleid, engine, lights, alarm, doors, bonnet, boot, objective);
 
-	if (engineStarted[playerid] == 0)
+	if(engineStarted[playerid] == 0)
 	{
-		if (Fuell[vehicleid] <= 0)
+		if(Fuell[vehicleid] <= 0)
 		{
 			return SendClientMessage(playerid, COLOR_REDD, "Вызовите механика или заправьтесь с канистры!");
 		}
@@ -330,7 +340,7 @@ static Delivery_NotifyOwner(const owner[], const what[])
 {
 	new ownerid = Player_FindByName(owner);
 
-	if (ownerid == INVALID_PLAYER_ID)
+	if(ownerid == INVALID_PLAYER_ID)
 	{
 		return 0;
 	}
@@ -342,30 +352,31 @@ static Delivery_NotifyOwner(const owner[], const what[])
 	return 1;
 }
 
+
 cmd:sellbenz(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
 	new slot = vehicleid - benzovoz[0];
 
-	if (GetVehicleModel(vehicleid) != 403 || slot < 0 || slot >= sizeof(PlayersHaul))
+	if(GetVehicleModel(vehicleid) != 403 || slot < 0 || slot >= sizeof(PlayersHaul))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в машине!");
 	}
 
-	if (PlayersHaul[slot][sLoad] == 0)
+	if(PlayersHaul[slot][sLoad] == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нет бензина!");
 	}
 
-	for (new i; i < sizeof(SBizzInfo); i++)
+	for(new i; i < sizeof(SBizzInfo); i++)
 	{
-		if (!PlayerToPoint(15.0, playerid, SBizzInfo[i][sbEntranceX], SBizzInfo[i][sbEntranceY], SBizzInfo[i][sbEntranceZ]))
+		if(!PlayerToPoint(15.0, playerid, SBizzInfo[i][sbEntranceX], SBizzInfo[i][sbEntranceY], SBizzInfo[i][sbEntranceZ]))
 		{
 			continue;
 		}
@@ -384,30 +395,31 @@ cmd:sellbenz(playerid, params[])
 	return 1;
 }
 
+
 cmd:sellprodz(playerid, params[])
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 5 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
 	new slot = vehicleid - comptruck[0];
 
-	if (GetVehicleModel(vehicleid) != 440 || slot < 0 || slot >= sizeof(PlayerHaul))
+	if(GetVehicleModel(vehicleid) != 440 || slot < 0 || slot >= sizeof(PlayerHaul))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в машине!");
 	}
 
-	if (PlayerHaul[slot][pLoad] == 0)
+	if(PlayerHaul[slot][pLoad] == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нет продуктов в машине!");
 	}
 
-	for (new i; i < sizeof(BizzInfo); i++)
+	for(new i; i < sizeof(BizzInfo); i++)
 	{
-		if (!PlayerToPoint(15.0, playerid, BizzInfo[i][bEntranceX], BizzInfo[i][bEntranceY], BizzInfo[i][bEntranceZ]))
+		if(!PlayerToPoint(15.0, playerid, BizzInfo[i][bEntranceX], BizzInfo[i][bEntranceY], BizzInfo[i][bEntranceZ]))
 		{
 			continue;
 		}

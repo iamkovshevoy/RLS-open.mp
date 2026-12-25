@@ -7,7 +7,7 @@
 public OnPlayerRequestClass(playerid, classid)
 {
 	// audit f4: the class screen is never wanted; a logged-in player (F4) is put straight back into the game
-	if (gPlayerLogged[playerid] == 1)
+	if(gPlayerLogged[playerid] == 1)
 	{
 		SpawnPlayer(playerid);
 
@@ -21,7 +21,7 @@ public OnPlayerRequestClass(playerid, classid)
 // leaves the login screen: spectating off + spawn info makes the server spawn the player (OnPlayerSpawn follows)
 stock Player_EnterGame(playerid)
 {
-	if (GetPlayerState(playerid) == PLAYER_STATE_SPECTATING)
+	if(GetPlayerState(playerid) == PLAYER_STATE_SPECTATING)
 	{
 		SetSpawnInfo(playerid, NO_TEAM, PlayerInfo[playerid][pSkin], 1958.3783, 1343.1572, 1100.3746, 269.1425);
 		TogglePlayerSpectating(playerid, false);
@@ -47,9 +47,9 @@ public Auth_ShowEntry(playerid)
 	SetPlayerCameraPos(playerid,-1856.5886,875.8010,198.8736); //Камера вход
 	SetPlayerCameraLookAt(playerid,-1856.5886,875.8010,198.8736);
 	TogglePlayerControllable(playerid, false);
-	if (RegistrationStep[playerid] == 0 && gPlayerLogged[playerid] != 1)
+	if(RegistrationStep[playerid] == 0 && gPlayerLogged[playerid] != 1)
 	{
-		if (!g_acc_ready[playerid])
+		if(!g_acc_ready[playerid])
 		{
 			SendClientMessage(playerid, COLOR_NEWS, " Добро пожаловать на Samp Role Play");
 			g_acc_wait_dialog[playerid] = true; // audit mysql: Acc_OnLookup repeats this callback
@@ -57,22 +57,33 @@ public Auth_ShowEntry(playerid)
 		}
 		static bac[500];
 
-		
-		
+
+
 		if(gPlayerAccount[playerid] != 0)
 		{
-			format(bac, sizeof(bac),"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Этот аккаунт зарегистрирован\n\nЛогин: %s\nВведите пароль:\n______________________________________", PlayerInfo[playerid][pName]);
+			format(
+				bac,
+				sizeof(bac),
+				"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Этот аккаунт зарегистрирован\n\nЛогин: %s\nВведите пароль:\n______________________________________",
+				PlayerInfo[playerid][pName]
+			);
 			Dialog_Open(playerid, Dialog:Dlg_AuthLogin,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Авторизация",bac,"Войти","Отмена");
 			return 1;
 		}
 		else
 		{
 			gPlayerAccount[playerid] = 0;
-			format(bac, sizeof(bac),"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Регистрация нового персонажа\n\nЛогин: %s{FFFFFF}\nВведите пароль:\n______________________________________", PlayerInfo[playerid][pName]);
+			format(
+				bac,
+				sizeof(bac),
+				"{FFFFFF}______________________________________\n\n  Добро пожаловать на Samp Role Play\n       Регистрация нового персонажа\n\nЛогин: %s{FFFFFF}\nВведите пароль:\n______________________________________",
+				PlayerInfo[playerid][pName]
+			);
 			Dialog_Open(playerid, Dialog:Dlg_AuthRegister,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Регистрация",bac,"Готово","Отмена");
 			return 1;
 		}
 	}
+
 	return 1;
 }
 
@@ -84,6 +95,7 @@ public OnPlayerRegister(playerid)
 		Acc_Save(playerid); // audit mysql: first save of the default state
 		PlayerInfo[playerid][pEngineHealth] = 100;
 	}
+
 	return 1;
 }
 
@@ -100,8 +112,10 @@ public OnPlayerUpdateRL(playerid)
 			Acc_SaveNow(playerid);
 		}
 	}
+
 	return 1;
 }
+
 
 stock Login_CheckIp(playerid)
 {
@@ -112,6 +126,7 @@ stock Login_CheckIp(playerid)
 		{
 			Acc_GetString(playerid, pBoundIp, string); // audit mysql
 			static currentip[30];
+
 			GetPlayerIp(playerid, currentip, sizeof(currentip));
 			if(strcmp(currentip, string))
 			{
@@ -121,7 +136,15 @@ stock Login_CheckIp(playerid)
 				SetPlayerCameraPos(playerid,-1856.5886,875.8010,198.8736); //Камера вход
 				SetPlayerCameraLookAt(playerid,-1856.5886,875.8010,198.8736);
 				TogglePlayerControllable(playerid, false);
-				Dialog_Open(playerid, Dialog:Dlg_NoticeWarning,DIALOG_STYLE:DIALOG_STYLE_INPUT,"Внимание!","Ваш IP адрес сменился, Введите Ваш ключ безопасности","Ок","Отмена");
+				Dialog_Open(
+					playerid,
+					Dialog:Dlg_NoticeWarning,
+					DIALOG_STYLE:DIALOG_STYLE_INPUT,
+					"Внимание!",
+					"Ваш IP адрес сменился, Введите Ваш ключ безопасности",
+					"Ок",
+					"Отмена"
+				);
 				gPlayerLogged[playerid] = 0;
 				return 1;
 			}
@@ -130,6 +153,7 @@ stock Login_CheckIp(playerid)
 
 	return -1;
 }
+
 
 stock Login_Bind(playerid)
 {
@@ -164,6 +188,7 @@ stock Login_Bind(playerid)
 	}
 }
 
+
 stock Login_HouseCar(playerid)
 {
 	new string[256];
@@ -190,6 +215,7 @@ stock Login_HouseCar(playerid)
 		}
 	}
 }
+
 
 stock Login_NewAccount(playerid)
 {
@@ -226,15 +252,18 @@ stock Login_NewAccount(playerid)
 		PlayerInfo[playerid][pWantedStars] = 0;
 		Cash_GiveVisual(playerid, 0);
 		new year, month,day;
+
 		getdate(year, month, day);
 		GetPlayerIp(playerid,playersip,sizeof(playersip));
 		static strstre[100];
+
 		format(strstre,sizeof(strstre),"%i/%i/%i",day,month,year);
 		Acc_SetStr(PlayerInfo[playerid][pName], "reg_date", strstre); // audit mysql
 		Acc_SetStr(PlayerInfo[playerid][pName], "reg_ip", playersip);
 		ClearMarriage(playerid);
 	}
 }
+
 
 stock Login_Welcome(playerid)
 {
@@ -251,7 +280,14 @@ stock Login_Welcome(playerid)
 	{
 		if(PlayerInfo[playerid][pCash] >= 500000 || PlayerInfo[playerid][pBank] >= 500000)
 		{
-			format(string2, sizeof(string2), "Nick %s | Cahs = %i | Bank =%i\n", PlayerInfo[playerid][pName], PlayerInfo[playerid][pCash], PlayerInfo[playerid][pBank]);
+			format(
+				string2,
+				sizeof(string2),
+				"Nick %s | Cahs = %i | Bank =%i\n",
+				PlayerInfo[playerid][pName],
+				PlayerInfo[playerid][pCash],
+				PlayerInfo[playerid][pBank]
+			);
 			Broadcast_Admin(COLOR_LIGHTRED,string2,6);
 			PlayerInfo[playerid][pCash] = 0;
 			PlayerInfo[playerid][pBank] = 0;
@@ -259,7 +295,7 @@ stock Login_Welcome(playerid)
 		}
 	}
 	SetPlayerHealth(playerid, PlayerInfo[playerid][pHP]);
-	if (PlayerInfo[playerid][pDonateRank] > 0)
+	if(PlayerInfo[playerid][pDonateRank] > 0)
 	{
 		SendClientMessage(playerid, 0xFEBC41AA,"Здравствуйте VIP игрок!");
 		format(tmp2, sizeof(tmp2), "~w~welcome~n~~b~%s", PlayerInfo[playerid][pName]);
@@ -271,11 +307,12 @@ stock Login_Welcome(playerid)
 	}
 }
 
+
 stock Login_Notices(playerid)
 {
 	static tmp2[256];
 
-	if (PlayerInfo[playerid][pText] == 5)//Донат
+	if(PlayerInfo[playerid][pText] == 5)//Донат
 	{
 		format(tmp2, sizeof(tmp2), "donation applied: %s", PlayerInfo[playerid][pName]);
 		Log_Money(tmp2);
@@ -298,34 +335,35 @@ stock Login_Notices(playerid)
 		PlayerInfo[playerid][pDonateMoney] = 0;
 		PlayerInfo[playerid][pText] = 0;
 	}
-	if (PlayerInfo[playerid][pText] == 4)
+	if(PlayerInfo[playerid][pText] == 4)
 	{
 		SendClientMessage(playerid, COLOR_RED,"С Вас была снята лидерка организации");
 		PlayerInfo[playerid][pText] = 0;
 	}
-	if (PlayerInfo[playerid][pText] == 3)
+	if(PlayerInfo[playerid][pText] == 3)
 	{
 		PlayerInfo[playerid][pText] = 0;
 		SendClientMessage(playerid, COLOR_NEWS,"Вы получили 100 000 вирт, за приглашённого друга");
 		Cash_Add(playerid, 100000);
 		PlayerInfo[playerid][pDrugMoney] = 0;
 	}
-	if (PlayerInfo[playerid][pIpCheck] == 0)
+	if(PlayerInfo[playerid][pIpCheck] == 0)
 	{
 		SendClientMessage(playerid, COLOR_WHITE,"У Вас не включена защита по IP адресу! {FFFF1F} Введите /mm - [7] Безопасность");
 		SendClientMessage(playerid, COLOR_WHITE,"Уважаемый игрок! IP привязка обезопасит Ваш аккаунт от взлома!");
 	}
-	if (PlayerInfo[playerid][pText] == 1)
+	if(PlayerInfo[playerid][pText] == 1)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW,"Ваш дом был продан государству за неуплату электроэнергии");
 		SendClientMessage(playerid, COLOR_WHITE,"Получить деньги за него, Вы можете в банке, в банковском меню");
 	}
-	if (PlayerInfo[playerid][pText] == 2)
+	if(PlayerInfo[playerid][pText] == 2)
 	{
 		SendClientMessage(playerid, COLOR_YELLOW,"Ваш бизнес был продан государству за неуплату электроэнергии");
 		PlayerInfo[playerid][pText] = 0;
 	}
 }
+
 
 public OnPlayerLogin(playerid,password[])
 {
@@ -333,7 +371,7 @@ public OnPlayerLogin(playerid,password[])
 
 	ret = Login_CheckIp(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
@@ -359,5 +397,6 @@ public OnPlayerLogin(playerid,password[])
 	Pefir[playerid] = 999;
 	SetPlayerWeapons(playerid);
 	OnPlayerUpdateRL(playerid);
+
 	return 1;
 }

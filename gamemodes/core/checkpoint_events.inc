@@ -46,6 +46,7 @@ stock Cp_Helicopter(playerid)
 	return -1;
 }
 
+
 stock Cp_Collector(playerid)
 {
 	if(PlayerToPoint(10.0, playerid,1422.6906,-1715.8539,2.1657))
@@ -53,6 +54,7 @@ stock Cp_Collector(playerid)
 		SendClientMessage(playerid,COLOR_GREEN,"Отвезите деньги к банкомату!");
 		Cp_Clear(playerid);
 		new rand = random(sizeof(RandomSpawn));
+
 		Cp_Set(playerid,RandomSpawn[rand][0],RandomSpawn[rand][1],RandomSpawn[rand][2],RandomSpawn[rand][3]);
 		PicCP[playerid] = 4;
 	}
@@ -83,6 +85,7 @@ stock Cp_Collector(playerid)
 	// the haul tables are indexed by "vehicle id - first truck id": the player has to sit in one of those trucks
 }
 
+
 stock Cp_HaulTruckCheck(playerid)
 {
 	new tmpcar = GetPlayerVehicleID(playerid);
@@ -93,10 +96,12 @@ stock Cp_HaulTruckCheck(playerid)
 		{
 			if(tmpcar < comptruck[0] || tmpcar - comptruck[0] >= sizeof(comptruck)) return SendClientMessage(playerid, COLOR_GREY, "Вы не в грузовике!");
 		}
+
 		case 2525:
 		{
 			if(tmpcar < benzovoz[0] || tmpcar - benzovoz[0] >= sizeof(benzovoz)) return SendClientMessage(playerid, COLOR_GREY, "Вы не в грузовике!");
 		}
+
 		case 20, 21, 24, 25, 31, 35, 100, 101, 102, 103, 104, 150:
 		{
 			if(tmpcar < matscar[0] || tmpcar - matscar[0] >= sizeof(matscar)) return SendClientMessage(playerid, COLOR_GREY, "Вы не в грузовике!");
@@ -106,6 +111,7 @@ stock Cp_HaulTruckCheck(playerid)
 
 	return -1;
 }
+
 
 stock Cp_HaulFood(playerid)
 {
@@ -145,12 +151,12 @@ stock Cp_HaulFood(playerid)
 // Unloads the haul truck into a warehouse (store is passed by reference); true = the checkpoint is handled and nothing else may run
 stock Haul_Unload(playerid, tmpcar, &store, const name[], bool:reset_cp = false)
 {
-	if (tmpcar < matscar[0] || tmpcar - matscar[0] >= sizeof(MatHaul))
+	if(tmpcar < matscar[0] || tmpcar - matscar[0] >= sizeof(MatHaul))
 	{
 		return false;
 	}
 
-	if (MatHaul[tmpcar - matscar[0]][mLoad] == 0 || store >= 49999)
+	if(MatHaul[tmpcar - matscar[0]][mLoad] == 0 || store >= 49999)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "Склад %s заполнен, либо грузовик пуст!", name);
 		Cp_Clear(playerid);
@@ -165,7 +171,7 @@ stock Haul_Unload(playerid, tmpcar, &store, const name[], bool:reset_cp = false)
 	SendClientMessage(playerid, TEAM_GROVE_COLOR, "Маты успешно доставлены! Компоненты материалов: %i/5000", MatHaul[tmpcar - matscar[0]][mLoad]);
 	SendClientMessage(playerid, COLOR_WHITE, "Склад %s: %i/50000", name, store);
 
-	if (reset_cp)
+	if(reset_cp)
 	{
 		CP[playerid] = 0;
 	}
@@ -174,6 +180,7 @@ stock Haul_Unload(playerid, tmpcar, &store, const name[], bool:reset_cp = false)
 
 	return false;
 }
+
 
 stock Cp_HaulDelivery(playerid)
 {
@@ -205,14 +212,14 @@ stock Cp_HaulDelivery(playerid)
 	}
 	else if(MatsArmyCar[playerid]==35)
 	{
-		if (Haul_Unload(playerid, tmpcar, sfpdmats, "SFPD", true))
+		if(Haul_Unload(playerid, tmpcar, sfpdmats, "SFPD", true))
 		{
 			return 1;
 		}
 	}
 	else if(MatsArmyCar[playerid]==150)
 	{
-		if (Haul_Unload(playerid, tmpcar, lvpdmats, "LVPD"))
+		if(Haul_Unload(playerid, tmpcar, lvpdmats, "LVPD"))
 		{
 			return 1;
 		}
@@ -220,42 +227,42 @@ stock Cp_HaulDelivery(playerid)
 	//=========================[Склады банд]========================================
 	else if(MatsArmyCar[playerid]==100)
 	{
-		if (Haul_Unload(playerid, tmpcar, ballasmatbi, "The Ballas"))
+		if(Haul_Unload(playerid, tmpcar, ballasmatbi, "The Ballas"))
 		{
 			return 1;
 		}
 	}
 	else if(MatsArmyCar[playerid]==101)
 	{
-		if (Haul_Unload(playerid, tmpcar, vagosmatbi, "The Vagos"))
+		if(Haul_Unload(playerid, tmpcar, vagosmatbi, "The Vagos"))
 		{
 			return 1;
 		}
 	}
 	else if(MatsArmyCar[playerid]==102)
 	{
-		if (Haul_Unload(playerid, tmpcar, groovmatbi, "The Grove"))
+		if(Haul_Unload(playerid, tmpcar, groovmatbi, "The Grove"))
 		{
 			return 1;
 		}
 	}
 	else if(MatsArmyCar[playerid]==103)
 	{
-		if (Haul_Unload(playerid, tmpcar, aztekmatbi, "The Aztek"))
+		if(Haul_Unload(playerid, tmpcar, aztekmatbi, "The Aztek"))
 		{
 			return 1;
 		}
 	}
 	else if(MatsArmyCar[playerid]==104)
 	{
-		if (Haul_Unload(playerid, tmpcar, rifamatbi, "The Rifa"))
+		if(Haul_Unload(playerid, tmpcar, rifamatbi, "The Rifa"))
 		{
 			return 1;
 		}
 	}
 	else if(MatsArmyCar[playerid]==31)
 	{
-		if (Haul_Unload(playerid, tmpcar, lspdmatbi, "LSPD"))
+		if(Haul_Unload(playerid, tmpcar, lspdmatbi, "LSPD"))
 		{
 			return 1;
 		}
@@ -312,6 +319,7 @@ stock Cp_HaulDelivery(playerid)
 	return -1;
 }
 
+
 stock Cp_Prompts(playerid)
 {
 	if(CP[playerid] == 123)
@@ -328,11 +336,13 @@ stock Cp_Prompts(playerid)
 	return -1;
 }
 
+
 stock Cp_Menus(playerid)
 {
 	if(IsPlayerInDynamicCP(playerid, dinamicash[playerid]))
 	{
 		static avtosdacha[512];
+
 		format(avtosdacha,sizeof(avtosdacha), "Цена экзамена 500 вирт\nХотите  сдать на права?");
 		Dialog_Open(playerid, Dialog:Dlg_DriveExam,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Автосдача на права",avtosdacha, "Да", "Нет");
 		return 1;
@@ -342,13 +352,22 @@ stock Cp_Menus(playerid)
 		if(useguns[playerid] == 0)
 		{
 			if(PlayerInfo[playerid][pBusinessKey] != NO_BUSINESS) return	SendClientMessage(playerid, COLOR_GRAD1,"Вы бизнесмен");
-			Dialog_Open(playerid, Dialog:Dlg_JobHireInfo, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Устройство на работу","Посмотреть список доступных работ?", "Да", "Нет");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_JobHireInfo,
+				DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+				"Устройство на работу",
+				"Посмотреть список доступных работ?",
+				"Да",
+				"Нет"
+			);
 			return 1;
 		}
 	}
 	else if(PicCP[playerid]==4)
 	{
 		new rand = random(sizeof(RandomSpawn));
+
 		Cp_Set(playerid,RandomSpawn[rand][0],RandomSpawn[rand][1],RandomSpawn[rand][2],RandomSpawn[rand][3]);
 		return 1;
 	}
@@ -357,12 +376,14 @@ stock Cp_Menus(playerid)
 		if(PlayerInfo[playerid][pJob] == 20)
 		{
 			new carid = GetPlayerVehicleID(playerid);
+
 			if(IsATrashTruck(carid))
 			{
 				Cp_Clear(playerid);
 				SendClientMessage(playerid, COLOR_LIGHTBLUE, " * Мусор загружен! Следуйте к следующей точке!");
 				GameTextForPlayer(playerid, "~g~+2000$", 5000, 1);
 				new rand = random(sizeof(trashRoutes));
+
 				Cp_Set(playerid, trashRoutes[rand][0], trashRoutes[rand][1], trashRoutes[rand][2], 8.0);
 				CP[playerid] = 51; trashMoney[playerid] = 2000;
 			}
@@ -377,12 +398,14 @@ stock Cp_Menus(playerid)
 		if(PlayerInfo[playerid][pJob] == 20)
 		{
 			new carid = GetPlayerVehicleID(playerid);
+
 			if(IsATrashTruck(carid))
 			{
 				Cp_Clear(playerid);
 				SendClientMessage(playerid, COLOR_LIGHTBLUE, " * Мусор загружен! Следуйте к следующей точке!");
 				GameTextForPlayer(playerid, "~g~+2000$", 5000, 1);
 				new rand = random(sizeof(trashRoutes));
+
 				Cp_Set(playerid, trashRoutes[rand][0], trashRoutes[rand][1], trashRoutes[rand][2], 8.0);
 				CP[playerid] = 52; trashMoney[playerid] = 2000;
 			}
@@ -397,6 +420,7 @@ stock Cp_Menus(playerid)
 		if(PlayerInfo[playerid][pJob] == 20)
 		{
 			new carid = GetPlayerVehicleID(playerid);
+
 			if(IsATrashTruck(carid))
 			{
 				Cp_Clear(playerid);
@@ -415,6 +439,7 @@ stock Cp_Menus(playerid)
 		if(PlayerInfo[playerid][pJob] == 20)
 		{
 			new carid = GetPlayerVehicleID(playerid);
+
 			if(IsATrashTruck(carid))
 			{
 				Cp_Clear(playerid);
@@ -433,6 +458,7 @@ stock Cp_Menus(playerid)
 		if(PlayerInfo[playerid][pJob] == 20)
 		{
 			new carid = GetPlayerVehicleID(playerid);
+
 			if(IsATrashTruck(carid))
 			{
 				Cp_Clear(playerid);
@@ -455,6 +481,7 @@ stock Cp_Menus(playerid)
 	return -1;
 }
 
+
 stock Cp_CarrierLoad(playerid)
 {
 	if(GruzCP[playerid] == 1 && PlayerToPoint(2.0,playerid,600.4599,868.0458,-42.9609))
@@ -465,6 +492,7 @@ stock Cp_CarrierLoad(playerid)
 		ApplyAnimation(playerid,"CARRY","crry_prtial",4.0,true,false,false,true,1,FORCE_SYNC:1);
 	}
 }
+
 
 stock Cp_JobWorks(playerid)
 {
@@ -519,7 +547,7 @@ stock Cp_JobWorks(playerid)
 
 	else
 	{
-		switch (gPlayerCheckpointStatus[playerid])
+		switch(gPlayerCheckpointStatus[playerid])
 		{
 			case CHECKPOINT_HOME:
 			{
@@ -534,54 +562,56 @@ stock Cp_JobWorks(playerid)
 	return -1;
 }
 
+
 stock Cp_OnEnter(playerid)
 {
 	new ret;
 
 	ret = Cp_Helicopter(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
 	Cp_Collector(playerid);
 	ret = Cp_HaulTruckCheck(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
 	ret = Cp_HaulFood(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
 	ret = Cp_HaulDelivery(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
 	ret = Cp_Prompts(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
 	ret = Cp_Menus(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
 	Cp_CarrierLoad(playerid);
 	ret = Cp_JobWorks(playerid);
 
-	if (ret != -1)
+	if(ret != -1)
 	{
 		return ret;
 	}
+
 	return 1;
 }
 
@@ -595,14 +625,15 @@ stock Race_Exams(playerid)
 	{
 		if(LessonCar[playerid] == 1)
 		{
-			if (!Lesson_Step(playerid))
+			if(!Lesson_Step(playerid))
 			switch(pLessonCar[playerid])
 			{
 				case CHECKPOINT_66:
 				{
 					new Float:health;
+
 					GetVehicleHealth(GetPlayerVehicleID(playerid),health);
-					if (health >= 850)
+					if(health >= 850)
 					{
 						JobCarTime[playerid] = 0;
 						LessonCar[playerid] = 0;
@@ -623,7 +654,7 @@ stock Race_Exams(playerid)
 		}
 		if(AutoBusJob[playerid] == 1)
 		{
-			if (!Bus_Step(playerid))
+			if(!Bus_Step(playerid))
 			switch(pAutoBusLS[playerid])
 			{
 				case CHECKPOINT_51:
@@ -644,7 +675,7 @@ stock Bus_FinishRun(playerid)
 {
 	new carid = GetPlayerVehicleID(playerid);
 
-	if (!IsABus(carid))
+	if(!IsABus(carid))
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Вы не в автобусе!");
 
@@ -666,7 +697,7 @@ stock Bus_FinishRun(playerid)
 	SendClientMessage(playerid, COLOR_YELLOW2, "Рейс завершён");
 	GetVehicleHealth(carid, health);
 
-	if (health < 600 && PlayerInfo[playerid][pCash] >= 100)
+	if(health < 600 && PlayerInfo[playerid][pCash] >= 100)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "- За ремонт: 100 вирт");
 		Cash_Add(playerid, -100);
@@ -678,9 +709,10 @@ stock Bus_FinishRun(playerid)
 	return 1;
 }
 
+
 stock Race_BusLegs(playerid)
 {
-	if (RaceCP[playerid] == 159 || RaceCP[playerid] == 328)
+	if(RaceCP[playerid] == 159 || RaceCP[playerid] == 328)
 	{
 		Bus_FinishRun(playerid);
 	}
@@ -688,12 +720,24 @@ stock Race_BusLegs(playerid)
 	if(RaceCP[playerid] >= 300 && RaceCP[playerid] <= 328)//форт карсон
 	{
 		new carid = GetPlayerVehicleID(playerid);
+
 		if(IsABus(carid))
 		{
 			Cp_Clear(playerid); RaceCP[playerid]++; BusCP[playerid]--;
 			new setbusCP = 29 - BusCP[playerid];
+
 			{
-				Cp_SetRace(playerid,CP_TYPE:0,BusRaceFort[setbusCP][0],BusRaceFort[setbusCP][1],BusRaceFort[setbusCP][2],BusRaceFort[setbusCP+1][0],BusRaceFort[setbusCP+1][1],BusRaceFort[setbusCP+1][2],8.0);
+				Cp_SetRace(
+					playerid,
+					CP_TYPE:0,
+					BusRaceFort[setbusCP][0],
+					BusRaceFort[setbusCP][1],
+					BusRaceFort[setbusCP][2],
+					BusRaceFort[setbusCP+1][0],
+					BusRaceFort[setbusCP+1][1],
+					BusRaceFort[setbusCP+1][2],
+					8.0
+				);
 			}
 		}
 		else
@@ -705,12 +749,24 @@ stock Race_BusLegs(playerid)
 	if(RaceCP[playerid] >= 110 && RaceCP[playerid] <= 158)//ТУТ
 	{
 		new carid = GetPlayerVehicleID(playerid);
+
 		if(IsABus(carid))
 		{
 			Cp_Clear(playerid); RaceCP[playerid]++; BusCP[playerid]--;
 			new setbusCP = 48 - BusCP[playerid];
+
 			{
-				Cp_SetRace(playerid,CP_TYPE:0,BusRace[setbusCP][0],BusRace[setbusCP][1],BusRace[setbusCP][2], BusRace[setbusCP+1][0],BusRace[setbusCP+1][1],BusRace[setbusCP+1][2],8.0);
+				Cp_SetRace(
+					playerid,
+					CP_TYPE:0,
+					BusRace[setbusCP][0],
+					BusRace[setbusCP][1],
+					BusRace[setbusCP][2],
+					BusRace[setbusCP+1][0],
+					BusRace[setbusCP+1][1],
+					BusRace[setbusCP+1][2],
+					8.0
+				);
 			}
 		}
 		else
@@ -731,11 +787,20 @@ stock Race_Bikes(playerid)
 	{
 		new leg = (RaceCP[playerid] - 49) % sizeof(velogonka);
 		new next_leg = (leg + 1) % sizeof(velogonka);
-
 		RaceCP[playerid] = (RaceCP[playerid] == 60) ? 50 : RaceCP[playerid] + 1;
 		Cp_ClearRace(playerid);
 		motochet[playerid] += 1;
-		Cp_SetRace(playerid, CP_TYPE:1, velogonka[leg][0], velogonka[leg][1], velogonka[leg][2], velogonka[next_leg][0], velogonka[next_leg][1], velogonka[next_leg][2], 8.0);
+		Cp_SetRace(
+			playerid,
+			CP_TYPE:1,
+			velogonka[leg][0],
+			velogonka[leg][1],
+			velogonka[leg][2],
+			velogonka[next_leg][0],
+			velogonka[next_leg][1],
+			velogonka[next_leg][2],
+			8.0
+		);
 		format(tmp2, sizeof(tmp2), "~b~%i/35", motochet[playerid]);
 		GameTextForPlayer(playerid, tmp2, 5000, 3);
 	}
@@ -752,19 +817,19 @@ stock Race_Podium(playerid, const name[], &first, &second, &third, racing[], &en
 	new place, prize;
 	new text[48];
 
-	if (first == 999)
+	if(first == 999)
 	{
 		first = playerid;
 		place = 1;
 		prize = 15000;
 	}
-	else if (second == 999)
+	else if(second == 999)
 	{
 		second = playerid;
 		place = 2;
 		prize = 10000;
 	}
-	else if (third == 999)
+	else if(third == 999)
 	{
 		third = playerid;
 		place = 3;
@@ -777,7 +842,7 @@ stock Race_Podium(playerid, const name[], &first, &second, &third, racing[], &en
 
 	foreach (new i : Player)
 	{
-		if (racing[i] != 0)
+		if(racing[i] != 0)
 		{
 			format(text, sizeof text, "~n~~n~~n~~n~~n~~n~~g~%s finished - %s", name, place == 1 ? "1st" : (place == 2 ? "2nd" : "3d"));
 			GameTextForPlayer(i, text, 2500, 3);
@@ -793,9 +858,10 @@ stock Race_Podium(playerid, const name[], &first, &second, &third, racing[], &en
 	return false;
 }
 
+
 stock Race_MotoFinish(playerid)
 {
-	if (RaceCP[playerid] != 36)
+	if(RaceCP[playerid] != 36)
 	{
 		return -1;
 	}
@@ -806,7 +872,7 @@ stock Race_MotoFinish(playerid)
 	DestroyVehicle(GetPlayerVehicleID(playerid)); // before the teleport, which takes the player out of the vehicle
 	Player_Teleport(playerid, 0, 2690.2271, -1700.9700, 10.4215, 45.9013);
 
-	if (Race_Podium(playerid, PlayerInfo[playerid][pName], FirstmotoWinner, SecondmotoWinner, ThirdmotoWinner, Playermoto, EndingmotoRound))
+	if(Race_Podium(playerid, PlayerInfo[playerid][pName], FirstmotoWinner, SecondmotoWinner, ThirdmotoWinner, Playermoto, EndingmotoRound))
 	{
 		return 1;
 	}
@@ -815,6 +881,7 @@ stock Race_MotoFinish(playerid)
 
 	return -1;
 }
+
 
 stock Race_KartLaps(playerid)
 {
@@ -838,9 +905,10 @@ stock Race_KartLaps(playerid)
 	}
 }
 
+
 stock Race_KartFinish(playerid)
 {
-	if (RaceCP[playerid] != 31)
+	if(RaceCP[playerid] != 31)
 	{
 		return -1;
 	}
@@ -851,7 +919,7 @@ stock Race_KartFinish(playerid)
 	raceCheckpointsDone[playerid] = 0;
 	DestroyVehicle(GetPlayerVehicleID(playerid));
 
-	if (Race_Podium(playerid, PlayerInfo[playerid][pName], FirstKartWinner, SecondKartWinner, ThirdKartWinner, PlayerKarting, EndingKartRound))
+	if(Race_Podium(playerid, PlayerInfo[playerid][pName], FirstKartWinner, SecondKartWinner, ThirdKartWinner, PlayerKarting, EndingKartRound))
 	{
 		return 1;
 	}
@@ -868,6 +936,7 @@ stock Race_KartFinish(playerid)
 	return 1;
 }
 
+
 stock Cp_OnEnterRace(playerid)
 {
 	Cp_ClearRace(playerid);
@@ -875,7 +944,7 @@ stock Cp_OnEnterRace(playerid)
 	Race_BusLegs(playerid);
 	Race_Bikes(playerid);
 
-	if (Race_MotoFinish(playerid) == 1)
+	if(Race_MotoFinish(playerid) == 1)
 	{
 		return 1;
 	}

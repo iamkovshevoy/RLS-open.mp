@@ -9,6 +9,7 @@ stock split(const strsrc[], strdest[][], delimiter)
 	new i, li;
 	new aNum;
 	new len;
+
 	while(i <= strlen(strsrc)){
 		if(strsrc[i]==delimiter || i==strlen(strsrc)){
 			len = strmid(strdest[aNum], strsrc, li, i, 128);
@@ -18,6 +19,7 @@ stock split(const strsrc[], strdest[][], delimiter)
 		}
 		i++;
 	}
+
 	return 1;
 }
 
@@ -62,9 +64,13 @@ stock ProxDetector(Float:radi, playerid, string[],col1,col2,col3,col4,col5)
 		if(dist >= radi) continue;
 
 		if(dist < radi/16) SendClientMessage(i, col1, "%s", string);
+
 		else if(dist < radi/8) SendClientMessage(i, col2, "%s", string);
+
 		else if(dist < radi/4) SendClientMessage(i, col3, "%s", string);
+
 		else if(dist < radi/2) SendClientMessage(i, col4, "%s", string);
+
 		else SendClientMessage(i, col5, "%s", string);
 	}
 
@@ -80,18 +86,22 @@ stock ProxDetectorS(Float:radi, playerid, targetid)
 		new Float:posx, Float:posy, Float:posz;
 		new Float:oldposx, Float:oldposy, Float:oldposz;
 		new Float:tempposx, Float:tempposy, Float:tempposz;
+
 		GetPlayerPos(playerid, oldposx, oldposy, oldposz);
 		GetPlayerPos(targetid, posx, posy, posz);
 		tempposx = (oldposx -posx);
 		tempposy = (oldposy -posy);
 		tempposz = (oldposz -posz);
-		if (((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
+
+		if(((tempposx < radi) && (tempposx > -radi)) && ((tempposy < radi) && (tempposy > -radi)) && ((tempposz < radi) && (tempposz > -radi)))
 		{
 			return 1;
 		}
 	}
+
 	return 0;
 }
+
 
 stock Text_HasWebsite(const string[])
 {
@@ -102,8 +112,10 @@ stock Text_HasWebsite(const string[])
 			return 1;
 		}
 	}
+
 	return 0;
 }
+
 
 stock IsIP(const str[])
 {
@@ -123,6 +135,7 @@ stock IsIP(const str[])
 		{
 			new strx[16];
 			new l[4][4];
+
 			cIP[3] = cIP[0]+8;
 			strmid(strx,str,cIP[2],cIP[3],16);
 			for(new i =strlen(strx);i>8;i--)
@@ -151,5 +164,6 @@ stock IsIP(const str[])
 			}
 		}
 	}
+
 	return 0;
 }

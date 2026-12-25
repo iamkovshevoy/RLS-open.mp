@@ -165,11 +165,11 @@ stock Cash_Add(playerid, amount)
 {
 	new cash = PlayerInfo[playerid][pCash];
 
-	if (amount > 0 && cash > cellmax - amount)
+	if(amount > 0 && cash > cellmax - amount)
 	{
 		cash = cellmax;
 	}
-	else if (amount < 0 && cash < cellmin - amount)
+	else if(amount < 0 && cash < cellmin - amount)
 	{
 		cash = cellmin;
 	}

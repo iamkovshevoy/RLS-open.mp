@@ -27,7 +27,6 @@ static Race_Count(const racing[])
 static Race_Release(playerid)
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
-
 	RaceCP[playerid] = 0;
 	Cp_ClearRace(playerid);
 	TogglePlayerControllable(playerid, true);
@@ -40,12 +39,14 @@ static Race_Release(playerid)
 	return 1;
 }
 
+
 public StartPaintball()
 {
 #if defined __DEBUG
 	print("StartPaintball");
 #endif
 	new string[256];
+
 	PaintballRound = 1;
 	PaintballWinner = 999;
 	PaintballWinnerKills = 0;
@@ -71,25 +72,29 @@ public StartPaintball()
 			PlayerPaintballing[i] = 1;
 			PlayerPaintballKills[i] = 0;
 			new rand;
+
 			PaintballPlayers = 0;
 			SetPlayerArmour(i, 100);
 			Weapons_Reset(i);
 			ResetPlayerWeapons(i);
 			SetPlayerColor(i, COLOR_REDD);
 			new rands = random(sizeof(paintgun));
+
 			GivePlayerWeapon(i, WEAPON:paintgun[rands], 999);
 			rand = random(sizeof(PaintballSpawns));
 			SetPlayerPos(i, PaintballSpawns[rand][0], PaintballSpawns[rand][1], PaintballSpawns[rand][2]);
 		}
 	}
 	SetTimer("PaintballEnded", 180000, false);
+
 	return 1;
 }
+
 
 public PaintballEnded()
 {
 	new string[256];
-	
+
 	format(string, sizeof(string), "Матч по Paint Ball завершён");
 	Broadcast_Ooc(0x79F200AA,string);
 #if defined __DEBUG
@@ -107,7 +112,7 @@ public PaintballEnded()
 		{
 			if(IsPlayerConnected(PaintballWinner))
 			{
-				
+
 				SendClientMessage(i, COLOR_YELLOW2, "%s выиграл матч по пейнтболу с %i убийствами",PlayerInfo[PaintballWinner][pName],PaintballWinnerKills);
 			}
 			Weapons_Reset(i);
@@ -120,6 +125,7 @@ public PaintballEnded()
 	}
 	PaintballWinnerKills = 0;
 	PaintballRound = 1;
+
 	return 1;
 }
 
@@ -131,27 +137,34 @@ public StartMotoRaceTwo()
 	print("StartMotoRaceTwo");
 #endif
 	new string[256];
+
 	format(string, sizeof(string), "Внимание! Начало Вело - Гонок через 2 минуты. Трасса: Стадион Лос Сантос. Регистрация на месте");
 	Broadcast_Ooc(0x7E00FDAA,string);
 	EndingmotoRound = 0; // the registration stays open until the start
 	SetTimer("StartMotoRace1", 120000, false);
+
 	return 1;
 }
+
 
 public StartMotoRace1()
 {
 	new string[256];
+
 	EndingmotoRound = 0;
 	foreach (new i : Player)
 	{
 		if(Playermoto[i] != 0)
 		{
 			new rands = random(sizeof(velo));
+
 			format(string, sizeof(string), "1");
 			GameTextForPlayer(i, string, 1000, 3);
 			new rand;
+
 			rand = random(sizeof(VeloSpawns));
 			new carid = CreateVehicle(velo[rands], VeloSpawns[rand][0],VeloSpawns[rand][1],VeloSpawns[rand][2],36.8526, 3, 3, 60000);
+
 			PutPlayerInVehicle(i, carid, 0);
 			CreatedCars[CreatedCar] = carid;
 			TogglePlayerControllable(i, false);
@@ -160,12 +173,15 @@ public StartMotoRace1()
 		}
 	}
 	SetTimer("StartMotoRace2", 1000, false);
+
 	return 1;
 }
+
 
 public StartMotoRace2()
 {
 	new string[256];
+
 	EndingmotoRound = 0;
 	foreach (new i : Player)
 	{
@@ -176,12 +192,15 @@ public StartMotoRace2()
 		}
 	}
 	SetTimer("StartMotoRace3", 1000, false);
+
 	return 1;
 }
+
 
 public StartMotoRace3()
 {
 	new string[256];
+
 	EndingmotoRound = 0;
 	foreach (new i : Player)
 	{
@@ -192,8 +211,10 @@ public StartMotoRace3()
 		}
 	}
 	SetTimer("StartMotoRace", 1000, false);
+
 	return 1;
 }
+
 
 public StartMotoRace()
 {
@@ -247,6 +268,7 @@ public StartMotoRace()
 	SetTimer("MotoRaceEnded", 360000, false);
 	EndingmotoRound = 1;
 	MotoPlayers = 0;
+
 	return 1;
 }
 
@@ -278,26 +300,32 @@ public StartRaceTwo()
 	print("StartRaceTwo");
 #endif
 	new string[256];
+
 	format(string, sizeof(string), "{EBEB3B}Внимание! Начало гонок через 2 минуты! Трасса: 'Пыль и Песок'. Регистрация у Аэропорта Лос - Сантос");
 	Broadcast_Ooc(0x00B95CAA,string);
 	EndingKartRound = 0;
 	SetTimer("StartRace1", 120000, false);
+
 	return 1;
 }
+
 
 public StartRace1()
 {
 	new string[256];
+
 	EndingKartRound = 0;
 	foreach (new i : Player)
 	{
 		if(PlayerKarting[i] != 0)
 		{
 			new rands = random(sizeof(tachki));
+
 			format(string, sizeof(string), "1");
 			GameTextForPlayer(i, string, 1000, 3);
 			new rand = random(sizeof(RaceSpawns));
 			new carid = CreateVehicle(tachki[rands], RaceSpawns[rand][0],RaceSpawns[rand][1],RaceSpawns[rand][2],134.6449, 3, 3, 60000);
+
 			PutPlayerInVehicle(i, carid, 0);
 			CreatedCars[CreatedCar] = carid;
 			TogglePlayerControllable(i, false);
@@ -306,12 +334,15 @@ public StartRace1()
 		}
 	}
 	SetTimer("StartRace2", 1000, false);
+
 	return 1;
 }
+
 
 public StartRace2()
 {
 	new string[256];
+
 	EndingKartRound = 0;
 	foreach (new i : Player)
 	{
@@ -322,12 +353,15 @@ public StartRace2()
 		}
 	}
 	SetTimer("StartRace3", 1000, false);
+
 	return 1;
 }
+
 
 public StartRace3()
 {
 	new string[256];
+
 	EndingKartRound = 0;
 	foreach (new i : Player)
 	{
@@ -338,8 +372,10 @@ public StartRace3()
 		}
 	}
 	SetTimer("StartRace", 1000, false);
+
 	return 1;
 }
+
 
 public StartRace()
 {
@@ -393,6 +429,7 @@ public StartRace()
 	SetTimer("RaceEnded", 360000, false);
 	EndingKartRound = 1;
 	KartingPlayers = 0;
+
 	return 1;
 }
 

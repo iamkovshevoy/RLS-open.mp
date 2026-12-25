@@ -12,6 +12,7 @@ hook OnPlayerConnect@0(playerid)
 	return 1;
 }
 
+
 stock Connect_ResetState(playerid)
 {
 	ProrabID[playerid] = INVALID_PLAYER_ID;
@@ -65,9 +66,10 @@ stock Connect_ResetState(playerid)
 	mesto[playerid] = 999;
 	TextDrawShowForPlayer(playerid, URL);
 	TextDrawHideForPlayer(playerid, Box);
-	if ( playerid > maxPlayerID ) maxPlayerID = playerid;
+	if( playerid > maxPlayerID ) maxPlayerID = playerid;
 	STimer[playerid] = 0; // the speedometer timer runs only while the player drives (OnPlayerStateChange)
 }
+
 
 stock Connect_Textdraws(playerid)
 {
@@ -111,6 +113,7 @@ stock Connect_Textdraws(playerid)
 	PlayerTextDrawSetShadow(playerid, FuelShow[playerid],1);//тень
 }
 
+
 stock Connect_Counters(playerid)
 {
 	for(new i =0;i<120;i++)
@@ -119,12 +122,12 @@ stock Connect_Counters(playerid)
 	}
 }
 
+
 stock Connect_ResetJobs(playerid)
 {
 	MatsArmyCar[playerid]=0;
 	AutoBusJob[playerid] = 0 ;AutoBusCheck[playerid] = 0; AutoBusMoney[playerid] = 0;
 	BusStop[playerid] = 0; JobCarTime[playerid] = 0; BusStopTime[playerid] = 0;
-
 	SpawnChange[playerid] = 1;
 	CharPrice[playerid] = 0;
 	SelectCharID[playerid] = 0;
@@ -161,13 +164,14 @@ stock Connect_ResetJobs(playerid)
 	Rekl[playerid] = 1;
 	Report[playerid] = 0;
 	gOoc[playerid] = 0; gNews[playerid] = 1;lNews[playerid] = 0; LvNews[playerid] = 1; BigEar[playerid] = 0; gDice[playerid] = 0; gFam[playerid] = 0;
-	gPlayerLogged[playerid] = 0; gPlayerAccount[playerid] = 0; 
+	gPlayerLogged[playerid] = 0; gPlayerAccount[playerid] = 0;
 	PlayerTazeTime[playerid] = 0; PlayerStoned[playerid] = 0;
 	tutorialTime[playerid] = 0;
 	/*narko[playerid] = 0;*/
 	PlayerDrunk[playerid] = 0;
 	MarryWitness[playerid] = 999; MarryWitnessOffer[playerid] = 999; MarriageCeremoney[playerid] = 0; racketOffer[playerid] = 999;
 }
+
 
 stock Connect_ResetAccount(playerid)
 {
@@ -243,6 +247,7 @@ stock Connect_ResetAccount(playerid)
 	SetPlayerColor(playerid,COLOR_WHITE);
 }
 
+
 public OnPlayerConnect(playerid)
 {
 #if defined __DEBUG
@@ -289,14 +294,15 @@ stock Disc_Vehicles(playerid)
 	}
 }
 
+
 stock Disc_Jobs(playerid)
 {
 	inZipShop[playerid] = 0;
-	if (mechanicJob[playerid] >= 0 && mechanicJob[playerid] < 3)
+	if(mechanicJob[playerid] >= 0 && mechanicJob[playerid] < 3)
 	{
 		AvtoInfo[mechanicJob[playerid]][abWorkers] -= 1;
 
-		if (AvtoInfo[mechanicJob[playerid]][abWorkers] < 0)
+		if(AvtoInfo[mechanicJob[playerid]][abWorkers] < 0)
 		{
 			AvtoInfo[mechanicJob[playerid]][abWorkers] = 0;
 		}
@@ -317,6 +323,7 @@ stock Disc_Jobs(playerid)
 	}
 }
 
+
 stock Disc_Places(playerid)
 {
 	tune[playerid] = 0;
@@ -324,11 +331,12 @@ stock Disc_Places(playerid)
 	showhelp[playerid] = 0;
 	Flood[playerid] = 0;
 	plateConsent[playerid] = 0;
-	if (mesto[playerid] >= 0 && mesto[playerid] < 3)
+	if(mesto[playerid] >= 0 && mesto[playerid] < 3)
 	{
 		AvtoInfo[mesto[playerid]][abPlaces] = 255;
 	}
 }
+
 
 stock Disc_Hunted(playerid)
 {
@@ -347,6 +355,7 @@ stock Disc_Hunted(playerid)
 	}
 }
 
+
 stock Disc_Reset(playerid)
 {
 	SelectCharPlace[playerid] = 0;
@@ -358,6 +367,7 @@ stock Disc_Reset(playerid)
 	phoneTaken[playerid] = 0;
 	gagged[playerid] = 0;
 }
+
 
 stock Disc_AdminLeave(playerid)
 {
@@ -372,6 +382,7 @@ stock Disc_AdminLeave(playerid)
 		Broadcast_Admin(COLOR_LIGHTRED,string,6);
 	}
 }
+
 
 stock Disc_Cleanup(playerid)
 {
@@ -410,7 +421,7 @@ stock Disc_Phone(playerid)
 {
 	foreach (new i : Player)
 	{
-		if (i != playerid && Mobile[i] == playerid)
+		if(i != playerid && Mobile[i] == playerid)
 		{
 			Mobile[i] = NO_PLAYER;
 			CellTime[i] = 0;
@@ -422,6 +433,7 @@ stock Disc_Phone(playerid)
 	Mobile[playerid] = NO_PLAYER;
 	CellTime[playerid] = 0;
 }
+
 
 stock Disc_Transport(playerid)
 {
@@ -445,24 +457,25 @@ static Disc_Offers(playerid)
 {
 	foreach (new i : Player)
 	{
-		if (ProposeOffer[i] == playerid) ProposeOffer[i] = 999;
-		if (racketOffer[i] == playerid) racketOffer[i] = 999;
-		if (TicketOffer[i] == playerid) TicketOffer[i] = 999;
-		if (HealOffer[i] == playerid) HealOffer[i] = INVALID_PLAYER_ID;
-		if (DrugOffer[i] == playerid) DrugOffer[i] = 999;
-		if (HotdogOffer[i] == playerid) HotdogOffer[i] = 999;
-		if (ZoneOffer[i] == playerid) ZoneOffer[i] = 999;
-		if (FreeOffer[i] == playerid) FreeOffer[i] = 999;
-		if (MarryWitnessOffer[i] == playerid) MarryWitnessOffer[i] = 999;
-		if (LiveOffer[i] == playerid) LiveOffer[i] = 999;
-		if (LiveOfferls[i] == playerid) LiveOfferls[i] = 999;
-		if (LiveOfferlv[i] == playerid) LiveOfferlv[i] = 999;
-		if (RepairOffer[i] == playerid) RepairOffer[i] = 999;
-		if (RefillOffer[i] == playerid) RefillOffer[i] = 999;
-		if (HouseOffer[i] == playerid) HouseOffer[i] = 999;
-		if (CarOffer[i] == playerid) CarOffer[i] = 999;
+		if(ProposeOffer[i] == playerid) ProposeOffer[i] = 999;
+		if(racketOffer[i] == playerid) racketOffer[i] = 999;
+		if(TicketOffer[i] == playerid) TicketOffer[i] = 999;
+		if(HealOffer[i] == playerid) HealOffer[i] = INVALID_PLAYER_ID;
+		if(DrugOffer[i] == playerid) DrugOffer[i] = 999;
+		if(HotdogOffer[i] == playerid) HotdogOffer[i] = 999;
+		if(ZoneOffer[i] == playerid) ZoneOffer[i] = 999;
+		if(FreeOffer[i] == playerid) FreeOffer[i] = 999;
+		if(MarryWitnessOffer[i] == playerid) MarryWitnessOffer[i] = 999;
+		if(LiveOffer[i] == playerid) LiveOffer[i] = 999;
+		if(LiveOfferls[i] == playerid) LiveOfferls[i] = 999;
+		if(LiveOfferlv[i] == playerid) LiveOfferlv[i] = 999;
+		if(RepairOffer[i] == playerid) RepairOffer[i] = 999;
+		if(RefillOffer[i] == playerid) RefillOffer[i] = 999;
+		if(HouseOffer[i] == playerid) HouseOffer[i] = 999;
+		if(CarOffer[i] == playerid) CarOffer[i] = 999;
 	}
 }
+
 
 public OnPlayerDisconnect(playerid, reason)
 {
@@ -478,5 +491,6 @@ public OnPlayerDisconnect(playerid, reason)
 	Disc_Transport(playerid);
 	Disc_Phone(playerid);
 	Disc_Offers(playerid);
+
 	return 1;
 }

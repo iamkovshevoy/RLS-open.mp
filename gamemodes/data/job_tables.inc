@@ -368,6 +368,7 @@ stock BuyHouse()
 			HouseInfo[h][hMapIcon] = CreateDynamicMapIcon(HouseInfo[h][hEntranceX], HouseInfo[h][hEntranceY], HouseInfo[h][hEntranceZ], 32, COLOR_WHITE, 0, -1, -1, 400.0);
 		}
 	}
+
 	return 1;
 }
 

@@ -21,28 +21,34 @@ stock Vehicle_InitLocks(playerid)
 	if(IsPlayerConnected(playerid))
 	{
 		new c;
-		while (c < 265)
+
+		while(c < 265)
 		{
 			c++;
-			if (gCarLock[c] == 1)
+			if(gCarLock[c] == 1)
 			{
 				SetVehicleParamsForPlayer(c,playerid,0,1);
 			}
 		}
 	}
+
 	return 1;
 }
+
 
 stock GetNearestVehicle(playerid)
 {
 	foreach (new i : Vehicle)
 	{
 		new Float:X,Float:Y,Float:Z;
+
 		GetVehiclePos(i,X,Y,Z);
 		if(PlayerToPoint(6.0, playerid, X, Y, Z))return i;
 	}
+
 	return -1;
 }
+
 
 stock CarMods_Reset(playerid)
 {
@@ -53,9 +59,9 @@ stock CarMods_Reset(playerid)
 	PlayerInfo[playerid][pCarPaintjob] = 255;
 	PlayerInfo[playerid][pCarNitro] = 0;
 	PlayerInfo[playerid][pCarHydraulics] = 0;
+
 	return 1;
 }
-
 
 
 stock RemovePlayerFromVehicleRich(playerid)

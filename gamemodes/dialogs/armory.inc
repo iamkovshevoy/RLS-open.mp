@@ -83,13 +83,16 @@ DialogResponse:Dlg_MaskMenu(playerid, response, listitem, inputtext[])
 		{
 			ProxDetector(12.0, playerid, string, COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 			new model = PlayerInfo[playerid][pSkin];
+
 			SetPlayerSkin(playerid, model);
 			Masked[playerid] = 0;
 		}
 	}
+
 	return 1;
 
 }
+
 
 DialogResponse:Dlg_TakeDrugs(playerid, response, listitem, inputtext[])
 {
@@ -100,8 +103,8 @@ DialogResponse:Dlg_TakeDrugs(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас все наркотики", PlayerInfo[playerid][pName]);
@@ -116,6 +119,7 @@ DialogResponse:Dlg_TakeDrugs(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_TakeWeapons(playerid, response, listitem, inputtext[])
 {
 
@@ -125,8 +129,8 @@ DialogResponse:Dlg_TakeWeapons(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас оружие", PlayerInfo[playerid][pName]);
@@ -142,6 +146,7 @@ DialogResponse:Dlg_TakeWeapons(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_TakeMaterials(playerid, response, listitem, inputtext[])
 {
 
@@ -151,8 +156,8 @@ DialogResponse:Dlg_TakeMaterials(playerid, response, listitem, inputtext[])
 	{
 		new idd;
 
-		if (!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
-		if (!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
+		if(!Dialog_ReadTarget(playerid, inputtext, idd, 8.0)) return 1;
+		if(!IsACop(playerid) && !(PlayerInfo[playerid][pMember] == 11 && PlayerInfo[playerid][pRank] >= 4)) return 1;
 
 
 		SendClientMessage(idd, 0x6495EDFF, "%s забрал у вас материалы", PlayerInfo[playerid][pName]);
@@ -166,6 +171,7 @@ DialogResponse:Dlg_TakeMaterials(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_YakuzaArmory(playerid, response, listitem, inputtext[])
 {
@@ -216,11 +222,11 @@ DialogResponse:Dlg_YakuzaArmory(playerid, response, listitem, inputtext[])
 			if(yakuzamats <= 50)return SendClientMessage(playerid,COLOR_GRAD1,"На складе нет материалов!"); //sdpistol
 			gun = 23; ammo = 100; yakuzamats -= 100;
 		}
-		
+
 		GetWeaponName(WEAPON:gun, gunname, sizeof(gunname));
 		GivePlayerWeapon(playerid, WEAPON:gun, ammo);
 		SendClientMessage(playerid, 0x6495EDFF, "Вы взяли оружие со склада");
-		
+
 		format(string, sizeof(string), "%s взял(а) оружие со склада", PlayerInfo[playerid][pName]);
 		ProxDetector(20.0, playerid, string,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 		SaveMaterials();
@@ -232,6 +238,7 @@ DialogResponse:Dlg_YakuzaArmory(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_LcnArmory(playerid, response, listitem, inputtext[])
 {
@@ -276,11 +283,11 @@ DialogResponse:Dlg_LcnArmory(playerid, response, listitem, inputtext[])
 			if(lcnmats <= 50)  return  SendClientMessage(playerid,COLOR_GRAD1,"На складе нет материалов!");
 			gun = 23; ammo = 100; lcnmats -= 100;
 		}
-		
+
 		GetWeaponName(WEAPON:gun, gunname, sizeof(gunname));
 		GivePlayerWeapon(playerid, WEAPON:gun, ammo);
 		SendClientMessage(playerid, 0x6495EDFF, "Вы взяли оружие со склада");
-		
+
 		format(string, sizeof(string), "%s взял(а) оружие со склада", PlayerInfo[playerid][pName]);
 		ProxDetector(20.0, playerid, string,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 		SaveMaterials();
@@ -292,6 +299,7 @@ DialogResponse:Dlg_LcnArmory(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_RussianMafiaArmory(playerid, response, listitem, inputtext[])
 {
@@ -336,11 +344,11 @@ DialogResponse:Dlg_RussianMafiaArmory(playerid, response, listitem, inputtext[])
 			if(rmmats <= 50)  return  SendClientMessage(playerid,COLOR_GRAD1,"На складе нет материалов!");
 			gun = 23; ammo = 100; rmmats -= 100;
 		}
-		
+
 		GetWeaponName(WEAPON:gun, gunname, sizeof(gunname));
 		GivePlayerWeapon(playerid, WEAPON:gun, ammo);
 		SendClientMessage(playerid, 0x6495EDFF, "Вы взяли оружие со склада");
-		
+
 		format(string, sizeof(string), "%s взял(а) оружие со склада", PlayerInfo[playerid][pName]);
 		ProxDetector(20.0, playerid, string,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 		SaveMaterials();
@@ -352,6 +360,7 @@ DialogResponse:Dlg_RussianMafiaArmory(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_ContractView(playerid, response, listitem, inputtext[])
 {
@@ -373,10 +382,12 @@ DialogResponse:Dlg_ContractView(playerid, response, listitem, inputtext[])
 		SendClientMessage(playerid, COLOR_LIGHTBLUE, "Переоденьтесь и начинайте работу");
 		ProrabID[playerid] = Prorab[playerid];
 	}
+
 	return 1;
 
 
 }
+
 
 DialogResponse:Dlg_CameraPick(playerid, response, listitem, inputtext[])
 {
@@ -426,6 +437,7 @@ DialogResponse:Dlg_CameraPick(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_ActionMenu(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -448,7 +460,15 @@ DialogResponse:Dlg_ActionMenu(playerid, response, listitem, inputtext[])
 		}
 		else if(listitem == 1)
 		{
-			Dialog_Open(playerid, Dialog:Dlg_HouseBuyInterior, DIALOG_STYLE:DIALOG_STYLE_LIST, "Интерьер", "Деревянный\nМрамор\nДворец\nОбычный стиль\nОбычное дерево\nОбычный инт\nКрасное деверо\nОбычный3\nБомж стиль", "Ок", "закрыть");
+			Dialog_Open(
+				playerid,
+				Dialog:Dlg_HouseBuyInterior,
+				DIALOG_STYLE:DIALOG_STYLE_LIST,
+				"Интерьер",
+				"Деревянный\nМрамор\nДворец\nОбычный стиль\nОбычное дерево\nОбычный инт\nКрасное деверо\nОбычный3\nБомж стиль",
+				"Ок",
+				"закрыть"
+			);
 			return 1;
 		}
 		else if(listitem == 2)
@@ -483,6 +503,7 @@ DialogResponse:Dlg_ActionMenu(playerid, response, listitem, inputtext[])
 			for(new h = 0; h < sizeof(HouseInfo); h++)
 			{
 				new cens = HouseInfo[h][hClass];
+
 				if(cens == 0 )//Бомж стиль
 				{
 					HouseInfo[h][hInt] = 10;
@@ -574,9 +595,11 @@ DialogResponse:Dlg_ActionMenu(playerid, response, listitem, inputtext[])
 			}
 		}
 	}
+
 	return 1;
 
 }
+
 
 DialogResponse:Dlg_WeaponDelivery(playerid, response, listitem, inputtext[])
 {
@@ -595,10 +618,12 @@ DialogResponse:Dlg_WeaponDelivery(playerid, response, listitem, inputtext[])
 					MatsArmyCar[playerid]=20;
 					return 1;
 				}
+
 				case 1:
 				{
 					if(!PlayerToPoint(10.0,playerid,334.9307,1962.9658,17.6406)) return		SendClientMessage(playerid,COLOR_GREY,"Вы не у разгрузочной зоны!");
 					new tmpcar = GetPlayerVehicleID(playerid);
+
 					if(tmpcar < matscar[0] || tmpcar - matscar[0] >= sizeof(matscar)) return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в грузовике!");
 					if(MatHaul[tmpcar-matscar[0]][mLoad] <= 0) return SendClientMessage(playerid, COLOR_GRAD1, "В матовозе нет оружия!");
 					armmatbi += MatHaul[tmpcar-matscar[0]][mLoad];//
@@ -607,6 +632,7 @@ DialogResponse:Dlg_WeaponDelivery(playerid, response, listitem, inputtext[])
 					SaveMaterials();
 					return 1;
 				}
+
 				case 2:
 				{
 					Cp_Set(playerid,-1601.8774,309.4032,7.1875,6.0);
@@ -614,30 +640,44 @@ DialogResponse:Dlg_WeaponDelivery(playerid, response, listitem, inputtext[])
 					MatsArmyCar[playerid]=21;
 					return 1;
 				}
+
 				case 3:
 				{
 					Cp_Set(playerid,1529.6000,-1691.2000,13.3828,6.0);
 					MatsArmyCar[playerid]=31;//ЛСПД
 					return 1;
 				}
+
 				case 4:
 				{
 					Cp_Set(playerid,-2497.7634,-679.8572,139.3203,6.0);
 					MatsArmyCar[playerid]=24;
 					return 1;
 				}//fbi
+
 				case 5:
 				{
 					Cp_Set(playerid,-1607.2913,683.5955,-5.2422,6.0);
 					MatsArmyCar[playerid]=35;
 					return 1;
 				}//sfpd
+
 				case 6:
 				{
 					new listitems[] = "- Разгрузка The Ballas\n- Разгрузка The Vagos\n- Разгрузка The Grove\n- Разгрузка The Aztek\n- Разгрузка The Rifa";
-					Dialog_Open(playerid, Dialog:Dlg_GangMatsDelivery, DIALOG_STYLE:DIALOG_STYLE_LIST, "Развозка материалов бандам", listitems, "Выбрать", "Отмена");
+
+					Dialog_Open(
+						playerid,
+						Dialog:Dlg_GangMatsDelivery,
+						DIALOG_STYLE:DIALOG_STYLE_LIST,
+						"Развозка материалов бандам",
+						listitems,
+						"Выбрать",
+						"Отмена"
+					);
 					return 1;
 				}
+
 				case 7:
 				{
 					Cp_Set(playerid,2292.0837,2458.9941,10.8203,6.0);
@@ -656,11 +696,12 @@ DialogResponse:Dlg_WeaponDelivery(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GangMatsDelivery(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
-		if (PlayerInfo[playerid][pMember] == 19 || proverkaforma[playerid] == 1)
+		if(PlayerInfo[playerid][pMember] == 19 || proverkaforma[playerid] == 1)
 		{
 			if(GetVehicleModel(GetPlayerVehicleID(playerid)) != 433) return     SendClientMessage(playerid,COLOR_GREY,"Вы не в матовозе!");
 			switch(listitem)
@@ -671,23 +712,27 @@ DialogResponse:Dlg_GangMatsDelivery(playerid, response, listitem, inputtext[])
 					MatsArmyCar[playerid]=100;
 					return 1;
 				}
+
 				case 1:
 				{
 					Cp_Set(playerid,2795.7639,-1619.4196,10.9219,6.0);
 					MatsArmyCar[playerid]=101;	return 1;
 				}
+
 				case 2:
 				{
 					Cp_Set(playerid,2489.2656,-1670.0692,13.3359,6.0);
 					MatsArmyCar[playerid]=102;
 					return 1;
 				}
+
 				case 3:
 				{
 					Cp_Set(playerid,1715.4744,-2112.1699,13.3828,6.0);
 					MatsArmyCar[playerid]=103;
 					return 1;
 				}
+
 				case 4:
 				{
 					Cp_Set(playerid,2176.5503,-1803.5483,13.3692,6.0);

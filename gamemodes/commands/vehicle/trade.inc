@@ -6,34 +6,34 @@
 
 cmd:changecar(playerid, params[])
 {
-	if (GetVehicleModel(caridhouse[playerid]) == 462)
+	if(GetVehicleModel(caridhouse[playerid]) == 462)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У Вас мопед");
 	}
 
-	if (PlayerInfo[playerid][pHouseKey] == NO_HOUSE)
+	if(PlayerInfo[playerid][pHouseKey] == NO_HOUSE)
 	{
 		return SendClientMessage(playerid, COLOR_RED, "У вас нет дома");
 	}
 
 	extract params -> new player:targetid, price; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /changecar [id] [цена]");
 
-	if (price < 1 || price > 1000000000)
+	if(price < 1 || price > 1000000000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя меньше 1, и больше 1000000000!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не можете продать самому себе машину!");
 	}
 
-	if (!ProxDetectorS(8.0, playerid, targetid))
+	if(!ProxDetectorS(8.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок не рядом с вами!");
 	}
@@ -42,9 +42,15 @@ cmd:changecar(playerid, params[])
 
 		string[160];
 
-	
+
 	SendClientMessage(playerid, 0x6495EDFF, "Вы предложили %s купить вашу машину за %i вирт.", PlayerInfo[targetid][pName], price);
-	SendClientMessage(targetid, 0x6495EDFF, "%s предлагает вам купить его машину за %i вирт.(( Введите /use car,чтобы совершить сделку )).", PlayerInfo[playerid][pName], price);
+	SendClientMessage(
+		targetid,
+		0x6495EDFF,
+		"%s предлагает вам купить его машину за %i вирт.(( Введите /use car,чтобы совершить сделку )).",
+		PlayerInfo[playerid][pName],
+		price
+	);
 	format(string, sizeof string, "%s предложил(а) %s купить его машину", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
 	ProxDetector(30.0, playerid, string, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE, COLOR_PURPLE);
 	CarOffer[targetid] = playerid;
@@ -55,9 +61,9 @@ cmd:changecar(playerid, params[])
 
 static Car_SalePrice(model)
 {
-	for (new i; i < sizeof g_car_sale; i++)
+	for(new i; i < sizeof g_car_sale; i++)
 	{
-		if (g_car_sale[i][0] == model)
+		if(g_car_sale[i][0] == model)
 		{
 			return g_car_sale[i][1];
 		}
@@ -66,25 +72,26 @@ static Car_SalePrice(model)
 	return 0;
 }
 
+
 cmd:sellcar(playerid, params[])
 {
 	new
 		house = PlayerInfo[playerid][pHouseKey],
 		model = PlayerInfo[playerid][pCarModel];
 
-	if (house < 0 || house >= sizeof(HouseInfo))
+	if(house < 0 || house >= sizeof(HouseInfo))
 	{
 		return SendClientMessage(playerid, COLOR_RED, "У вас нет дома");
 	}
 
-	if (model == 462)
+	if(model == 462)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не можете продать мопед");
 	}
 
 	new price = Car_SalePrice(model);
 
-	if (price == 0)
+	if(price == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Эту машину нельзя продать");
 	}
@@ -110,15 +117,24 @@ cmd:sellcar(playerid, params[])
 	return 1;
 }
 
+
 cmd:numbercar(playerid, params[])
 {
-	if (!IsPlayerInAnyVehicle(playerid) || PlayerInfo[playerid][pDonateRank] < 1)
+	if(!IsPlayerInAnyVehicle(playerid) || PlayerInfo[playerid][pDonateRank] < 1)
 	{
 		return 1;
 	}
 
 	ChosenPlayer[playerid] = playerid; // the player's own car
-	Dialog_Open(playerid, Dialog:Dlg_PlateIssue, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Смена номера автомобиля", "Введите новый номер автомобиля\nСтоимость: 16765 вирт", "Готово", "Отмена");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_PlateIssue,
+		DIALOG_STYLE:DIALOG_STYLE_INPUT,
+		"Смена номера автомобиля",
+		"Введите новый номер автомобиля\nСтоимость: 16765 вирт",
+		"Готово",
+		"Отмена"
+	);
 
 	return 1;
 }
@@ -134,16 +150,16 @@ static const g_sellgun_name[][] = {"Deagle", "ShotGun", "nSMG", "Sdpistol", "Ak4
 
 cmd:sellgun(playerid, params[])
 {
-	if (!IsAGang(playerid))
+	if(!IsAGang(playerid))
 	{
 		return 1;
 	}
 
 	new zone = -1;
 
-	for (new i; i < sizeof(GZInfo); i++)
+	for(new i; i < sizeof(GZInfo); i++)
 	{
-		if (Player_InRect(playerid, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3]))
+		if(Player_InRect(playerid, GZInfo[i][gCoords][0], GZInfo[i][gCoords][1], GZInfo[i][gCoords][2], GZInfo[i][gCoords][3]))
 		{
 			zone = i;
 
@@ -151,7 +167,7 @@ cmd:sellgun(playerid, params[])
 		}
 	}
 
-	if (zone == -1 || PlayerInfo[playerid][pMember] != GZInfo[zone][gOwnerFaction])
+	if(zone == -1 || PlayerInfo[playerid][pMember] != GZInfo[zone][gOwnerFaction])
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не на своей территории!");
 	}
@@ -164,16 +180,16 @@ cmd:sellgun(playerid, params[])
 		return SendClientMessage(playerid, COLOR_GREY, "Пиши не меньше 5 вирт!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не правильный id");
 	}
 
 	new slot = -1;
 
-	for (new i; i < sizeof g_sellgun_id; i++)
+	for(new i; i < sizeof g_sellgun_id; i++)
 	{
-		if (g_sellgun_id[i] == gun)
+		if(g_sellgun_id[i] == gun)
 		{
 			slot = i;
 
@@ -181,29 +197,29 @@ cmd:sellgun(playerid, params[])
 		}
 	}
 
-	if (slot == -1)
+	if(slot == -1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "24 | 25 | 29 | 23 | 30 | 31 | 33");
 	}
 
-	if (ammo < 1 || ammo > 999)
+	if(ammo < 1 || ammo > 999)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не правильное количество патронов");
 	}
 
-	if (price < 5 || price > 1000000)
+	if(price < 5 || price > 1000000)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "Введите: /sellgun [id] [ID оружие] [патроны] [цена]");
 
 		return SendClientMessage(playerid, COLOR_GREY, "Пиши не меньше 5 вирт!");
 	}
 
-	if (!ProxDetectorS(5.0, playerid, targetid))
+	if(!ProxDetectorS(5.0, playerid, targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Человек должен быть рядом с вами");
 	}
 
-	if (PlayerInfo[playerid][pMats] < 2 * ammo)
+	if(PlayerInfo[playerid][pMats] < 2 * ammo)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "У вас недостаточно материалов");
 	}
@@ -228,21 +244,21 @@ static bool:Unloading_Mafia(playerid, amount, slot, faction)
 		text[96],
 		bool:done = true;
 
-	if (PlayerToPoint(6.0, playerid, 1454.3406, 758.1638, 11.0234))
+	if(PlayerToPoint(6.0, playerid, 1454.3406, 758.1638, 11.0234))
 	{
 		lcnmats += amount;
 		Gang_VanAdd(faction, slot, -amount);
 		SendClientMessage(playerid, TEAM_GROVE_COLOR, "Материалы разгружены! В фургоне: %i/5000 матов", Gang_VanContent(faction, slot));
 		format(text, sizeof text, "Склад мафии LCN: %i/50000", lcnmats);
 	}
-	else if (PlayerToPoint(6.0, playerid, 967.3965, 1684.1112, 8.8516))
+	else if(PlayerToPoint(6.0, playerid, 967.3965, 1684.1112, 8.8516))
 	{
 		rmmats += amount;
 		Gang_VanAdd(faction, slot, -amount);
 		SendClientMessage(playerid, TEAM_GROVE_COLOR, "Материалы разгружены! В фургоне: %i/5000 матов", Gang_VanContent(faction, slot));
 		format(text, sizeof text, "Склад Русской мафии: %i/50000", rmmats);
 	}
-	else if (PlayerToPoint(6.0, playerid, 1460.3116, 2763.8110, 10.8203))
+	else if(PlayerToPoint(6.0, playerid, 1460.3116, 2763.8110, 10.8203))
 	{
 		yakuzamats += amount;
 		Gang_VanAdd(faction, slot, -amount);
@@ -254,7 +270,7 @@ static bool:Unloading_Mafia(playerid, amount, slot, faction)
 		done = false;
 	}
 
-	if (done)
+	if(done)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "%s", text);
 	}
@@ -262,51 +278,52 @@ static bool:Unloading_Mafia(playerid, amount, slot, faction)
 	return done;
 }
 
+
 cmd:unloading(playerid, params[])
 {
 	new
 		vehicleid = GetPlayerVehicleID(playerid),
 		faction = PlayerInfo[playerid][pMember];
 
-	if (GetVehicleModel(vehicleid) != 482)
+	if(GetVehicleModel(vehicleid) != 482)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в фургоне!");
 	}
 
 	new base = Gang_VanBase(faction);
 
-	if (base == -1 || PlayerInfo[playerid][pRank] < 3)
+	if(base == -1 || PlayerInfo[playerid][pRank] < 3)
 	{
 		return 1;
 	}
 
 	new slot = vehicleid - base;
 
-	if (slot < 0 || slot >= sizeof(Furi))
+	if(slot < 0 || slot >= sizeof(Furi))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Это не фургон вашей банды!");
 	}
 
 	new amount = Gang_VanContent(faction, slot);
 
-	if (amount <= 0)
+	if(amount <= 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не достаточно материалов, для разгрузки");
 	}
 
-	if (Unloading_Mafia(playerid, amount, slot, faction))
+	if(Unloading_Mafia(playerid, amount, slot, faction))
 	{
 		SaveMaterials();
 
 		return 1;
 	}
 
-	if (!IsATerra(playerid))
+	if(!IsATerra(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не на своей базе");
 	}
 
-	if (Gang_Store(faction) > 50000)
+	if(Gang_Store(faction) > 50000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Склад заполнен");
 	}
@@ -318,6 +335,7 @@ cmd:unloading(playerid, params[])
 
 	return 1;
 }
+
 
 cmd:setrpr(playerid, params[])
 {
@@ -331,55 +349,56 @@ cmd:setrpr(playerid, params[])
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setrpr [id] [Уважение]");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не можете голосовать за себя");
 	}
 
-	if (amount < -PlayerInfo[targetid][pLevel] || amount > PlayerInfo[targetid][pLevel])
+	if(amount < -PlayerInfo[targetid][pLevel] || amount > PlayerInfo[targetid][pLevel])
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Лвл игрока ниже указанного вами репутацией");
 	}
 
-	if (PlayerInfo[playerid][pRespect] <= -1)
+	if(PlayerInfo[playerid][pRespect] <= -1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не можете голосовать, ваша репутация слишком мала");
 	}
 
-	if (golosov[playerid] >= 5)
+	if(golosov[playerid] >= 5)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы уже голосовали больше 5 раз");
 	}
 
 	new
-		
+
 		text[96];
 
 	PlayerInfo[targetid][pRespect] += amount;
 	golosov[playerid]++;
-	
+
 	SendClientMessage(playerid, COLOR_YELLOW2, "Ваш голос за игрока: %i", amount);
 	format(text, sizeof text, "Ваш РП рейтинг изменил(а) %s на %i", PlayerInfo[playerid][pName], amount);
 
 	return SendClientMessage(targetid, COLOR_GREEN, "%s", text);
 }
 
+
 cmd:getrpr(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /getrpr [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 	}
 
 	new
-		
+
 		text[96];
 
 	format(text, sizeof text, "%s | Рейтинг: %i", PlayerInfo[targetid][pName], PlayerInfo[targetid][pRespect]);

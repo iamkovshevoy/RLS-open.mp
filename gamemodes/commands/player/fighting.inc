@@ -6,7 +6,7 @@
 
 cmd:box(playerid, params[])
 {
-	if (PlayerInfo[playerid][pBoxSkill] < 5000)
+	if(PlayerInfo[playerid][pBoxSkill] < 5000)
 	{
 		return SendClientMessage(playerid, 0x8C7447AA, "Ваш навык владения данным видом боевого искусства слишком низок");
 	}
@@ -16,9 +16,10 @@ cmd:box(playerid, params[])
 	return SendClientMessage(playerid, COLOR_WHITE, "Боксёрский стиль");
 }
 
+
 cmd:kongfu(playerid, params[])
 {
-	if (PlayerInfo[playerid][pKungFuSkill] < 5000)
+	if(PlayerInfo[playerid][pKungFuSkill] < 5000)
 	{
 		return SendClientMessage(playerid, 0x8C7447AA, "Ваш навык владения данным видом боевого искусства слишком низок");
 	}
@@ -28,14 +29,15 @@ cmd:kongfu(playerid, params[])
 	return SendClientMessage(playerid, COLOR_WHITE, "Конг - Фу стиль");
 }
 
+
 cmd:fgstyle(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 6 || PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pJob] != 6 || PlayerInfo[playerid][pMember] != 0)
 	{
 		return 1;
 	}
 
-	if (!PlayerToPoint(30.0, playerid, 768.1588, 6.5715, 1000.7144))
+	if(!PlayerToPoint(30.0, playerid, 768.1588, 6.5715, 1000.7144))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в спортзале...");
 	}

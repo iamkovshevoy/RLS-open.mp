@@ -222,9 +222,9 @@ static const g_bus_route[][E_ROUTE] =
 
 stock Route_Find(const route[][E_ROUTE], count, id)
 {
-	for (new i; i < count; i++)
+	for(new i; i < count; i++)
 	{
-		if (route[i][routeId] == id)
+		if(route[i][routeId] == id)
 		{
 			return i;
 		}
@@ -238,7 +238,7 @@ stock bool:Lesson_Step(playerid)
 {
 	new idx = Route_Find(g_lesson_route, sizeof g_lesson_route, pLessonCar[playerid]);
 
-	if (idx == -1)
+	if(idx == -1)
 	{
 		return false;
 	}
@@ -250,19 +250,20 @@ stock bool:Lesson_Step(playerid)
 	return true;
 }
 
+
 stock bool:Bus_Step(playerid)
 {
 	new idx = Route_Find(g_bus_route, sizeof g_bus_route, pAutoBusLS[playerid]);
 	new string[100];
 
-	if (idx == -1)
+	if(idx == -1)
 	{
 		return false;
 	}
 
-	if (g_bus_route[idx][routeWait] > 0)
+	if(g_bus_route[idx][routeWait] > 0)
 	{
-		if (BusStop[playerid] == g_bus_route[idx][routeWait])
+		if(BusStop[playerid] == g_bus_route[idx][routeWait])
 		{
 			BusStopTime[playerid] = 11;
 			SendClientMessage(playerid, COLOR_GREEN, "Остановите автобус и подождите пассажиров!");
@@ -278,7 +279,7 @@ stock bool:Bus_Step(playerid)
 		GameTextForPlayer(playerid, string, 5000, 4);
 	}
 
-	if (g_bus_route[idx][routeNext] == -1)
+	if(g_bus_route[idx][routeNext] == -1)
 	{
 		return true;
 	}
@@ -287,7 +288,7 @@ stock bool:Bus_Step(playerid)
 	Cp_SetRace(playerid, CP_TYPE:g_bus_route[idx][routeType], g_bus_route[idx][routeX], g_bus_route[idx][routeY], g_bus_route[idx][routeZ],
 		g_bus_route[idx][routeNextX], g_bus_route[idx][routeNextY], g_bus_route[idx][routeNextZ], g_bus_route[idx][routeSize]);
 
-	if (g_bus_route[idx][routeStop] > 0)
+	if(g_bus_route[idx][routeStop] > 0)
 	{
 		BusStop[playerid] = g_bus_route[idx][routeStop];
 	}

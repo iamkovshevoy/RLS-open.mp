@@ -10,19 +10,26 @@ stock PrintSBizInfo(playerid,targetid)
 	{
 		new elektrich = SBizzInfo[targetid][sbBuyPrice] / 1000;
 		new mafiatext[20];
+
 		if(SBizzInfo[targetid][sbMafia] == 6) { mafiatext = "Yakuza"; }
+
 		else if(SBizzInfo[targetid][sbMafia] == 14) { mafiatext = "RM"; }
+
 		else if(SBizzInfo[targetid][sbMafia] == 5) { mafiatext = "LCN"; }
+
 		else if(SBizzInfo[targetid][sbMafia] == 0) { mafiatext = "Нет"; }
 		new text1[20],text2[20];
+
 		if(SBizzInfo[targetid][sbLocked]) { text1 = "Закрыт"; } else { text1 = "Открыт"; }
 		if(PlayerInfo[playerid][pBusinessLicense]) { text2 = "Есть"; } else { text2 = "Отсутствует"; }
 		new bizinfo[250];
+
 		format(bizinfo,sizeof(bizinfo),"Бизнес: %s\nНа счету бизнеса: %i вирт\tВ этом часу заработано: %i вирт\nЦена бензина: %i вирт\nПлата за электричество: %i вирт\nЛицензия на бизнес: %s\nКрыша: %s\n\nСостояние открытия: %s\nПродукты: %i / 50000",
 			SBizzInfo[targetid][sbMessage],SBizzInfo[targetid][sbTill],SBizzInfo[targetid][sbTill2],SBizzInfo[targetid][sbProductPrice],elektrich,text2,mafiatext,text1,SBizzInfo[targetid][sbProducts]);
 		Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Состояние бизнеса",bizinfo,"Ок","");
 	}
 }
+
 
 stock PrintBizInfo(playerid,targetid)
 {
@@ -31,21 +38,28 @@ stock PrintBizInfo(playerid,targetid)
 		for(new h = 0; h < sizeof(BizzInfo); h++)
 		{
 			new mafiatext[20];
+
 			if(BizzInfo[targetid][bMafia] == 6) { mafiatext = "Yakuza"; }
+
 			else if(BizzInfo[targetid][bMafia] == 14) { mafiatext = "RM"; }
+
 			else if(BizzInfo[targetid][bMafia] == 5) { mafiatext = "LCN"; }
+
 			else if(BizzInfo[targetid][bMafia] == 0) { mafiatext = "Нет"; }
 			new elektrich = BizzInfo[targetid][bBuyPrice] / 1000;
 			new text1[20],text2[20];
+
 			if(BizzInfo[targetid][bLocked]) { text1 = "Закрыт"; } else { text1 = "Открыт"; }
 			if(PlayerInfo[playerid][pBusinessLicense]) { text2 = "Есть"; } else { text2 = "Отсутствует"; }
 			new bizinfo[250];
+
 			format(bizinfo,sizeof(bizinfo),"Бизнес: %s\nНа счету бизнеса: %i вирт\tВ этом часу заработано: %i вирт\nЦена входа: %i вирт\nПлата за электричество: %i вирт\nЛицензия на бизнес: %s\nЦена за товар: %i\nКрыша: %s \n\nСостояние открытия: %s\nПродукты: %i / 100000",
 				BizzInfo[targetid][bMessage],BizzInfo[targetid][bTill],BizzInfo[targetid][bTill2],BizzInfo[targetid][bEntranceCost],elektrich,text2,BizzInfo[targetid][bPrice],mafiatext,text1,BizzInfo[targetid][bProducts]);
 			Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Состояние бизнеса",bizinfo,"Ок","");
 		}
 	}
 }
+
 
 stock PrintAvtoInfo(playerid,targetid)
 {
@@ -54,8 +68,10 @@ stock PrintAvtoInfo(playerid,targetid)
 		for(new h = 0; h < sizeof(AvtoInfo); h++)
 		{
 			new text1[20];
+
 			if(AvtoInfo[targetid][abLocked]) { text1 = "Закрыта"; } else { text1 = "Открыта"; }
 			new bizinfo[250];
+
 			format(bizinfo,sizeof(bizinfo),"Автомастерская: %s\nНа счету: %i вирт\nПлата за аренду помещения [в час]: 500 вирт\n\nСостояние открытия: %s\nНа счету аренды: %i вирт\n\n{FA7A1E}Зар. плата рабочим: %i вирт\nРабочих: %i человек(а)\nПосетителей: %i человек(а)",
 				AvtoInfo[targetid][abMessage],AvtoInfo[targetid][abTill],text1,AvtoInfo[targetid][abRent],AvtoInfo[targetid][abSalary],AvtoInfo[targetid][abWorkers],AvtoInfo[targetid][abVisits]);
 			Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Состояние автомастерской",bizinfo,"Ок","");
@@ -367,9 +383,9 @@ stock Stats_FactionName(targetid, dest[], size = sizeof dest)
 {
 	strmid(dest, "Нет", 0, 3, size);
 
-	for (new f = 1; f < sizeof g_stats_faction; f++)
+	for(new f = 1; f < sizeof g_stats_faction; f++)
 	{
-		if (PlayerInfo[targetid][pMember] == f || PlayerInfo[targetid][pLeader] == f)
+		if(PlayerInfo[targetid][pMember] == f || PlayerInfo[targetid][pLeader] == f)
 		{
 			strmid(dest, g_stats_faction[f], 0, strlen(g_stats_faction[f]), size);
 
@@ -380,13 +396,14 @@ stock Stats_FactionName(targetid, dest[], size = sizeof dest)
 	return 0;
 }
 
+
 stock Stats_RankName(targetid, dest[], size = sizeof dest)
 {
 	strmid(dest, "Нет", 0, 3, size);
 
-	for (new i = 0; i < sizeof g_stats_ranks; i++)
+	for(new i = 0; i < sizeof g_stats_ranks; i++)
 	{
-		if (g_stats_ranks[i][srMember] == PlayerInfo[targetid][pMember] && g_stats_ranks[i][srRank] == PlayerInfo[targetid][pRank])
+		if(g_stats_ranks[i][srMember] == PlayerInfo[targetid][pMember] && g_stats_ranks[i][srRank] == PlayerInfo[targetid][pRank])
 		{
 			strmid(dest, g_stats_ranks[i][srName], 0, strlen(g_stats_ranks[i][srName]), size);
 
@@ -397,13 +414,14 @@ stock Stats_RankName(targetid, dest[], size = sizeof dest)
 	return 0;
 }
 
+
 stock Stats_JobName(targetid, dest[], size = sizeof dest)
 {
 	strmid(dest, "Безработный", 0, 11, size);
 
-	for (new i = 0; i < sizeof g_stats_jobs; i++)
+	for(new i = 0; i < sizeof g_stats_jobs; i++)
 	{
-		if (g_stats_jobs[i][sjJob] == PlayerInfo[targetid][pJob])
+		if(g_stats_jobs[i][sjJob] == PlayerInfo[targetid][pJob])
 		{
 			strmid(dest, g_stats_jobs[i][sjName], 0, strlen(g_stats_jobs[i][sjName]), size);
 
@@ -414,18 +432,19 @@ stock Stats_JobName(targetid, dest[], size = sizeof dest)
 	return 0;
 }
 
+
 stock Stats_LevelName(targetid, dest[], size = sizeof dest)
 {
 	dest[0] = EOS;
 
-	switch (PlayerInfo[targetid][pDonateRank])
+	switch(PlayerInfo[targetid][pDonateRank])
 	{
 		case 1: strmid(dest, "SILVER VIP", 0, 10, size);
 		case 2: strmid(dest, "BRONZE VIP", 0, 10, size);
 		case 3: strmid(dest, "GOLD VIP", 0, 8, size);
 	}
 
-	switch (PlayerInfo[targetid][pLevel])
+	switch(PlayerInfo[targetid][pLevel])
 	{
 		case 1: strmid(dest, "Новичёк", 0, 7, size);
 		case 2, 3: strmid(dest, "Начинающий", 0, 10, size);
@@ -433,7 +452,7 @@ stock Stats_LevelName(targetid, dest[], size = sizeof dest)
 		case 6: strmid(dest, "Постоянный игрок", 0, 16, size);
 		default:
 		{
-			if (PlayerInfo[targetid][pLevel] >= 7)
+			if(PlayerInfo[targetid][pLevel] >= 7)
 			{
 				strmid(dest, "Освоившийся", 0, 11, size);
 			}
@@ -441,28 +460,32 @@ stock Stats_LevelName(targetid, dest[], size = sizeof dest)
 	}
 }
 
+
 stock ShowStats(playerid,targetid)
 {
 	if(IsPlayerConnected(playerid)&&IsPlayerConnected(targetid))
 	{
 		new atext[32] = "Неизвестно";
+
 		if(PlayerInfo[targetid][pSex] == 1) { atext = "Мужчина"; }
+
 		else if(PlayerInfo[targetid][pSex] == 2) { atext = "Женщина"; }
 		new ttext[32];
 		new jtext[20];
 		new rangz[20];
 		new drank[20];
+
 		Stats_FactionName(targetid, ttext);
 		Stats_RankName(targetid, rangz);
 		Stats_JobName(targetid, jtext);
 		Stats_LevelName(targetid, drank);
 		static stringus[100];
 
-		
+
 		{
 			Acc_GetString(targetid, pMarriedTo, stringus); // audit mysql
 
-			if (!stringus[0])
+			if(!stringus[0])
 			{
 				strmid(stringus, "Нет", 0, 3, sizeof stringus);
 			}
@@ -482,13 +505,40 @@ stock ShowStats(playerid,targetid)
 			new narko = PlayerInfo[targetid][pDrugAddiction];
 			new chas = PlayerInfo[targetid][pPaydayHad];
 			static stringi[256];
-			
+
 			Acc_GetString(targetid, pRegDate, stringi); // audit mysql
 			static playerip[256];
+
 			GetPlayerIp(targetid, playerip, sizeof(playerip));
 			static coordsstring[1200];
 			static const msg[] = "Имя:\t\t\t\t\t%s\n\nУровень:\t\t\t\t%i\nExp:\t\t\t\t\t%i/%i\nДеньги:\t\t\t\t%i\nТелефон:\t\t\t\t%i\nWarns:\t\t\t\t\t%i\nДата регистрации:\t\t\t%s\nЗаконопослушность:\t\t\t%i\nНаркозависимость:\t\t\t%i\nСмертей в розыске:\t\t\t%i\nУровень розыска:\t\t\t%i\nНаркотики:\t\t\t\t%i\nМатериалы:\t\t\t\t%i\nЧасов в игре:\t\t\t\t%i\n\nОрганизация:\t\t\t\t%s\nРанг:\t\t\t\t\t%s\nРабота:\t\t\t\t\t%s\nСтатус:\t\t\t\t\t%s\nЖена/Муж:\t\t\t\t%s\nПол:\t\t\t\t\t%s";
-			format(coordsstring, 1000, msg, PlayerInfo[targetid][pName],level,exp,expamount,cash,pnumber,warns,stringi,zakon,narko,warrests,wanted,drugs,mats,chas,ttext,rangz,jtext,drank,stringus,atext);
+
+			format(
+				coordsstring,
+				1000,
+				msg,
+				PlayerInfo[targetid][pName],
+				level,
+				exp,
+				expamount,
+				cash,
+				pnumber,
+				warns,
+				stringi,
+				zakon,
+				narko,
+				warrests,
+				wanted,
+				drugs,
+				mats,
+				chas,
+				ttext,
+				rangz,
+				jtext,
+				drank,
+				stringus,
+				atext
+			);
 			Dialog_Open(playerid, Dialog:Dlg_InfoOnly,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Статистика персонажа",coordsstring,"Ок","");
 		}
 	}

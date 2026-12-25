@@ -9,11 +9,13 @@
 stock Log_Money(string[])
 {
 	new entry[256];
+
 	format(entry, sizeof(entry), "%s\n",string);
 	new File:hFile;
+
 	hFile = fopen("logs/logi/money.log", io_append);
 
-	if (!hFile) // no scriptfiles/logs/logi folder
+	if(!hFile) // no scriptfiles/logs/logi folder
 	{
 		return;
 	}
@@ -26,11 +28,13 @@ stock Log_Money(string[])
 stock Log_Pay(string[])
 {
 	new entry[256];
+
 	format(entry, sizeof(entry), "%s\n",string);
 	new File:hFile;
+
 	hFile = fopen("logs/logi/pay.log", io_append);
 
-	if (!hFile) // no scriptfiles/logs/logi folder
+	if(!hFile) // no scriptfiles/logs/logi folder
 	{
 		return;
 	}
@@ -39,14 +43,17 @@ stock Log_Pay(string[])
 	fclose(hFile);
 }
 
+
 stock Log_Admin(string[])
 {
 	new entry[256];
+
 	format(entry, sizeof(entry), "%s\n",string);
 	new File:hFile;
+
 	hFile = fopen("logs/logi/admin.log", io_append);
 
-	if (!hFile) // no scriptfiles/logs/logi folder
+	if(!hFile) // no scriptfiles/logs/logi folder
 	{
 		return;
 	}

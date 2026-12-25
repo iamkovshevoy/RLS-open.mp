@@ -6,7 +6,7 @@
 
 stock Live_State(playerid, studio)
 {
-	switch (studio)
+	switch(studio)
 	{
 		case 0: return TalkingLive[playerid];
 		case 1: return TalkingLivels[playerid];
@@ -16,9 +16,10 @@ stock Live_State(playerid, studio)
 	return LIVE_NONE;
 }
 
+
 stock Live_SetState(playerid, studio, value)
 {
-	switch (studio)
+	switch(studio)
 	{
 		case 0: TalkingLive[playerid] = value;
 		case 1: TalkingLivels[playerid] = value;
@@ -31,7 +32,7 @@ stock Live_SetState(playerid, studio, value)
 // Interview partner of the player in the studio, INVALID_PLAYER_ID when there is no interview.
 stock Live_Partner(playerid, studio)
 {
-	if (studio < 0 || studio > 2 || Live_State(playerid, studio) != LIVE_ONAIR)
+	if(studio < 0 || studio > 2 || Live_State(playerid, studio) != LIVE_ONAIR)
 	{
 		return INVALID_PLAYER_ID;
 	}
@@ -42,7 +43,7 @@ stock Live_Partner(playerid, studio)
 // Forget the player's studio states (reset on connect, death, hang up). Does not touch the partner.
 stock Live_Clear(playerid)
 {
-	for (new studio = 0; studio < sizeof(g_live_partner[]); studio++)
+	for(new studio = 0; studio < sizeof(g_live_partner[]); studio++)
 	{
 		Live_SetState(playerid, studio, LIVE_NONE);
 		g_live_partner[playerid][studio] = INVALID_PLAYER_ID;
@@ -54,11 +55,11 @@ stock Live_Clear(playerid)
 // End every running interview of the player and release the partners.
 stock Live_End(playerid)
 {
-	for (new studio = 0; studio < sizeof(g_live_partner[]); studio++)
+	for(new studio = 0; studio < sizeof(g_live_partner[]); studio++)
 	{
 		new partner = Live_Partner(playerid, studio);
 
-		if (partner == INVALID_PLAYER_ID)
+		if(partner == INVALID_PLAYER_ID)
 		{
 			continue;
 		}
@@ -68,7 +69,7 @@ stock Live_End(playerid)
 		SendClientMessage(playerid, 0x6495EDFF, "Прямой эфир завершён");
 		TogglePlayerControllable(playerid, true);
 
-		if (partner >= 0 && partner < MAX_PLAYERS && IsPlayerConnected(partner) && Live_Partner(partner, studio) == playerid)
+		if(partner >= 0 && partner < MAX_PLAYERS && IsPlayerConnected(partner) && Live_Partner(partner, studio) == playerid)
 		{
 			Live_SetState(partner, studio, LIVE_NONE);
 			g_live_partner[partner][studio] = INVALID_PLAYER_ID;

@@ -9,13 +9,13 @@ cmd:getip(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /getip [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	new
-		
+
 		ip[16];
 
 	GetPlayerIp(targetid, ip, sizeof ip);
@@ -24,18 +24,19 @@ cmd:getip(playerid, params[])
 	return 1;
 }
 
+
 flags:prison(CMD_ADMIN_2)
 cmd:prison(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /prison [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 
-	
+
 	SendClientMessage(targetid, COLOR_LIGHTRED, "Вы были посажены в тюрьму администратором %s", PlayerInfo[playerid][pName]);
 
 	WantedPoints[targetid] = 0;
@@ -51,18 +52,19 @@ cmd:prison(playerid, params[])
 	return 1;
 }
 
+
 flags:unprison(CMD_ADMIN_2)
 cmd:unprison(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /unprison [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 
-	
+
 	SendClientMessage(playerid, COLOR_WHITE, "Игрок вытащен из тюрьмы!");
 	SendClientMessage(targetid, COLOR_WHITE, "Администратор %s вытащил вас из тюрьмы.", PlayerInfo[playerid][pName]);
 
@@ -76,22 +78,23 @@ cmd:unprison(playerid, params[])
 	return 1;
 }
 
+
 flags:mute(CMD_ADMIN_1)
 cmd:mute(playerid, params[])
 {
 	extract params -> new player:targetid, mins = 0; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /mute [id] [минуты]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (mins < 0 || mins > 10080)
+	if(mins < 0 || mins > 10080)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Время должно быть в пределах 1-10080 минут!");
 	}
@@ -99,7 +102,7 @@ cmd:mute(playerid, params[])
 
 
 
-	if (PlayerInfo[targetid][pMuted] == 0 && mins > 0)
+	if(PlayerInfo[targetid][pMuted] == 0 && mins > 0)
 	{
 		PlayerInfo[targetid][pMuteTime] = mins * 60;
 		PlayerInfo[targetid][pMuted] = 1;
@@ -107,7 +110,7 @@ cmd:mute(playerid, params[])
 		printf("%s muted %s", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName]);
 		SendClientMessageToAll(COLOR_LIGHTRED, "%s получил бан чата от администратора %s ", PlayerInfo[targetid][pName], PlayerInfo[playerid][pName]);
 	}
-	else if (PlayerInfo[targetid][pMuted] == 1)
+	else if(PlayerInfo[targetid][pMuted] == 1)
 	{
 		PlayerInfo[targetid][pMuted] = 0;
 		PlayerInfo[targetid][pMuteTime] = 0;
@@ -122,10 +125,11 @@ cmd:mute(playerid, params[])
 	return 1;
 }
 
+
 flags:mutelist(CMD_ADMIN_1)
 cmd:mutelist(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
@@ -135,14 +139,14 @@ cmd:mutelist(playerid, params[])
 
 	foreach (new i : Player)
 	{
-		if (PlayerInfo[i][pMuted] == 1)
+		if(PlayerInfo[i][pMuted] == 1)
 		{
 			SendClientMessage(playerid, COLOR_LIGHTGREEN, "%s [ID: %i] | %i секунд", PlayerInfo[i][pName], i, PlayerInfo[i][pMuteTime]);
 			count++;
 		}
 	}
 
-	if (count == 0)
+	if(count == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Нет игроков с баном чата");
 	}
@@ -152,27 +156,28 @@ cmd:mutelist(playerid, params[])
 	return 1;
 }
 
+
 flags:kick(CMD_ADMIN_1)
 cmd:kick(playerid, params[])
 {
 	extract params -> new player:targetid, string:reason[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /kick [id] [причина]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pLevel] < 2)
+	if(PlayerInfo[playerid][pLevel] < 2)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не уполномочены использовать эту команду!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pAdmin] > 0)
+	if(PlayerInfo[targetid][pAdmin] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Администратор не может быть кикнут!");
 	}
@@ -186,27 +191,28 @@ cmd:kick(playerid, params[])
 	return 1;
 }
 
+
 flags:skick(CMD_ADMIN_3)
 cmd:skick(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /skick [id]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (PlayerInfo[playerid][pLevel] < 2)
+	if(PlayerInfo[playerid][pLevel] < 2)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не уполномочены использовать эту команду!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pAdmin] > 0)
+	if(PlayerInfo[targetid][pAdmin] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Администратор не может быть кикнут!");
 	}
@@ -217,17 +223,18 @@ cmd:skick(playerid, params[])
 	return 1;
 }
 
+
 flags:offban(CMD_ADMIN_4)
 cmd:offban(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME], string:reason[96]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /offban [Ник] [Причина]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!CMD_AccountExists(playerid, acct))
+	if(!CMD_AccountExists(playerid, acct))
 	{
 		return 1;
 	}
@@ -235,7 +242,7 @@ cmd:offban(playerid, params[])
 	Acc_SetInt(acct, "locked", 1); // audit mysql
 
 	new
-		
+
 		msg[160];
 
 	format(msg, sizeof msg, "[OFFBAN] Администратор %s забанил %s. Причина: %s ", PlayerInfo[playerid][pName], acct, reason);
@@ -244,12 +251,13 @@ cmd:offban(playerid, params[])
 	return 1;
 }
 
+
 flags:unban(CMD_ADMIN_3)
 cmd:unban(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /unban [ник]");
 
-	if (!CMD_AccountExists(playerid, acct))
+	if(!CMD_AccountExists(playerid, acct))
 	{
 		return 1;
 	}
@@ -257,7 +265,7 @@ cmd:unban(playerid, params[])
 	Acc_SetInt(acct, "locked", 0); // audit mysql
 
 	new
-		
+
 		msg[128];
 
 	format(msg, sizeof msg, "[Разбан] Администратор %s разбанил %s", PlayerInfo[playerid][pName], acct);
@@ -266,12 +274,13 @@ cmd:unban(playerid, params[])
 	return 1;
 }
 
+
 flags:offip(CMD_ADMIN_6)
 cmd:offip(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /offip [ник]");
 
-	if (!CMD_AccountExists(playerid, acct))
+	if(!CMD_AccountExists(playerid, acct))
 	{
 		return 1;
 	}
@@ -285,23 +294,24 @@ cmd:offip(playerid, params[])
 	return 1;
 }
 
+
 flags:unwarn(CMD_ADMIN_6)
 cmd:unwarn(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /unwarn [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pWarns] <= 0)
+	if(PlayerInfo[targetid][pWarns] <= 0)
 	{
 		return SendClientMessage(playerid, COLOR_RED, "Варнов нет");
 	}
 
 
-	
+
 	PlayerInfo[targetid][pWarns]--;
 	PlayerInfo[targetid][pUnwarnTime] = 0;
 	PlayerInfo[targetid][pUnwarns] = 0;
@@ -317,7 +327,7 @@ cmd:unwarn(playerid, params[])
 // Shows the stored registration/last IP of an online target to admins (audit cmd-migration).
 stock CMD_ShowBanInfo(targetid)
 {
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return;
 	}
@@ -336,22 +346,23 @@ stock CMD_ShowBanInfo(targetid)
 	Broadcast_Admin(COLOR_LIGHTRED, msg, 1);
 }
 
+
 flags:ban(CMD_ADMIN_2)
 cmd:ban(playerid, params[])
 {
 	extract params -> new player:targetid, string:reason[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /ban [id] [причина]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (PlayerInfo[targetid][pAdmin] > 0)
+	if(PlayerInfo[targetid][pAdmin] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Администратор не может быть забанен!");
 	}
@@ -369,17 +380,18 @@ cmd:ban(playerid, params[])
 	return 1;
 }
 
+
 flags:sban(CMD_ADMIN_3)
 cmd:sban(playerid, params[])
 {
 	extract params -> new player:targetid, string:reason[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /sban [id] [причина]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -388,7 +400,7 @@ cmd:sban(playerid, params[])
 
 		msg[144];
 
-	
+
 	PlayerInfo[targetid][pLocked] = 1;
 	format(msg, sizeof msg, "Sban | Админ: %s забанил игрока: %s | Причина: %s ", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName], reason);
 	Broadcast_Admin(COLOR_LIGHTRED, msg, 1);
@@ -398,29 +410,30 @@ cmd:sban(playerid, params[])
 	return 1;
 }
 
+
 flags:banip(CMD_ADMIN_3)
 cmd:banip(playerid, params[])
 {
 	extract params -> new string:ip[16]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /banip [IP адрес]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!CMD_IsValidIp(ip))
+	if(!CMD_IsValidIp(ip))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Неверный формат IP адреса!");
 	}
 
 	new
-		
+
 		msg[96];
 
 	format(msg, sizeof msg, "banip %s", ip);
 	SendRconCommand(msg);
 	SendRconCommand("reloadbans");
-	
+
 	format(msg, sizeof msg, "%s забанил IP: %s", PlayerInfo[playerid][pName], ip);
 	Broadcast_Admin(COLOR_LIGHTRED, msg, 1);
 	Log_Admin(msg);
@@ -428,24 +441,25 @@ cmd:banip(playerid, params[])
 	return 1;
 }
 
+
 flags:unbanip(CMD_ADMIN_5)
 cmd:unbanip(playerid, params[])
 {
 	extract params -> new string:ip[16]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /unbanip [IP адрес]");
 
-	if (!CMD_IsValidIp(ip))
+	if(!CMD_IsValidIp(ip))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Неверный формат IP адреса!");
 	}
 
 	new
-		
+
 		msg[96];
 
 	format(msg, sizeof msg, "unbanip %s", ip);
 	SendRconCommand(msg);
 	SendRconCommand("reloadbans");
-	
+
 	format(msg, sizeof msg, "%s разбанил IP: %s", PlayerInfo[playerid][pName], ip);
 	Broadcast_Admin(COLOR_GREEN, msg, 1);
 	Log_Admin(msg);
@@ -458,7 +472,7 @@ cmd:unbanip(playerid, params[])
 flags:warnmans(CMD_ADMIN_5)
 cmd:warnmans(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
@@ -468,14 +482,14 @@ cmd:warnmans(playerid, params[])
 
 	foreach (new i : Player)
 	{
-		if (PlayerInfo[i][pWarns] >= 1)
+		if(PlayerInfo[i][pWarns] >= 1)
 		{
 			SendClientMessage(playerid, COLOR_LIGHTGREEN, "- %s [ID: %i] | Варнов: %i ", PlayerInfo[i][pName], i, PlayerInfo[i][pWarns]);
 			count++;
 		}
 	}
 
-	if (count == 0)
+	if(count == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Нет игроков с Варнами");
 	}
@@ -485,10 +499,11 @@ cmd:warnmans(playerid, params[])
 	return 1;
 }
 
+
 flags:vipmans(CMD_ADMIN_5)
 cmd:vipmans(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
@@ -498,14 +513,14 @@ cmd:vipmans(playerid, params[])
 
 	foreach (new i : Player)
 	{
-		if (PlayerInfo[i][pDonateRank] >= 1)
+		if(PlayerInfo[i][pDonateRank] >= 1)
 		{
 			SendClientMessage(playerid, COLOR_LIGHTGREEN, "- %s [ID: %i] | %i ", PlayerInfo[i][pName], i, PlayerInfo[i][pDonateRank]);
 			count++;
 		}
 	}
 
-	if (count == 0)
+	if(count == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Нет игроков с Вип аккаунтом");
 	}
@@ -515,17 +530,18 @@ cmd:vipmans(playerid, params[])
 	return 1;
 }
 
+
 flags:offallip(CMD_ADMIN_5)
 cmd:offallip(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	foreach (new i : Player)
 	{
-		if (PlayerInfo[i][pIpCheck] == 1)
+		if(PlayerInfo[i][pIpCheck] == 1)
 		{
 			PlayerInfo[i][pIpCheck] = 0;
 			SendClientMessage(playerid, COLOR_WHITE, "Выполнено");
@@ -537,12 +553,13 @@ cmd:offallip(playerid, params[])
 	return 1;
 }
 
+
 flags:pgetip(CMD_ADMIN_4)
 cmd:pgetip(playerid, params[])
 {
 	extract params -> new string:ip[16]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /pgetip [ip]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
@@ -556,7 +573,7 @@ cmd:pgetip(playerid, params[])
 	{
 		GetPlayerIp(i, playerip, sizeof playerip);
 
-		if (!strcmp(playerip, ip))
+		if(!strcmp(playerip, ip))
 		{
 			SendClientMessage(playerid, COLOR_WHITE, "[%i] %s | IP %s", i, PlayerInfo[i][pName], playerip);
 		}
@@ -565,17 +582,18 @@ cmd:pgetip(playerid, params[])
 	return 1;
 }
 
+
 flags:agetip(CMD_ADMIN_4)
 cmd:agetip(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /agetip [Ник]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!CMD_IsValidNick(acct))
+	if(!CMD_IsValidNick(acct))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Недопустимое имя аккаунта!");
 	}
@@ -585,17 +603,18 @@ cmd:agetip(playerid, params[])
 	return 1;
 }
 
+
 flags:agetipreg(CMD_ADMIN_4)
 cmd:agetipreg(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /agetipreg [Ник]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (!CMD_IsValidNick(acct))
+	if(!CMD_IsValidNick(acct))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Недопустимое имя аккаунта!");
 	}
@@ -605,17 +624,18 @@ cmd:agetipreg(playerid, params[])
 	return 1;
 }
 
+
 flags:warn(CMD_ADMIN_2)
 cmd:warn(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	extract params -> new player:targetid, string:reason[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /warn [id] [причина]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -624,21 +644,27 @@ cmd:warn(playerid, params[])
 
 		text[160];
 
-	
+
 	PlayerInfo[targetid][pWarns] += 1;
 	PlayerInfo[targetid][pRespect] -= 10;
 	PlayerInfo[targetid][pMember] = 0;
 	PlayerInfo[targetid][pLeader] = 0;
 	PlayerInfo[targetid][pJob] = 0;
 
-	if (PlayerInfo[targetid][pWarns] >= 3)
+	if(PlayerInfo[targetid][pWarns] >= 3)
 	{
 		new ip[16];
 
 		GetPlayerIp(targetid, ip, sizeof ip);
 		PlayerInfo[targetid][pRespect] -= 20;
 		PlayerInfo[targetid][pLocked] = 1;
-		SendClientMessageToAll(COLOR_LIGHTRED, "Администратор %s забанил %s [3 предупреждения]. Причина: %s ", PlayerInfo[playerid][pName], PlayerInfo[targetid][pName], reason);
+		SendClientMessageToAll(
+			COLOR_LIGHTRED,
+			"Администратор %s забанил %s [3 предупреждения]. Причина: %s ",
+			PlayerInfo[playerid][pName],
+			PlayerInfo[targetid][pName],
+			reason
+		);
 		format(text, sizeof text, "- Ник: [%s] IP: [%s]", PlayerInfo[targetid][pName], ip);
 		Broadcast_Admin(COLOR_LIGHTRED, text, 1);
 		DelayKick(targetid);
@@ -654,29 +680,30 @@ cmd:warn(playerid, params[])
 	return 1;
 }
 
+
 flags:jail(CMD_ADMIN_2)
 cmd:jail(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	extract params -> new player:targetid, minutes; else return SendClientMessage(playerid, COLOR_WHITE, "(( Введите: /jail [id] [минуты], /jail id 0 - вытащить из тюрьмы ))");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (minutes < 0 || minutes > 1000)
+	if(minutes < 0 || minutes > 1000)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Время: от 0 до 1000 минут");
 	}
 
 
 
-	if (minutes == 0)
+	if(minutes == 0)
 	{
 		PlayerInfo[targetid][pJailed] = 0;
 		PlayerInfo[targetid][pJailTime] = 0;

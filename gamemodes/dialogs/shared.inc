@@ -11,12 +11,12 @@ stock Dialog_Sanitize(inputtext[])
 {
 	new pos;
 
-	while ((pos = strfind(inputtext, "%s", true)) != -1)
+	while((pos = strfind(inputtext, "%s", true)) != -1)
 	{
 		strdel(inputtext, pos, pos + 2);
 	}
 
-	while ((pos = strfind(inputtext, "%", true)) != -1)
+	while((pos = strfind(inputtext, "%", true)) != -1)
 	{
 		strdel(inputtext, pos, pos + 2);
 	}
@@ -25,7 +25,7 @@ stock Dialog_Sanitize(inputtext[])
 // Parses a player id typed into a dialog; accepts only a connected player other than the caller (and, when range > 0, one standing nearby)
 stock Dialog_ReadTarget(playerid, const inputtext[], &targetid, Float:range = 0.0)
 {
-	if (!strlen(inputtext) || (inputtext[0] != '-' && !('0' <= inputtext[0] <= '9')))
+	if(!strlen(inputtext) || (inputtext[0] != '-' && !('0' <= inputtext[0] <= '9')))
 	{
 		SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Введите ID игрока!");
 
@@ -34,14 +34,14 @@ stock Dialog_ReadTarget(playerid, const inputtext[], &targetid, Float:range = 0.
 
 	targetid = strval(inputtext);
 
-	if (targetid < 0 || targetid >= MAX_PLAYERS || !IsPlayerConnected(targetid))
+	if(targetid < 0 || targetid >= MAX_PLAYERS || !IsPlayerConnected(targetid))
 	{
 		SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Человек не найден!");
 
 		return 0;
 	}
 
-	if (range > 0.0 && !ProxDetectorS(range, playerid, targetid))
+	if(range > 0.0 && !ProxDetectorS(range, playerid, targetid))
 	{
 		SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Не рядом с вами!");
 
@@ -54,7 +54,7 @@ stock Dialog_ReadTarget(playerid, const inputtext[], &targetid, Float:range = 0.
 // Parses a house id typed into a dialog; accepts only a valid index of HouseInfo
 stock Dialog_ReadHouse(playerid, const inputtext[], &houseid)
 {
-	if (!strlen(inputtext) || !('0' <= inputtext[0] <= '9'))
+	if(!strlen(inputtext) || !('0' <= inputtext[0] <= '9'))
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Введите номер дома");
 
@@ -63,7 +63,7 @@ stock Dialog_ReadHouse(playerid, const inputtext[], &houseid)
 
 	houseid = strval(inputtext);
 
-	if (houseid < 0 || houseid >= sizeof(HouseInfo))
+	if(houseid < 0 || houseid >= sizeof(HouseInfo))
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Такого дома не существует");
 
@@ -107,7 +107,7 @@ stock House_ApplyInterior(playerid, const inputtext[], index)
 {
 	new house;
 
-	if (index < 0 || index >= sizeof(g_house_interior_id) || !Dialog_ReadHouse(playerid, inputtext, house))
+	if(index < 0 || index >= sizeof(g_house_interior_id) || !Dialog_ReadHouse(playerid, inputtext, house))
 	{
 		return 0;
 	}
@@ -121,26 +121,27 @@ stock House_ApplyInterior(playerid, const inputtext[], index)
 	return 1;
 }
 
+
 stock House_OrderStyle(playerid, const inputtext[], index)
 {
 	new house;
 
-	if (index < 0 || index >= sizeof(g_house_styles) || !Dialog_ReadHouse(playerid, inputtext, house))
+	if(index < 0 || index >= sizeof(g_house_styles) || !Dialog_ReadHouse(playerid, inputtext, house))
 	{
 		return 0;
 	}
 
-	if (house != PlayerInfo[playerid][pHouseKey] || HouseInfo[house][hOwned] != 1)
+	if(house != PlayerInfo[playerid][pHouseKey] || HouseInfo[house][hOwned] != 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы ввели не свой номер дома");
 	}
 
-	if (HouseInfo[house][hValue] < g_house_styles[index][0])
+	if(HouseInfo[house][hValue] < g_house_styles[index][0])
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "К сожалению, этот интерьер не подходит для вашего дома...");
 	}
 
-	if (PlayerInfo[playerid][pCash] < g_house_styles[index][1])
+	if(PlayerInfo[playerid][pCash] < g_house_styles[index][1])
 	{
 		new msg[48];
 
@@ -205,25 +206,26 @@ new const g_bumper_orders[][3] =
 stock Tune_ShowInstallMenu(playerid)
 {
 	new listitems[] = "{D1DBD0}[1] Установка колёс\n{FEBC41}[2] Установка спойлера\n{D1DBD0}[3] Установка бампера\n[4] Цветовые работы\n[5] Покраска\n[6] Ремонт двигателя [500 000 вирт]\n[7] INFO\n[8] Закись азота\n[9] Гидравлика [200 000]";
+
 	return Dialog_Open(playerid, Dialog:Dlg_TuneInstall, DIALOG_STYLE:DIALOG_STYLE_LIST, "Установка тюнинга", listitems, "Выбрать", "Отмена");
 }
 
 // Handles one bumper list: rows [first, first + count) of g_bumper_orders, picked by listitem
 stock Tune_OrderBumper(playerid, listitem, first, count)
 {
-	if (listitem < 0 || listitem >= count || first < 0 || first + count > sizeof(g_bumper_orders))
+	if(listitem < 0 || listitem >= count || first < 0 || first + count > sizeof(g_bumper_orders))
 	{
 		return 0;
 	}
 
 	new row = first + listitem;
 
-	if (PlayerInfo[playerid][pCash] < g_bumper_orders[row][0])
+	if(PlayerInfo[playerid][pCash] < g_bumper_orders[row][0])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не достаточно денег!");
 	}
 
-	if (g_bumper_orders[row][1] == 1)
+	if(g_bumper_orders[row][1] == 1)
 	{
 		carBumper1[playerid] = g_bumper_orders[row][2];
 	}

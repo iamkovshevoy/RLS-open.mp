@@ -21,7 +21,7 @@ forward NameCheck_Done(playerid, session, targetid, targetsession, action, name[
 
 stock bool:NameCheck_Begin(playerid, targetid, const name[], action)
 {
-	if (g_name_check_busy[playerid])
+	if(g_name_check_busy[playerid])
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Предыдущая проверка имени ещё выполняется.");
 
@@ -33,25 +33,37 @@ stock bool:NameCheck_Begin(playerid, targetid, const name[], action)
 	new query[160];
 
 	mysql_format(g_sql, query, sizeof query, "SELECT `id` FROM `"ACC_TABLE"` WHERE `name` = '%e' LIMIT 1", name);
-	mysql_tquery(g_sql, query, "NameCheck_Done", "iiiiis", playerid, g_auth_session[playerid], targetid, (targetid == INVALID_PLAYER_ID) ? 0 : g_auth_session[targetid], action, name);
+
+	mysql_tquery(
+		g_sql,
+		query,
+		"NameCheck_Done",
+		"iiiiis",
+		playerid,
+		g_auth_session[playerid],
+		targetid,
+		(targetid == INVALID_PLAYER_ID) ? 0 : g_auth_session[targetid],
+		action,
+		name
+	);
 
 	return true;
 }
 
+
 public NameCheck_Done(playerid, session, targetid, targetsession, action, name[])
 {
-	if (!Auth_SessionOk(playerid, session))
+	if(!Auth_SessionOk(playerid, session))
 	{
 		return 1;
 	}
 
 	g_name_check_busy[playerid] = false;
-
 	new bool:exists = (cache_num_rows() > 0);
 
-	if (action == NAMECHK_UNBAN)
+	if(action == NAMECHK_UNBAN)
 	{
-		if (!exists)
+		if(!exists)
 		{
 			return Dialog_Open(playerid, Dialog:Dlg_UnbanRequest, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Подача заявки на снятие бана", "Введите имя_фамилия аккаунта ( латиницей), с которого Вы хотите снять бан", "Ок", "Отмена");
 		}
@@ -67,9 +79,9 @@ public NameCheck_Done(playerid, session, targetid, targetsession, action, name[]
 		return 1;
 	}
 
-	if (action == NAMECHK_NICKREQ)
+	if(action == NAMECHK_NICKREQ)
 	{
-		if (exists)
+		if(exists)
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Ник занят!");
 
@@ -88,19 +100,19 @@ public NameCheck_Done(playerid, session, targetid, targetsession, action, name[]
 		return 1;
 	}
 
-	if (action == NAMECHK_DELETE)
+	if(action == NAMECHK_DELETE)
 	{
-		if (!exists)
+		if(!exists)
 		{
 			return SendClientMessage(playerid, COLOR_RED, "Такого аккаунта не существует!");
 		}
 
 		foreach (new i : Player)
 		{
-			
 
 
-			if (!strcmp(PlayerInfo[i][pName], name, true))
+
+			if(!strcmp(PlayerInfo[i][pName], name, true))
 			{
 				return SendClientMessage(playerid, COLOR_RED, "Игрок онлайн, удалить аккаунт нельзя!");
 			}
@@ -118,19 +130,19 @@ public NameCheck_Done(playerid, session, targetid, targetsession, action, name[]
 		return 1;
 	}
 
-	if (exists)
+	if(exists)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Ник занят!");
 	}
 
-	if (!Auth_SessionOk(targetid, targetsession) || g_acc_id[targetid] <= 0)
+	if(!Auth_SessionOk(targetid, targetsession) || g_acc_id[targetid] <= 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок вышел или аккаунт не загружен!");
 	}
 
-	if (action == NAMECHK_RENAME)
+	if(action == NAMECHK_RENAME)
 	{
-		
+
 
 		OnPlayerUpdateRL(targetid);
 		Acc_Rename(g_acc_id[targetid], name); // audit mysql: the account row is renamed, no copy is left under the old nick
@@ -140,7 +152,7 @@ public NameCheck_Done(playerid, session, targetid, targetsession, action, name[]
 		return 1;
 	}
 
-	if (strcmp(WantNickChange[targetid], name, true))
+	if(strcmp(WantNickChange[targetid], name, true))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок успел передумать, повторите команду.");
 	}
@@ -154,22 +166,23 @@ public NameCheck_Done(playerid, session, targetid, targetsession, action, name[]
 	return 1;
 }
 
+
 flags:rename(CMD_ADMIN_5)
 cmd:rename(playerid, params[])
 {
 	extract params -> new player:targetid, string:newname[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GRAD2, "Использование: /rename [id] [Новое_имя]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (!CMD_IsValidNick(newname))
+	if(!CMD_IsValidNick(newname))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Недопустимое имя!");
 	}
 
-	if (g_acc_id[targetid] <= 0)
+	if(g_acc_id[targetid] <= 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У игрока нет загруженного аккаунта!");
 	}
@@ -186,12 +199,12 @@ cmd:getleader(playerid, params[])
 {
 	extract params -> new num; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /getleader [номер фракции]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (num < 1 || num > sizeof(g_leader_labels))
+	if(num < 1 || num > sizeof(g_leader_labels))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Ошибка");
 	}
@@ -200,14 +213,16 @@ cmd:getleader(playerid, params[])
 
 	// audit mysql: leaders are read from the accounts table (the old logs/logi/leaders.ini file is gone)
 	mysql_format(g_sql, query, sizeof query, "SELECT `name` FROM `"ACC_TABLE"` WHERE `leader` = %i ORDER BY `id` LIMIT 5", num);
+
 	mysql_tquery(g_sql, query, "CMD_OnGetLeader", "iii", playerid, g_auth_session[playerid], num);
 
 	return 1;
 }
 
+
 public CMD_OnGetLeader(playerid, session, num)
 {
-	if (!Auth_SessionOk(playerid, session) || num < 1 || num > sizeof(g_leader_labels))
+	if(!Auth_SessionOk(playerid, session) || num < 1 || num > sizeof(g_leader_labels))
 	{
 		return 0;
 	}
@@ -216,14 +231,14 @@ public CMD_OnGetLeader(playerid, session, num)
 		rows = cache_num_rows(),
 		value[MAX_PLAYER_NAME];
 
-	if (rows < 1)
+	if(rows < 1)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "%s  -  нет лидера", g_leader_labels[num - 1]);
 
 		return 1;
 	}
 
-	for (new i = 0; i < rows; i++)
+	for(new i = 0; i < rows; i++)
 	{
 		cache_get_value_name(i, "name", value, sizeof value);
 		SendClientMessage(playerid, COLOR_WHITE, "%s  -  %s", g_leader_labels[num - 1], value);
@@ -232,17 +247,18 @@ public CMD_OnGetLeader(playerid, session, num)
 	return 1;
 }
 
+
 flags:setname(CMD_ADMIN_3)
 cmd:setname(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /setname [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нет такого игрока!");
 	}
 
-	if (strlen(WantNickChange[targetid]) < 3 || !CMD_IsValidNick(WantNickChange[targetid]))
+	if(strlen(WantNickChange[targetid]) < 3 || !CMD_IsValidNick(WantNickChange[targetid]))
 	{
 		return SendClientMessage(playerid, -1, "Этот игрок не хочет менять ник");
 	}
@@ -252,22 +268,23 @@ cmd:setname(playerid, params[])
 	return 1;
 }
 
+
 flags:del(CMD_ADMIN_5)
 cmd:del(playerid, params[])
 {
 	extract params -> new string:account[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GREY, "Введите: /del [name_akkaunt]");
 
-	if (!CMD_IsValidNick(account))
+	if(!CMD_IsValidNick(account))
 	{
 		return SendClientMessage(playerid, COLOR_RED, "Недопустимое имя аккаунта!");
 	}
 
-	
+
 
 	foreach (new i : Player)
 	{
 
-		if (!strcmp(PlayerInfo[i][pName], account, true))
+		if(!strcmp(PlayerInfo[i][pName], account, true))
 		{
 			return SendClientMessage(playerid, COLOR_RED, "Игрок онлайн, удалить аккаунт нельзя!");
 		}
@@ -278,22 +295,23 @@ cmd:del(playerid, params[])
 	return 1;
 }
 
+
 flags:offmoney(CMD_ADMIN_6)
 cmd:offmoney(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME], amount; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /offmoney [Ник] [money]");
 
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
-	if (amount < 1)
+	if(amount < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Сумма должна быть больше нуля!");
 	}
 
-	if (!CMD_AccountExists(playerid, acct))
+	if(!CMD_AccountExists(playerid, acct))
 	{
 		return 1;
 	}
@@ -308,12 +326,13 @@ cmd:offmoney(playerid, params[])
 	return 1;
 }
 
+
 flags:offleader(CMD_ADMIN_5)
 cmd:offleader(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /offleader [ник]");
 
-	if (!CMD_AccountExists(playerid, acct))
+	if(!CMD_AccountExists(playerid, acct))
 	{
 		return 1;
 	}
@@ -324,7 +343,7 @@ cmd:offleader(playerid, params[])
 	Acc_SetInt(acct, "text", 4); // audit mysql
 
 	new
-		
+
 		msg[128];
 
 	format(msg, sizeof msg, "[offleader] Администратор %s снял лидерку с %s", PlayerInfo[playerid][pName], acct);
@@ -333,12 +352,13 @@ cmd:offleader(playerid, params[])
 	return 1;
 }
 
+
 flags:offadmin(CMD_ADMIN_6)
 cmd:offadmin(playerid, params[])
 {
 	extract params -> new string:acct[MAX_PLAYER_NAME]; else return SendClientMessage(playerid, COLOR_GRAD1, "Введите: /offadmin [ник]");
 
-	if (!CMD_AccountExists(playerid, acct))
+	if(!CMD_AccountExists(playerid, acct))
 	{
 		return 1;
 	}
@@ -353,17 +373,18 @@ cmd:offadmin(playerid, params[])
 	return 1;
 }
 
+
 flags:makeadmin(8 | CMD_RCON_OK)
 cmd:makeadmin(playerid, params[])
 {
 	extract params -> new player:targetid, level; else return SendClientMessage(playerid, COLOR_GRAD2, " Используйте: /makeadmin [ID/часть ника] [Lvl (0-8)]");
 
-	if (level < 0 || level > 8)
+	if(level < 0 || level > 8)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Lvl Админки может быть от 0 до 8");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -379,27 +400,28 @@ cmd:makeadmin(playerid, params[])
 	return 1;
 }
 
+
 flags:makeleader(CMD_ADMIN_4)
 cmd:makeleader(playerid, params[])
 {
-	if (!AdminPanelAccess(playerid))
+	if(!AdminPanelAccess(playerid))
 	{
 		return 1;
 	}
 
 	extract params -> new player:targetid, faction; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /makeleader [id] [Number(1 - 24)]");
 
-	if (faction < 1 || faction >= sizeof g_leader_start)
+	if(faction < 1 || faction >= sizeof g_leader_start)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя меньше 1 или больше 24!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return 1;
 	}
 
-	if (PlayerInfo[targetid][pWarns] >= 1)
+	if(PlayerInfo[targetid][pWarns] >= 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У игрока Warn.");
 	}
@@ -408,18 +430,18 @@ cmd:makeleader(playerid, params[])
 
 		text[160];
 
-	
+
 	PlayerInfo[targetid][pLeader] = faction;
 	PlayerInfo[targetid][pMember] = faction;
 	PlayerInfo[targetid][pJob] = 0;
 	PlayerInfo[targetid][pRank] = g_leader_start[faction][0];
 	InviteSkin[targetid] = g_leader_start[faction][1];
 
-	if (faction == 3)
+	if(faction == 3)
 	{
 		PlayerInfo[targetid][pMilitaryId] = 1;
 	}
-	else if (faction == 19)
+	else if(faction == 19)
 	{
 		PlayerInfo[targetid][pMilitaryId] = 2;
 	}
@@ -445,17 +467,18 @@ cmd:makeleader(playerid, params[])
 	return 1;
 }
 
+
 flags:agiverank(CMD_ADMIN_6)
 cmd:agiverank(playerid, params[])
 {
 	extract params -> new player:targetid, rank; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /agiverank [id игрока] [уровень (0 - 23)]");
 
-	if (rank < 0 || rank > 23)
+	if(rank < 0 || rank > 23)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Не мене 0 и не более 23!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
@@ -464,7 +487,7 @@ cmd:agiverank(playerid, params[])
 
 		text[96];
 
-	
+
 	PlayerInfo[targetid][pRank] = rank;
 	SendClientMessage(targetid, 0x6495EDFF, "Вы были повышены в ранге администратором %s", PlayerInfo[playerid][pName]);
 	SendClientMessage(playerid, 0x6495EDFF, "Вы повысили %s до %i ранга.", PlayerInfo[targetid][pName], rank);

@@ -16,12 +16,12 @@ forward DelayKick_Do(playerid, epoch);
 
 stock DelayKick(playerid)
 {
-	if (playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
+	if(playerid < 0 || playerid >= MAX_PLAYERS || !IsPlayerConnected(playerid))
 	{
 		return 0;
 	}
 
-	if (!g_kick_pending[playerid])
+	if(!g_kick_pending[playerid])
 	{
 		g_kick_pending[playerid] = true;
 		SetTimerEx("DelayKick_Do", KICK_DELAY_MS, false, "ii", playerid, g_kick_epoch[playerid]);
@@ -30,9 +30,10 @@ stock DelayKick(playerid)
 	return 1;
 }
 
+
 public DelayKick_Do(playerid, epoch)
 {
-	if (IsPlayerConnected(playerid) && g_kick_epoch[playerid] == epoch)
+	if(IsPlayerConnected(playerid) && g_kick_epoch[playerid] == epoch)
 	{
 		Kick(playerid);
 	}
@@ -47,7 +48,6 @@ stock GetWeaponSlotData(playerid, slot, &weapon, &ammo)
 {
 	new WEAPON:id;
 	new bool:result = GetPlayerWeaponData(playerid, WEAPON_SLOT:slot, id, ammo);
-
 	weapon = _:id;
 
 	return result;

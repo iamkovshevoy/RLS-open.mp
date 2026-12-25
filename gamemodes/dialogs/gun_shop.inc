@@ -7,39 +7,38 @@
 DialogResponse:Dlg_GunBuyConfirm(playerid, response, listitem, inputtext[])
 {
 	new seller = gunOfferSeller[playerid];
-
 	gunOfferSeller[playerid] = INVALID_PLAYER_ID;
 
-	if (!response)
+	if(!response)
 	{
 		return 1;
 	}
 
-	if (seller == INVALID_PLAYER_ID || !Auth_SessionOk(seller, gunOfferSession[playerid]))
+	if(seller == INVALID_PLAYER_ID || !Auth_SessionOk(seller, gunOfferSession[playerid]))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Предложение устарело");
 	}
 
 	new price = gunOfferPrice[playerid], ammo = gunOfferAmmo[playerid];
 
-	if (PlayerInfo[playerid][pCash] < price)
+	if(PlayerInfo[playerid][pCash] < price)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У вас недостаточно денег");
 	}
 
-	if (!ProxDetectorS(5.0, seller, playerid))
+	if(!ProxDetectorS(5.0, seller, playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Продавец отошёл от вас");
 	}
 
-	if (PlayerInfo[seller][pMats] < 2 * ammo)
+	if(PlayerInfo[seller][pMats] < 2 * ammo)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У продавца не хватает материалов");
 	}
 
 	new   msg[128];
 
-	
+
 
 	SendClientMessage(seller, 0x6495EDFF, "Вы продали оружие - %s", PlayerInfo[playerid][pName]);
 	SendClientMessage(playerid, 0x6495EDFF, "Вы купили оружие у - %s", PlayerInfo[seller][pName]);
@@ -55,6 +54,7 @@ DialogResponse:Dlg_GunBuyConfirm(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GunShopMain(playerid, response, listitem, inputtext[])
 {
 	if(response)
@@ -64,18 +64,23 @@ DialogResponse:Dlg_GunShopMain(playerid, response, listitem, inputtext[])
 			case 0:
 			{
 				new listitems[] = "M4\nAK-47\nMP5";
+
 				Dialog_Open(playerid, Dialog:Dlg_GunShopMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", listitems, "Выбрать", "<< Назад");
 				return 1;
 			}
+
 			case 1:
 			{
 				new listitems[] = "Deagle";
+
 				Dialog_Open(playerid, Dialog:Dlg_GunShopSmg, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", listitems, "Выбрать", "<< Назад");
 				return 1;
 			}
+
 			case 2:
 			{
 				new listitems[] = "Shotgun";
+
 				Dialog_Open(playerid, Dialog:Dlg_GunShopRifles, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", listitems, "Выбрать", "<< Назад");
 				return 1;
 			}
@@ -121,7 +126,7 @@ static const g_gun_shop[][E_GUN_SHOP] =
 
 static GunShop_Back(playerid, group)
 {
-	switch (group)
+	switch(group)
 	{
 		case GUN_GROUP_AUTO: Dialog_Open(playerid, Dialog:Dlg_GunShopMenu, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", "M4\nAK-47\nMP5", "Выбрать", "<< Назад");
 		case GUN_GROUP_PISTOLS: Dialog_Open(playerid, Dialog:Dlg_GunShopSmg, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", "Deagle", "Выбрать", "<< Назад");
@@ -138,7 +143,7 @@ static GunShop_Open(playerid, gun_kind)
 		dialog[MAX_FUNCTION_NAME],
 		list[96];
 
-	switch (gun_kind)
+	switch(gun_kind)
 	{
 		case 0: dialog = "Dlg_GunShopM4";
 		case 1: dialog = "Dlg_GunShopAk47";
@@ -159,12 +164,12 @@ static GunShop_Buy(playerid, response, listitem, gun_kind)
 {
 	useguns[playerid] = 0;
 
-	if (!response)
+	if(!response)
 	{
 		return GunShop_Back(playerid, g_gun_shop[gun_kind][gsGroup]);
 	}
 
-	if (listitem < 0 || listitem >= sizeof g_gun_ammo)
+	if(listitem < 0 || listitem >= sizeof g_gun_ammo)
 	{
 		return 1;
 	}
@@ -173,7 +178,7 @@ static GunShop_Buy(playerid, response, listitem, gun_kind)
 		money = g_gun_shop[gun_kind][gsPrice][listitem],
 		gunname[32];
 
-	if (PlayerInfo[playerid][pCash] < money)
+	if(PlayerInfo[playerid][pCash] < money)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас не хватает денег!");
 	}
@@ -190,16 +195,25 @@ static GunShop_Buy(playerid, response, listitem, gun_kind)
 	return GunShop_Open(playerid, gun_kind);
 }
 
+
 DialogResponse:Dlg_GunShopMenu(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GunShopMain, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", "- Автоматы\n- Пистолеты\n- Винтовки и дробовики", "Выбрать", "Закрыть");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GunShopMain,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"Магазин оружия",
+			"- Автоматы\n- Пистолеты\n- Винтовки и дробовики",
+			"Выбрать",
+			"Закрыть"
+		);
 
 		return 1;
 	}
 
-	if (listitem >= 0 && listitem <= 2)
+	if(listitem >= 0 && listitem <= 2)
 	{
 		GunShop_Open(playerid, listitem);
 	}
@@ -207,16 +221,25 @@ DialogResponse:Dlg_GunShopMenu(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GunShopSmg(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GunShopMain, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", "- Автоматы\n- Пистолеты\n- Винтовки и дробовики", "Выбрать", "Закрыть");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GunShopMain,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"Магазин оружия",
+			"- Автоматы\n- Пистолеты\n- Винтовки и дробовики",
+			"Выбрать",
+			"Закрыть"
+		);
 
 		return 1;
 	}
 
-	if (listitem == 0)
+	if(listitem == 0)
 	{
 		GunShop_Open(playerid, 4);
 	}
@@ -224,16 +247,25 @@ DialogResponse:Dlg_GunShopSmg(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GunShopRifles(playerid, response, listitem, inputtext[])
 {
-	if (!response)
+	if(!response)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_GunShopMain, DIALOG_STYLE:DIALOG_STYLE_LIST, "Магазин оружия", "- Автоматы\n- Пистолеты\n- Винтовки и дробовики", "Выбрать", "Закрыть");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_GunShopMain,
+			DIALOG_STYLE:DIALOG_STYLE_LIST,
+			"Магазин оружия",
+			"- Автоматы\n- Пистолеты\n- Винтовки и дробовики",
+			"Выбрать",
+			"Закрыть"
+		);
 
 		return 1;
 	}
 
-	if (listitem == 0)
+	if(listitem == 0)
 	{
 		GunShop_Open(playerid, 5);
 	}
@@ -241,30 +273,36 @@ DialogResponse:Dlg_GunShopRifles(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_GunShopM4(playerid, response, listitem, inputtext[])
 {
 	return GunShop_Buy(playerid, response, listitem, 0);
 }
+
 
 DialogResponse:Dlg_GunShopAk47(playerid, response, listitem, inputtext[])
 {
 	return GunShop_Buy(playerid, response, listitem, 1);
 }
 
+
 DialogResponse:Dlg_GunShopMp5(playerid, response, listitem, inputtext[])
 {
 	return GunShop_Buy(playerid, response, listitem, 2);
 }
+
 
 DialogResponse:Dlg_GunShopPistols(playerid, response, listitem, inputtext[])
 {
 	return GunShop_Buy(playerid, response, listitem, 3);
 }
 
+
 DialogResponse:Dlg_GunShopDeagle(playerid, response, listitem, inputtext[])
 {
 	return GunShop_Buy(playerid, response, listitem, 4);
 }
+
 
 DialogResponse:Dlg_GunShopShotgun(playerid, response, listitem, inputtext[])
 {

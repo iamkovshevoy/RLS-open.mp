@@ -10,6 +10,7 @@ DialogResponse:Dlg_CarShopD(playerid, response, listitem, inputtext[])
 	{
 		PlayerKarting[playerid] =0;
 		new kaka = GetPlayerVehicleID(playerid);
+
 		DestroyVehicle(kaka);
 		SetPlayerPos(playerid,561.7980,-1287.7772,17.2482);
 		SetCameraBehindPlayer(playerid);
@@ -24,11 +25,13 @@ DialogResponse:Dlg_CarShopD(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_CarShopE(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		new kaka = GetPlayerVehicleID(playerid);
+
 		DestroyVehicle(kaka);
 		SetPlayerPos(playerid,-1955.7234,297.8658,35.4688);
 		SetCameraBehindPlayer(playerid);
@@ -43,11 +46,13 @@ DialogResponse:Dlg_CarShopE(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_CarShopF(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		new kaka = GetPlayerVehicleID(playerid);
+
 		DestroyVehicle(kaka);
 		SetPlayerPos(playerid,-1641.4141,1203.1854,7.2452);
 		SetCameraBehindPlayer(playerid);
@@ -159,14 +164,14 @@ static const g_carshop[][E_CARSHOP] =
 // A model that is not in the table is refused.
 static CarShop_Charge(playerid, showroom, model)
 {
-	for (new i = 0; i < sizeof g_carshop; i++)
+	for(new i = 0; i < sizeof g_carshop; i++)
 	{
-		if (g_carshop[i][csShop] != showroom || g_carshop[i][csModel] != model)
+		if(g_carshop[i][csShop] != showroom || g_carshop[i][csModel] != model)
 		{
 			continue;
 		}
 
-		if (PlayerInfo[playerid][pCash] < g_carshop[i][csPrice])
+		if(PlayerInfo[playerid][pCash] < g_carshop[i][csPrice])
 		{
 			SendClientMessage(playerid, COLOR_WHITE, "У вас недостаточно денег!");
 
@@ -184,15 +189,18 @@ static CarShop_Charge(playerid, showroom, model)
 	return false;
 }
 
+
 DialogResponse:Dlg_CarShopA(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		new house = PlayerInfo[playerid][pHouseKey];
-		if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+		if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 		new kaka = GetPlayerVehicleID(playerid);
 		new caren = GetVehicleModel(kaka);
-		if (!CarShop_Charge(playerid, 0, caren))
+
+		if(!CarShop_Charge(playerid, 0, caren))
 		{
 			return 1;
 		}
@@ -211,6 +219,7 @@ DialogResponse:Dlg_CarShopA(playerid, response, listitem, inputtext[])
 	else
 	{
 		new kaka = GetPlayerVehicleID(playerid);
+
 		DestroyVehicle(kaka);
 		SetPlayerPos(playerid,561.7980,-1287.7772,17.2482);
 		SetCameraBehindPlayer(playerid);
@@ -223,15 +232,18 @@ DialogResponse:Dlg_CarShopA(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_CarShopB(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		new house = PlayerInfo[playerid][pHouseKey];
-		if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+		if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 		new kaka = GetPlayerVehicleID(playerid);
 		new caren = GetVehicleModel(kaka);
-		if (!CarShop_Charge(playerid, 1, caren))
+
+		if(!CarShop_Charge(playerid, 1, caren))
 		{
 			return 1;
 		}
@@ -249,6 +261,7 @@ DialogResponse:Dlg_CarShopB(playerid, response, listitem, inputtext[])
 	else
 	{
 		new kaka = GetPlayerVehicleID(playerid);
+
 		DestroyVehicle(kaka);
 		SetPlayerPos(playerid,-1955.7234,297.8658,35.4688);
 		SetCameraBehindPlayer(playerid);
@@ -267,10 +280,12 @@ DialogResponse:Dlg_CarShopC(playerid, response, listitem, inputtext[])
 	if(response)
 	{
 		new house = PlayerInfo[playerid][pHouseKey];
-		if (house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
+
+		if(house < 0 || house >= sizeof(HouseInfo)) return SendClientMessage(playerid, COLOR_GREY, "У вас нет дома");
 		new kaka = GetPlayerVehicleID(playerid);
 		new caren = GetVehicleModel(kaka);
-		if (!CarShop_Charge(playerid, 2, caren))
+
+		if(!CarShop_Charge(playerid, 2, caren))
 		{
 			return 1;
 		}
@@ -289,6 +304,7 @@ DialogResponse:Dlg_CarShopC(playerid, response, listitem, inputtext[])
 	else
 	{
 		new kaka = GetPlayerVehicleID(playerid);
+
 		DestroyVehicle(kaka);
 		SetPlayerPos(playerid,-1641.4141,1203.1854,7.2452);
 		SetCameraBehindPlayer(playerid);
@@ -301,12 +317,14 @@ DialogResponse:Dlg_CarShopC(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_CarSaleC(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		world2[playerid] = random(123);
 		new mashina;
+
 		mashina = CreateVehicle(541,-1655.9785,1209.4010,20.9879,227.2012,1,1, 120);
 		PutPlayerInVehicle(playerid, mashina, 0);
 		TogglePlayerControllable(playerid, false);
@@ -324,12 +342,14 @@ DialogResponse:Dlg_CarSaleC(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_CarSaleB(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		world1[playerid] = random(123);
 		new mashina;
+
 		mashina = CreateVehicle(419,-1655.9785,1209.4010,20.9879,227.2012,1,1, 120);
 		PutPlayerInVehicle(playerid, mashina, 0);
 		TogglePlayerControllable(playerid, false);
@@ -347,12 +367,14 @@ DialogResponse:Dlg_CarSaleB(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_CarSaleA(playerid, response, listitem, inputtext[])
 {
 	if(response)
 	{
 		world[playerid] = random(123);
 		new mashina;
+
 		mashina = CreateVehicle(400,-1655.9785,1209.4010,20.9879,227.2012,1,1, 120);
 		PutPlayerInVehicle(playerid, mashina, 0);
 		TogglePlayerControllable(playerid, false);
@@ -369,6 +391,7 @@ DialogResponse:Dlg_CarSaleA(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_CarRent(playerid, response, listitem, inputtext[])
 {
@@ -396,6 +419,7 @@ DialogResponse:Dlg_CarRent(playerid, response, listitem, inputtext[])
 
 }
 
+
 DialogResponse:Dlg_BusFare(playerid, response, listitem, inputtext[])
 {
 	new string[512];
@@ -404,10 +428,12 @@ DialogResponse:Dlg_BusFare(playerid, response, listitem, inputtext[])
 
 	if(response)
 	{
-		
+
 		if(!strlen(inputtext)) return Dialog_Open(playerid, Dialog:Dlg_BusFare, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Проезд", "Введите цену за проезд:","Принять", "Отмена");
 		new moneys;
+
 		moneys = strval(inputtext);
+
 		if(moneys < 1 || moneys > 1000) return	Dialog_Open(playerid, Dialog:Dlg_BusFare, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Проезд", "Проезд должен быть не меньше 1вирта,\nи не больше 1000 вирт \n\nВведите цену за проезд:", "Принять", "Отмена");
 
 		//
@@ -415,10 +441,16 @@ DialogResponse:Dlg_BusFare(playerid, response, listitem, inputtext[])
 		TransportCost[playerid] = moneys;
 		AutoBusCheck[playerid] = 0;
 		//
-		
+
 		if(AutoBusJob[playerid] == 1)
 		{
-			format(string, sizeof(string), "Водитель автобуса %s начал маршрут ВнутриГородской LS. Проезд: $%i", PlayerInfo[playerid][pName], TransportCost[playerid]);
+			format(
+				string,
+				sizeof(string),
+				"Водитель автобуса %s начал маршрут ВнутриГородской LS. Проезд: $%i",
+				PlayerInfo[playerid][pName],
+				TransportCost[playerid]
+			);
 			ProxDetector(30.0, playerid, string, COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 			format(string, sizeof(string), "<< ВнутриГородской LS >>\nЦена за проезд: %i",TransportCost[playerid]);
 			Label_Free(taxiFareLabel3d[playerid]); taxiFareLabel3d[playerid] = Create3DTextLabel( string, COLOR_GREEN, 9999.0, 9999.0, 9999.0, 50.0, 0, true );
@@ -431,7 +463,13 @@ DialogResponse:Dlg_BusFare(playerid, response, listitem, inputtext[])
 		}
 		if(AutoBusJob[playerid] == 2)
 		{
-			format(string, sizeof(string), "Водитель автобуса %s начал маршрут Автошкола СФ. Проезд: $%i", PlayerInfo[playerid][pName], TransportCost[playerid]);
+			format(
+				string,
+				sizeof(string),
+				"Водитель автобуса %s начал маршрут Автошкола СФ. Проезд: $%i",
+				PlayerInfo[playerid][pName],
+				TransportCost[playerid]
+			);
 			ProxDetector(30.0, playerid, string, COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 
 			format(string,sizeof(string),"<< Маршрут: АвтоВокзал - ФортКарсон >>\nСтоимость проезда: %i вирт",TransportCost[playerid]);
@@ -445,7 +483,13 @@ DialogResponse:Dlg_BusFare(playerid, response, listitem, inputtext[])
 		else
 			if(AutoBusJob[playerid] == 3)
 		{
-			format(string, sizeof(string), "Водитель автобуса %s начал маршрут Автошкола СФ. Проезд: $%i", PlayerInfo[playerid][pName], TransportCost[playerid]);
+			format(
+				string,
+				sizeof(string),
+				"Водитель автобуса %s начал маршрут Автошкола СФ. Проезд: $%i",
+				PlayerInfo[playerid][pName],
+				TransportCost[playerid]
+			);
 			ProxDetector(30.0, playerid, string, COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE,COLOR_PURPLE);
 
 			format(string,sizeof(string),"<< Маршрут: АвтоВокзал - ФортКарсон >>\nСтоимость проезда: %i вирт",TransportCost[playerid]);
@@ -465,6 +509,7 @@ DialogResponse:Dlg_BusFare(playerid, response, listitem, inputtext[])
 	}
 
 }
+
 
 DialogResponse:Dlg_BusRoutePick(playerid, response, listitem, inputtext[])
 {
@@ -525,18 +570,19 @@ DialogResponse:Dlg_BusRoutePick(playerid, response, listitem, inputtext[])
 	return 1;
 }
 
+
 DialogResponse:Dlg_PlateIssue(playerid, response, listitem, inputtext[])
 {
 	new target = ChosenPlayer[playerid];
 
-	if (target < 0 || target >= MAX_PLAYERS || !IsPlayerConnected(target))
+	if(target < 0 || target >= MAX_PLAYERS || !IsPlayerConnected(target))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 	new bool:own = target == playerid; // /numbercar: a VIP changes the plate of their own car
 
-	if (!response)
+	if(!response)
 	{
 		plateConsent[target] = 0;
 
@@ -547,36 +593,36 @@ DialogResponse:Dlg_PlateIssue(playerid, response, listitem, inputtext[])
 
 	new length = strlen(inputtext);
 
-	if (length < 1 || length > 31)
+	if(length < 1 || length > 31)
 	{
 		return Dialog_Open(playerid, Dialog:Dlg_PlateIssue, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Автомобильный номер", "Введите номер автомобиля (не длиннее 31 символа)", "Ок", "Отмена");
 	}
 
-	if (own)
+	if(own)
 	{
-		if (PlayerInfo[playerid][pDonateRank] < 1) return 1;
+		if(PlayerInfo[playerid][pDonateRank] < 1) return 1;
 	}
 	else
 	{
-		if (PlayerInfo[playerid][pMember] != 11) return 1;
+		if(PlayerInfo[playerid][pMember] != 11) return 1;
 
-		if (plateConsent[target] == 0) return SendClientMessage(playerid, COLOR_GREY, "Человек не давал согласия на установку номера!");
+		if(plateConsent[target] == 0) return SendClientMessage(playerid, COLOR_GREY, "Человек не давал согласия на установку номера!");
 
-		if (!ProxDetectorS(5.0, playerid, target)) return SendClientMessage(playerid, COLOR_GREY, "Человек далеко от вас!");
+		if(!ProxDetectorS(5.0, playerid, target)) return SendClientMessage(playerid, COLOR_GREY, "Человек далеко от вас!");
 	}
 
-	if (Cash_Get(target) < 16765) return SendClientMessage(playerid, COLOR_GREY, own ? "У вас нет 16765 вирт" : "У человека нет 16765 вирт");
+	if(Cash_Get(target) < 16765) return SendClientMessage(playerid, COLOR_GREY, own ? "У вас нет 16765 вирт" : "У человека нет 16765 вирт");
 
-	if (caridhouse[target] == 0) return SendClientMessage(playerid, COLOR_GRAD1, own ? "У вас нет машины!" : "У человека нет машины!");
+	if(caridhouse[target] == 0) return SendClientMessage(playerid, COLOR_GRAD1, own ? "У вас нет машины!" : "У человека нет машины!");
 
-	if (PlayerInfo[target][pHouseKey] == NO_HOUSE) return SendClientMessage(playerid, COLOR_GRAD1, own ? "У вас нет дома!" : "У человека нет дома!");
+	if(PlayerInfo[target][pHouseKey] == NO_HOUSE) return SendClientMessage(playerid, COLOR_GRAD1, own ? "У вас нет дома!" : "У человека нет дома!");
 
 	Acc_SetStr(PlayerInfo[target][pName], "car_number", inputtext); // audit mysql
 	SetVehicleNumberPlate(caridhouse[target], inputtext);
 	plateConsent[target] = 0;
 	Cash_Add(target, -16765);
 
-	if (own)
+	if(own)
 	{
 		SendClientMessage(playerid, 0x6495EDFF, "Вы установили новый автомобильный номер: %s", inputtext);
 	}
@@ -592,6 +638,7 @@ DialogResponse:Dlg_PlateIssue(playerid, response, listitem, inputtext[])
 
 	return 1;
 }
+
 
 DialogResponse:Dlg_PlateConsent(playerid, response, listitem, inputtext[])
 {

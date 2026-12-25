@@ -13,7 +13,7 @@ stock Player_FromText(const text[])
 {
 	new targetid = INVALID_PLAYER_ID;
 
-	if (sscanf(text, "u", targetid))
+	if(sscanf(text, "u", targetid))
 	{
 		return INVALID_PLAYER_ID;
 	}

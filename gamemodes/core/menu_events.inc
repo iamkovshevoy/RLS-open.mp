@@ -267,9 +267,9 @@ static const g_skin_steps[][E_SKIN_STEP] =
 // One press of the "next skin" row: finds the step of this group for the current place, shows the skin and moves to the next place
 stock Skin_Step(playerid, group)
 {
-	for (new i = 0; i < sizeof g_skin_steps; i++)
+	for(new i = 0; i < sizeof g_skin_steps; i++)
 	{
-		if (g_skin_steps[i][skGroup] != group || g_skin_steps[i][skPlace] != SelectCharPlace[playerid])
+		if(g_skin_steps[i][skGroup] != group || g_skin_steps[i][skPlace] != SelectCharPlace[playerid])
 		{
 			continue;
 		}
@@ -279,7 +279,7 @@ stock Skin_Step(playerid, group)
 		SetPlayerSkin(playerid, skin);
 		SelectCharPlace[playerid] = g_skin_steps[i][skNext];
 
-		if (g_skin_steps[i][skInvite])
+		if(g_skin_steps[i][skInvite])
 		{
 			InviteSkin[playerid] = skin;
 		}
@@ -288,7 +288,7 @@ stock Skin_Step(playerid, group)
 			ChosenSkin[playerid] = skin;
 		}
 
-		if (g_skin_steps[i][skPrice] >= 0)
+		if(g_skin_steps[i][skPrice] >= 0)
 		{
 			CharPrice[playerid] = g_skin_steps[i][skPrice];
 			GameTextForPlayer(playerid, "~g~~n~~n~~n~~n~~n~~n~COST: ~y~%i", 2000, 3, g_skin_steps[i][skPrice]);
@@ -297,6 +297,7 @@ stock Skin_Step(playerid, group)
 		return;
 	}
 }
+
 
 stock Menu_SkinShop(playerid, row, Menu:menu, group)
 {
@@ -309,6 +310,7 @@ stock Menu_SkinShop(playerid, row, Menu:menu, group)
 				Skin_Step(playerid, group);
 				ShowMenuForPlayer(menu,playerid);
 			}
+
 			case 1:
 			{
 				if(PlayerInfo[playerid][pCash] < 	CharPrice[playerid])
@@ -344,6 +346,7 @@ stock Menu_SkinShop(playerid, row, Menu:menu, group)
 				SelectChar[playerid] = 0;
 				SetPlayerSkin(playerid, PlayerInfo[playerid][pSkin]);
 			}
+
 			case 2://exit
 			{
 				if(inZipShop[playerid] == 1)//зип
@@ -376,12 +379,15 @@ stock Menu_SkinShop(playerid, row, Menu:menu, group)
 			}
 		}
 	}
+
 	return 1;
 }
+
 
 public OnPlayerSelectedMenuRow(playerid, row)
 {
 	new Menu:Current = GetPlayerMenu(playerid);
+
 	if(Current == bomj[0])
 	{
 		switch(row)
@@ -391,6 +397,7 @@ public OnPlayerSelectedMenuRow(playerid, row)
 				Skin_Step(playerid, SKIN_GRP_BOMJ_0);
 				ShowMenuForPlayer(bomj[0],playerid);
 			}
+
 			case 1:
 			{
 				PlayerInfo[playerid][pSkin] = ChosenSkin[playerid];
@@ -423,6 +430,7 @@ public OnPlayerSelectedMenuRow(playerid, row)
 				Skin_Step(playerid, SKIN_GRP_BOMJ_1);
 				ShowMenuForPlayer(bomj[1],playerid);
 			}
+
 			case 1:
 			{
 				PlayerInfo[playerid][pSkin] = ChosenSkin[playerid];
@@ -452,12 +460,13 @@ public OnPlayerSelectedMenuRow(playerid, row)
 		{
 			case 0:
 			{
-				if (SelectCharID[playerid] >= 1 && SelectCharID[playerid] <= 24)
+				if(SelectCharID[playerid] >= 1 && SelectCharID[playerid] <= 24)
 				{
 					Skin_Step(playerid, SKIN_GRP_JOIN_01 + SelectCharID[playerid] - 1);
 					ShowMenuForPlayer(ChoseSkin, playerid);
 				}
 			}
+
 			case 1:
 			{
 				PlayerInfo[playerid][pModel] = InviteSkin[playerid];
@@ -480,6 +489,7 @@ public OnPlayerSelectedMenuRow(playerid, row)
 	{
 		Menu_SkinShop(playerid, row, skinShopMenu[1], SKIN_GRP_SHOP_1);
 	}
+
 	return 1;
 }
 
@@ -488,6 +498,8 @@ public OnPlayerSelectedMenuRow(playerid, row)
 public OnPlayerExitedMenu(playerid)
 {
 	new Menu:current = GetPlayerMenu(playerid);
+
 	HideMenuForPlayer(current,playerid);
+
 	return TogglePlayerControllable(playerid,true);
 }

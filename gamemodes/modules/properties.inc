@@ -126,7 +126,7 @@ static g_prop_fp[PROP_KINDS][690]; // fingerprint of the last stored state, 0 = 
 
 stock Prop_Table(kind, dest[], size)
 {
-	switch (kind)
+	switch(kind)
 	{
 		case PROP_HOUSE: format(dest, size, "houses");
 		case PROP_BIZZ: format(dest, size, "businesses");
@@ -136,9 +136,10 @@ stock Prop_Table(kind, dest[], size)
 	}
 }
 
+
 stock Prop_Count(kind)
 {
-	switch (kind)
+	switch(kind)
 	{
 		case PROP_HOUSE: return sizeof(HouseInfo);
 		case PROP_BIZZ: return sizeof(BizzInfo);
@@ -149,9 +150,10 @@ stock Prop_Count(kind)
 	return 0;
 }
 
+
 stock Prop_Cell(kind, row, idx)
 {
-	switch (kind)
+	switch(kind)
 	{
 		case PROP_HOUSE: return HouseInfo[row][hInfo:idx];
 		case PROP_BIZZ: return BizzInfo[row][bInfo:idx];
@@ -162,9 +164,10 @@ stock Prop_Cell(kind, row, idx)
 	return 0;
 }
 
+
 stock Prop_SetCell(kind, row, idx, value)
 {
-	switch (kind)
+	switch(kind)
 	{
 		case PROP_HOUSE: HouseInfo[row][hInfo:idx] = value;
 		case PROP_BIZZ: BizzInfo[row][bInfo:idx] = value;
@@ -173,33 +176,33 @@ stock Prop_SetCell(kind, row, idx, value)
 	}
 }
 
+
 stock Prop_Fingerprint(kind, row)
 {
 	new fp = 17;
 
-	for (new c = 0; c < PROP_COL_COUNT; c++)
+	for(new c = 0; c < PROP_COL_COUNT; c++)
 	{
-		if (g_prop_cols[c][propKind] != kind)
+		if(g_prop_cols[c][propKind] != kind)
 		{
 			continue;
 		}
 
 		new idx = g_prop_cols[c][propIdx];
 
-		if (g_prop_cols[c][propType] != PROP_STR)
+		if(g_prop_cols[c][propType] != PROP_STR)
 		{
 			fp = fp * 31 + Prop_Cell(kind, row, idx);
 
 			continue;
 		}
 
-		for (new k = 0; k < g_prop_cols[c][propLen]; k++)
+		for(new k = 0; k < g_prop_cols[c][propLen]; k++)
 		{
 			new ch = Prop_Cell(kind, row, idx + k);
-
 			fp = fp * 31 + ch;
 
-			if (!ch)
+			if(!ch)
 			{
 				break;
 			}
@@ -212,7 +215,7 @@ stock Prop_Fingerprint(kind, row)
 // Blocking load of one table. Used only while the gamemode starts, the rest of the init needs the data.
 stock Prop_Load(kind)
 {
-	if (g_sql == MYSQL_INVALID_HANDLE)
+	if(g_sql == MYSQL_INVALID_HANDLE)
 	{
 		return 0;
 	}
@@ -223,9 +226,9 @@ stock Prop_Load(kind)
 	names[0] = EOS;
 	Prop_Table(kind, table, sizeof table);
 
-	for (new c = 0; c < PROP_COL_COUNT; c++)
+	for(new c = 0; c < PROP_COL_COUNT; c++)
 	{
-		if (g_prop_cols[c][propKind] == kind)
+		if(g_prop_cols[c][propKind] == kind)
 		{
 			new part[32];
 
@@ -239,27 +242,27 @@ stock Prop_Load(kind)
 	new Cache:result = mysql_query(g_sql, query, true);
 	new rows = cache_num_rows(), loaded = 0;
 
-	for (new r = 0; r < rows; r++)
+	for(new r = 0; r < rows; r++)
 	{
 		new row = -1;
 
 		cache_get_value_name_int(r, "id", row);
 
-		if (row < 0 || row >= Prop_Count(kind))
+		if(row < 0 || row >= Prop_Count(kind))
 		{
 			continue;
 		}
 
-		for (new c = 0; c < PROP_COL_COUNT; c++)
+		for(new c = 0; c < PROP_COL_COUNT; c++)
 		{
-			if (g_prop_cols[c][propKind] != kind)
+			if(g_prop_cols[c][propKind] != kind)
 			{
 				continue;
 			}
 
 			new idx = g_prop_cols[c][propIdx];
 
-			switch (g_prop_cols[c][propType])
+			switch(g_prop_cols[c][propType])
 			{
 				case PROP_INT:
 				{
@@ -283,11 +286,11 @@ stock Prop_Load(kind)
 
 					cache_get_value_name(r, g_prop_cols[c][propName], text, sizeof text);
 
-					for (new k = 0; k < len; k++)
+					for(new k = 0; k < len; k++)
 					{
 						Prop_SetCell(kind, row, idx + k, text[k]);
 
-						if (!text[k])
+						if(!text[k])
 						{
 							break;
 						}
@@ -311,24 +314,24 @@ stock Prop_Load(kind)
 // Writes records that changed since the last save (or all of them if force is set).
 stock Prop_Save(bool:force = false)
 {
-	if (g_sql == MYSQL_INVALID_HANDLE)
+	if(g_sql == MYSQL_INVALID_HANDLE)
 	{
 		return 0;
 	}
 
 	new written = 0;
 
-	for (new kind = 0; kind < PROP_KINDS; kind++)
+	for(new kind = 0; kind < PROP_KINDS; kind++)
 	{
 		new table[24], count = Prop_Count(kind);
 
 		Prop_Table(kind, table, sizeof table);
 
-		for (new row = 0; row < count; row++)
+		for(new row = 0; row < count; row++)
 		{
 			new fp = Prop_Fingerprint(kind, row);
 
-			if (!force && g_prop_fp[kind][row] == fp)
+			if(!force && g_prop_fp[kind][row] == fp)
 			{
 				continue;
 			}
@@ -338,9 +341,9 @@ stock Prop_Save(bool:force = false)
 			g_prop_values[0] = EOS;
 			names[0] = EOS;
 
-			for (new c = 0; c < PROP_COL_COUNT; c++)
+			for(new c = 0; c < PROP_COL_COUNT; c++)
 			{
-				if (g_prop_cols[c][propKind] != kind)
+				if(g_prop_cols[c][propKind] != kind)
 				{
 					continue;
 				}
@@ -352,7 +355,7 @@ stock Prop_Save(bool:force = false)
 				format(part, sizeof part, ", `%s`", g_prop_cols[c][propName]);
 				strcat(names, part, sizeof names);
 
-				switch (g_prop_cols[c][propType])
+				switch(g_prop_cols[c][propType])
 				{
 					case PROP_INT:
 					{
@@ -371,11 +374,11 @@ stock Prop_Save(bool:force = false)
 						text[0] = EOS;
 						text[sizeof text - 1] = EOS;
 
-						for (new k = 0; k < g_prop_cols[c][propLen] && k < sizeof text - 1; k++)
+						for(new k = 0; k < g_prop_cols[c][propLen] && k < sizeof text - 1; k++)
 						{
 							text[k] = Prop_Cell(kind, row, idx + k);
 
-							if (!text[k])
+							if(!text[k])
 							{
 								break;
 							}
@@ -389,7 +392,7 @@ stock Prop_Save(bool:force = false)
 				strcat(g_prop_values, part, sizeof g_prop_values);
 			}
 
-			if (strlen(g_prop_values) + strlen(names) + 80 >= PROP_QUERY_SIZE)
+			if(strlen(g_prop_values) + strlen(names) + 80 >= PROP_QUERY_SIZE)
 			{
 				print("[db] property query is too long, enlarge PROP_QUERY_SIZE");
 

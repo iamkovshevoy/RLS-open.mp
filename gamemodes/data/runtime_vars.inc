@@ -310,7 +310,7 @@ new avtopick[MAX_VEHICLES];
 // Deleted labels/pickups are forgotten (invalid id), otherwise a second delete would remove a different, newer object with the same id
 stock Label_Free(&Text3D:label)
 {
-	if (label != Text3D:INVALID_3DTEXT_ID)
+	if(label != Text3D:INVALID_3DTEXT_ID)
 	{
 		Delete3DTextLabel(label);
 		label = Text3D:INVALID_3DTEXT_ID;
@@ -319,9 +319,10 @@ stock Label_Free(&Text3D:label)
 	return 1;
 }
 
+
 stock Pickup_Free(&pickup)
 {
-	if (pickup > 0)
+	if(pickup > 0)
 	{
 		DestroyDynamicPickup(pickup);
 		pickup = -1;

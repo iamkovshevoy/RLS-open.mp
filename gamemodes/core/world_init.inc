@@ -66,6 +66,7 @@ stock Objects_Part01()
 	CreateDynamicObject(984,1178.37780762,-1779.75317383,13.20699215,0.00000000,0.00000000,0.00000000); //object(fenceshit2) (3)
 }
 
+
 stock Objects_Part02()
 {
 	//==================================== HOTDOGERS =====================================
@@ -132,6 +133,7 @@ stock Objects_Part02()
 	CreateDynamicObject(994,-1328.31640625,426.36065674,5.94952583,0.00000000,0.00000000,90.00000000); //object(lhouse_barrier2) (8)
 	CreateDynamicObject(994,-1332.18188477,422.44912720,5.94952583,0.00000000,0.00000000,90.00000000); //object(lhouse_barrier2) (9)
 }
+
 
 stock Objects_Part03()
 {
@@ -211,6 +213,7 @@ stock Objects_Part03()
 	CreateDynamicObject(1215,-2017.47595215,-87.61889648,35.38463593,0.00000000,0.00000000,0.00000000); //object(bollardlight) (3)
 	CreateDynamicObject(1215,-2017.47595215,-80.56143188,35.38463593,0.00000000,0.00000000,0.00000000); //object(bollardlight) (4)
 }
+
 
 stock Objects_Part04()
 {
@@ -315,6 +318,7 @@ stock Objects_Part04()
 	CreateDynamicObject(1502,201.24282836914,-138.86996459961,991.80999755859,0,0,90);
 }
 
+
 stock CreateObjects()
 {
 	Objects_Part01();
@@ -322,6 +326,7 @@ stock CreateObjects()
 	Objects_Part03();
 	Objects_Part04();
 }
+
 
 stock Vehicles_Part01()
 {
@@ -394,6 +399,7 @@ stock Vehicles_Part01()
 	sfpdcar[28] = AddStaticVehicle(523,-1632.7988,693.0886,-5.6722,177.3526,0,1); // SFPD Bike 8
 }
 
+
 stock Vehicles_Part02()
 {
 	////////////////////////////////////RUSSIAN MAFIA///////////////////////////////
@@ -460,6 +466,7 @@ stock Vehicles_Part02()
 	taxicar[27] = AddStaticVehicle(420,1062.0537,-1763.7096,13.1802,269.9283,6,6); //TAXI SF 9
 	taxicar[28] = AddStaticVehicle(420,1062.0499,-1766.8243,13.1708,269.9283,6,6); //TAXI SF 10
 }
+
 
 stock Vehicles_Part03()
 {
@@ -532,6 +539,7 @@ stock Vehicles_Part03()
 	lvpdcar[14] = AddStaticVehicleEx(497,2271.4736,2470.6799,38.8604,0.0013,0,1,900); // LVPD Rancher 14
 }
 
+
 stock Vehicles_Part04()
 {
 	/////////////////////////////////////LS NEWS////////////////////////////////////
@@ -593,6 +601,7 @@ stock Vehicles_Part04()
 	mehanik[11] = AddStaticVehicle(525,-85.3324,-1197.1295,2.1304,13.2739,1,3); // Mechanik 11
 	mehanik[12] = AddStaticVehicle(525,-89.2924,-1196.4034,2.1066,13.2739,1,3); // Mechanik 12
 }
+
 
 stock Vehicles_Part05()
 {
@@ -656,6 +665,7 @@ stock Vehicles_Part05()
 	fbicar[8] = AddStaticVehicleEx(487,-2469.8752,495.2847,30.2099,279.2241,0,0,100); // Helicopter 0
 }
 
+
 stock Vehicles_Part06()
 {
 	////////////////////////////////////Prodz///////////////////////////////////
@@ -715,6 +725,7 @@ stock Vehicles_Part06()
 	armycar[19] = AddStaticVehicleEx(497,-1422.7838,493.1982,18.4068,206.0107,44,44,900); // Hunter 0
 	armycar[20] = AddStaticVehicleEx(497,-1448.2502,492.6282,18.4413,205.9975,44,44,900); // Hunter 0
 }
+
 
 stock Vehicles_Part07()
 {
@@ -786,6 +797,7 @@ stock Vehicles_Part07()
 	AddStaticVehicleEx(538,1710.6995,-1953.8771,13.2552,90.1409,4,4, 60000); // Train
 }
 
+
 stock Vehicles_Part08()
 {
 	//////////////////////////////////////////Мопеды на АШ////////////////////////////////////
@@ -817,6 +829,7 @@ stock Vehicles_Part08()
 	AddStaticVehicle(462,1061.7778,-1770.1849,12.9638,271.1177,1,0); // Faggio 18
 }
 
+
 stock CreateVehicles() //Машины сервера
 {
 	Vehicles_Part01();
@@ -828,5 +841,6 @@ stock CreateVehicles() //Машины сервера
 	Vehicles_Part07();
 	Vehicles_Part08();
 	VehAccess_Init();
+
 	return 1;
 }

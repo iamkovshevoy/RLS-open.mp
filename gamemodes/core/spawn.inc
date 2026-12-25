@@ -13,31 +13,31 @@ public SetPlayerWeapons(playerid)
 	if(IsPlayerConnected(playerid))
 	{
 		ResetPlayerWeapons(playerid);
-		if (PlayerInfo[playerid][pWeaponSlot2] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot2] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot2], PlayerInfo[playerid][pWeaponSlotAmmo2]);
 		}
-		if (PlayerInfo[playerid][pWeaponSlot3] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot3] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot3], PlayerInfo[playerid][pWeaponSlotAmmo3]);
 		}
-		if (PlayerInfo[playerid][pWeaponSlot4] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot4] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot4], PlayerInfo[playerid][pWeaponSlotAmmo4]);
 		}
-		if (PlayerInfo[playerid][pWeaponSlot5] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot5] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot5], PlayerInfo[playerid][pWeaponSlotAmmo5]);
 		}
-		if (PlayerInfo[playerid][pWeaponSlot6] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot6] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot6], PlayerInfo[playerid][pWeaponSlotAmmo6]);
 		}
-		if (PlayerInfo[playerid][pWeaponSlot7] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot7] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot7], PlayerInfo[playerid][pWeaponSlotAmmo7]);
 		}
-		if (PlayerInfo[playerid][pWeaponSlot8] > 0)
+		if(PlayerInfo[playerid][pWeaponSlot8] > 0)
 		{
 			GivePlayerWeapon(playerid, WEAPON:PlayerInfo[playerid][pWeaponSlot8], PlayerInfo[playerid][pWeaponSlotAmmo8]);
 		}
@@ -128,8 +128,10 @@ public SetPlayerWeapons(playerid)
 			}
 		}
 	}
+
 	return 1;
 }
+
 
 stock Spawn_Restore(playerid)
 {
@@ -137,7 +139,7 @@ stock Spawn_Restore(playerid)
 	{
 		PlayerInfo[playerid][pHP] = 100;
 	}
-	if (PlayerInfo[playerid][pWantedStars] >= 1)
+	if(PlayerInfo[playerid][pWantedStars] >= 1)
 	{
 		SetPlayerWantedLevel(playerid,PlayerInfo[playerid][pWantedStars] );
 		WantedPoints[playerid]++;
@@ -148,6 +150,7 @@ stock Spawn_Restore(playerid)
 	SetPlayerHealth(playerid, PlayerInfo[playerid][pHP]);
 	SetPlayerWeapons(playerid);
 }
+
 
 stock Spawn_Hud(playerid)
 {
@@ -164,6 +167,7 @@ stock Spawn_Hud(playerid)
 	SetCameraBehindPlayer(playerid);
 }
 
+
 stock Spawn_Tutorial(playerid)
 {
 	if(PlayerInfo[playerid][pTutorial] == 0)
@@ -179,6 +183,7 @@ stock Spawn_Tutorial(playerid)
 	}
 }
 
+
 stock Spawn_Member(playerid)
 {
 	if(PlayerInfo[playerid][pMember] > 0)
@@ -191,14 +196,17 @@ stock Spawn_Member(playerid)
 	}
 }
 
+
 stock Spawn_Paintball(playerid)
 {
 	if(PlayerPaintballing[playerid] != 0)
 	{
 		new rand;
+
 		Weapons_Reset(playerid);
 		ResetPlayerWeapons(playerid);
 		new rands = random(sizeof(paintgun));
+
 		GivePlayerWeapon(playerid, WEAPON:paintgun[rands], 999);
 		rand = random(sizeof(PaintballSpawns));
 		SetPlayerPos(playerid, PaintballSpawns[rand][0], PaintballSpawns[rand][1], PaintballSpawns[rand][2]);
@@ -208,6 +216,7 @@ stock Spawn_Paintball(playerid)
 
 	return -1;
 }
+
 
 stock Spawn_Jail(playerid)
 {
@@ -246,6 +255,7 @@ stock Spawn_Jail(playerid)
 
 	return -1;
 }
+
 
 stock Spawn_House(playerid, house)
 {
@@ -311,38 +321,38 @@ static const g_spawn_faction[][E_SPAWN_FACTION] =
 // Spawn point of a faction member; -1 when the faction has none
 stock Spawn_Faction(playerid)
 {
-	for (new i = 0; i < sizeof g_spawn_faction; i++)
+	for(new i = 0; i < sizeof g_spawn_faction; i++)
 	{
-		if (g_spawn_faction[i][sfFaction] != PlayerInfo[playerid][pMember])
+		if(g_spawn_faction[i][sfFaction] != PlayerInfo[playerid][pMember])
 		{
 			continue;
 		}
 
-		if (g_spawn_faction[i][sfUniformSkin] != 0 && hasArmyUniform[playerid] == 1)
+		if(g_spawn_faction[i][sfUniformSkin] != 0 && hasArmyUniform[playerid] == 1)
 		{
 			SetPlayerSkin(playerid, g_spawn_faction[i][sfUniformSkin]);
 		}
 
 		SetPlayerInterior(playerid, g_spawn_faction[i][sfInterior]);
 
-		if (g_spawn_faction[i][sfWorld] != -1)
+		if(g_spawn_faction[i][sfWorld] != -1)
 		{
 			SetPlayerVirtualWorld(playerid, g_spawn_faction[i][sfWorld]);
 		}
 
 		SetPlayerPos(playerid, g_spawn_faction[i][sfX], g_spawn_faction[i][sfY], g_spawn_faction[i][sfZ]);
 
-		if (g_spawn_faction[i][sfHasAngle])
+		if(g_spawn_faction[i][sfHasAngle])
 		{
 			SetPlayerFacingAngle(playerid, g_spawn_faction[i][sfAngle]);
 		}
 
-		if (g_spawn_faction[i][sfSavedInt] != -1)
+		if(g_spawn_faction[i][sfSavedInt] != -1)
 		{
 			PlayerInfo[playerid][pInterior] = g_spawn_faction[i][sfSavedInt];
 		}
 
-		switch (PlayerInfo[playerid][pMember])
+		switch(PlayerInfo[playerid][pMember])
 		{
 			case 9: gNews[playerid] = 0;
 			case 16: lNews[playerid] = 0;
@@ -355,6 +365,7 @@ stock Spawn_Faction(playerid)
 
 	return -1;
 }
+
 
 stock Spawn_Level(playerid)
 {
@@ -385,6 +396,7 @@ stock Spawn_Level(playerid)
 	return -1;
 }
 
+
 stock Spawn_Hospital(playerid)
 {
 	if(PlayerInfo[playerid][pHouseKey] == NO_HOUSE && umer[playerid] == 1)//больница
@@ -400,6 +412,7 @@ stock Spawn_Hospital(playerid)
 	}
 }
 
+
 stock SetPlayerSpawn(playerid)
 {
 	new ret;
@@ -414,44 +427,47 @@ stock SetPlayerSpawn(playerid)
 	{
 		Spawn_Restore(playerid);
 		new house = PlayerInfo[playerid][pHouseKey];
+
 		Spawn_Hud(playerid);
 		Spawn_Tutorial(playerid);
 		Spawn_Member(playerid);
 		ret = Spawn_Paintball(playerid);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		ret = Spawn_Jail(playerid);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		SetPlayerVirtualWorld(playerid,0);
 		ret = Spawn_House(playerid, house);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		ret = Spawn_Faction(playerid);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		ret = Spawn_Level(playerid);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		Spawn_Hospital(playerid);
 	}
+
 	return 1;
 }
+
 
 public OnPlayerSpawn(playerid)
 {
@@ -472,5 +488,6 @@ public OnPlayerSpawn(playerid)
 	}
 	SetPlayerSkills(playerid);
 	SetPlayerSpawn(playerid);
+
 	return 1;
 }

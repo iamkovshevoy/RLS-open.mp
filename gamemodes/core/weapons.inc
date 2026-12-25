@@ -14,8 +14,10 @@ stock IsAPistol(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAGirlsStuff(gunid)
 {
@@ -23,8 +25,10 @@ stock IsAGirlsStuff(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAGrenade(gunid)
 {
@@ -32,8 +36,10 @@ stock IsAGrenade(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAShotgun(gunid)
 {
@@ -41,8 +47,10 @@ stock IsAShotgun(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAMachineGun(gunid)
 {
@@ -50,8 +58,10 @@ stock IsAMachineGun(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAnAssault(gunid)
 {
@@ -59,8 +69,10 @@ stock IsAnAssault(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsARifle(gunid)
 {
@@ -68,8 +80,10 @@ stock IsARifle(gunid)
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAHeavyAssault(gunid)//базуки
 {
@@ -77,8 +91,10 @@ stock IsAHeavyAssault(gunid)//базуки
 	{
 		return 1;
 	}
+
 	return 0;
 }
+
 
 stock IsAStuff1(gunid)//Баллончик
 {
@@ -86,6 +102,7 @@ stock IsAStuff1(gunid)//Баллончик
 	{
 		return 1;
 	}
+
 	return 0;
 }
 
@@ -136,5 +153,6 @@ stock GiveRichGun(playerid,weaponid,ammo)
 	{
 	}
 	GivePlayerWeapon(playerid,WEAPON:weaponid,ammo);
+
 	return 1;
 }

@@ -9,7 +9,7 @@ stock SurfGuard_Off(playerid)
 {
 	new car = g_surf_car[playerid];
 
-	if (car > 0 && car < MAX_VEHICLES)
+	if(car > 0 && car < MAX_VEHICLES)
 	{
 		g_surf_guard[car] = 0;
 	}
@@ -22,7 +22,7 @@ stock SurfGuard_Off(playerid)
 
 stock Speedo_Stop(playerid)
 {
-	if (STimer[playerid] != 0)
+	if(STimer[playerid] != 0)
 	{
 		KillTimer(STimer[playerid]);
 		STimer[playerid] = 0;
@@ -31,15 +31,19 @@ stock Speedo_Stop(playerid)
 	return 1;
 }
 
+
 stock SpeedVehicle(playerid)//Функция с помощью которой мы получаем скорость автомобиля
 {
 	new Float:ST[4];
+
 	if(IsPlayerInAnyVehicle(playerid))
 		GetVehicleVelocity(GetPlayerVehicleID(playerid),ST[0],ST[1],ST[2]);
 	else GetPlayerVelocity(playerid,ST[0],ST[1],ST[2]);
 	ST[3] = floatsqroot(floatpower(floatabs(ST[0]), 2.0) + floatpower(floatabs(ST[1]), 2.0) + floatpower(floatabs(ST[2]), 2.0)) * 100.3;
+
 	return floatround(ST[3]);
 }
+
 
 public Speedometer_Update(playerid)//updated 10 times a second; textdraw strings are sent only when the value changed
 {

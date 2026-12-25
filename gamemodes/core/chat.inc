@@ -7,18 +7,18 @@
 public OnPlayerCommandText(playerid, cmdtext[])
 {
 	// The only non-Pawn.CMD command left: the USSD balance request cannot be a function PlayerInfo[playerid][pName].
-	if (gPlayerLogged[playerid] == 0)
+	if(gPlayerLogged[playerid] == 0)
 	{
 		return 1;
 	}
 
-	if (strcmp(cmdtext, "/*100#", true) != 0)
+	if(strcmp(cmdtext, "/*100#", true) != 0)
 	{
 		return 0;
 	}
 
 	new
-		
+
 		text[96];
 
 	SendClientMessage(playerid, COLOR_LIGHTGREEN, "==[ Мобильный баланс ] ==");
@@ -53,6 +53,7 @@ hook OnPlayerText@1(playerid, text[])
 
 	new string[156];
 	new ip[16];
+
 	GetPlayerIp(playerid,ip,sizeof(ip));
 
 	if(IsIP(text) || Text_HasWebsite(text))
@@ -74,7 +75,7 @@ hook OnPlayerText@1(playerid, text[])
 // Text_Pc
 hook OnPlayerText@2(playerid, text[])
 {
-	
+
 	new tmp[256];
 	new string[156];
 	new giveplayerid;
@@ -82,8 +83,10 @@ hook OnPlayerText@2(playerid, text[])
 	if(ConnectedToPC[playerid] == 255)
 	{
 		new idx;
+
 		tmp = strtok(text, idx);
-		if ((strcmp("Contracts", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("contracts")))
+
+		if((strcmp("Contracts", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("contracts")))
 		{
 			if(PlayerInfo[playerid][pRank] < 2)
 			{
@@ -93,7 +96,7 @@ hook OnPlayerText@2(playerid, text[])
 			Hit_Search(playerid);
 			return Y_HOOKS_BREAK_RETURN_0;
 		}
-		else if ((strcmp("Givehit", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("givehit")))
+		else if((strcmp("Givehit", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("givehit")))
 		{
 			if(PlayerInfo[playerid][pRank] < 4)
 			{
@@ -106,12 +109,14 @@ hook OnPlayerText@2(playerid, text[])
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
 			tmp = strtok(text, idx);
+
 			if(!strlen(tmp))
 			{
 				SendClientMessage(playerid, COLOR_GRAD1, "  Использование: Givehit [playerid/PartOfName]");
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
 			giveplayerid = Player_FromText(tmp);
+
 			if(IsPlayerConnected(giveplayerid))
 			{
 				if(giveplayerid != INVALID_PLAYER_ID)
@@ -128,7 +133,16 @@ hook OnPlayerText@2(playerid, text[])
 					}
 					if(IsPlayerConnected(legacyHitId) && Hit_IsOpen(legacyHitId) && IsPlayerConnected(giveplayerid))
 					{
-						format(string, sizeof(string), "* Хитман %s, оформил заказ %s для убийства. %s(ID:%i), плата: $%i.", PlayerInfo[playerid][pName], PlayerInfo[giveplayerid][pName], PlayerInfo[legacyHitId][pName], legacyHitId, PlayerInfo[legacyHitId][pBounty]);
+						format(
+							string,
+							sizeof(string),
+							"* Хитман %s, оформил заказ %s для убийства. %s(ID:%i), плата: $%i.",
+							PlayerInfo[playerid][pName],
+							PlayerInfo[giveplayerid][pName],
+							PlayerInfo[legacyHitId][pName],
+							legacyHitId,
+							PlayerInfo[legacyHitId][pBounty]
+						);
 						SendFamilyMessage(FACTION_HITMAN, COLOR_YELLOW, string);
 						Hit_Assign(giveplayerid, legacyHitId);
 						legacyHitId = 0;
@@ -149,7 +163,7 @@ hook OnPlayerText@2(playerid, text[])
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
 		}
-		else if ((strcmp("Ranks", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("ranks")))
+		else if((strcmp("Ranks", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("ranks")))
 		{
 			SendClientMessage(playerid, COLOR_WHITE, "|__________________ Ранги агентства __________________|");
 			foreach (new i : Player)
@@ -160,7 +174,7 @@ hook OnPlayerText@2(playerid, text[])
 				}
 			}
 		}
-		else if ((strcmp("logout", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("Logout")))
+		else if((strcmp("logout", tmp, true, strlen(tmp)) == 0) && (strlen(tmp) == strlen("Logout")))
 		{
 			SendClientMessage(playerid, COLOR_LIGHTBLUE, "* Вы закрыли свой ноутбук и отсоединились от агентства.");
 			ConnectedToPC[playerid] = 0;
@@ -218,7 +232,7 @@ hook OnPlayerText@3(playerid, text[])
 // Text_LiveAir
 hook OnPlayerText@4(playerid, text[])
 {
-	
+
 	new string[156];
 
 	if(TalkingLive[playerid] == LIVE_ONAIR)
@@ -292,6 +306,7 @@ hook OnPlayerText@5(playerid, text[])
 	if(Tel[playerid] == 1)
 	{
 		new idx;
+
 		tmp = strtok(text, idx);
 		format(string, sizeof(string), "[Телефон] %s: %s", PlayerInfo[playerid][pName], text);
 		ProxDetector(20.0, playerid, string,COLOR_FADE1,COLOR_FADE2,COLOR_FADE3,COLOR_FADE4,COLOR_FADE5);
@@ -301,6 +316,7 @@ hook OnPlayerText@5(playerid, text[])
 	if(Mobile[playerid] != NO_PLAYER)
 	{
 		new idx;
+
 		tmp = strtok(text, idx);
 		format(string, sizeof(string), "[Телефон] %s: %s", PlayerInfo[playerid][pName], text);
 		ProxDetector(20.0, playerid, string,COLOR_FADE1,COLOR_FADE2,COLOR_FADE3,COLOR_FADE4,COLOR_FADE5);
@@ -381,7 +397,7 @@ hook OnPlayerText@6(playerid, text[])
 // Text_Gestures
 hook OnPlayerText@7(playerid, text[])
 {
-	
+
 	new string[156];
 
 	if(strcmp(text, "привет", true) == 0 || strcmp(text, "ку", true) == 0 || strcmp(text, "хай", true) == 0|| strcmp(text, "q", true) == 0 || strcmp(text, "re", true) == 0 || strcmp(text, "ghbdtn", true) == 0)
@@ -399,6 +415,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GHANDS","gsign1LH",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 15:
 			{
 				format(string,sizeof(string), "показал(a) распальцовку Grove Street Gang");
@@ -408,6 +425,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GHANDS","gsign1LH",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 17:
 			{
 				format(string,sizeof(string), "показал(a) распальцовку Varios Los Aztecas Gang");
@@ -417,6 +435,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GHANDS","gsign1LH",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 12:
 			{
 				format(string,sizeof(string), "показал(a) распальцовку The Ballas Gang");
@@ -426,6 +445,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GHANDS","gsign1LH",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 18:
 			{
 				format(string,sizeof(string), "показал(a) распальцовку The Rifa Gang");
@@ -435,6 +455,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GHANDS","gsign1LH",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 6:
 			{
 				format(string,sizeof(string), "показал(a) татуировку Yakuza's Family");
@@ -444,6 +465,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GANGS","prtial_hndshk_01",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 5:
 			{
 				format(string,sizeof(string), "показал(a) татуировку La Cosa Nostra's Family");
@@ -453,6 +475,7 @@ hook OnPlayerText@7(playerid, text[])
 				ApplyAnimation(playerid,"GANGS","prtial_hndshk_01",4.0,false,false,false,false,0,FORCE_SYNC:1);
 				return Y_HOOKS_BREAK_RETURN_0;
 			}
+
 			case 14:
 			{
 				format(string,sizeof(string), "показал(a) наколку 'Золотые купола'");
@@ -540,7 +563,7 @@ hook OnPlayerText@7(playerid, text[])
 // Text_Chat
 hook OnPlayerText@8(playerid, text[])
 {
-	
+
 	new string[156];
 
 	if(realchat)

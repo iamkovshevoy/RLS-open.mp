@@ -7,24 +7,31 @@
 stock Score_UpdateAll()
 {
 	new LevScore;
+
 	foreach (new i : Player)
 	{
 		LevScore = PlayerInfo[i][pLevel];
 		SetPlayerScore(i, LevScore);
 	}
+
 	return 1;
 }
+
 
 stock Cash_GiveVisual(playerid, money)
 {
 	PCash[playerid] = PCash[playerid] + money;
 	ResetPlayerMoney(playerid);//Забираем все визуальное бабло
 	GivePlayerMoney(playerid,PCash[playerid]);//Выдаем визуальное бабло
+
 	return PCash[playerid];
 }
+
+
 stock PJ(carid)
 {
 	new m = GetVehicleModel(carid);
+
 	if(m==534
 		||m== 535
 		||m== 536
@@ -40,11 +47,15 @@ stock PJ(carid)
 		||m==567)
 	{
 		return 1;}
+
 	return 0;
 }
+
+
 stock SuperGt(carid)
 {
 	new m = GetVehicleModel(carid);
+
 	if(m==411
 		||m==541
 		||m==602
@@ -57,6 +68,7 @@ stock SuperGt(carid)
 		||m==451)
 	{
 		return 1;}
+
 	return 0;
 }
 new Float:STANDARTGangZone[150][4] = {
@@ -364,10 +376,12 @@ new Float:STANDARTGangZone[150][4] = {
 stock GetXYInBackOfPlayer(const playerid, &Float:x, &Float:y, const Float:distance)
 {
 	new Float:a; GetPlayerPos(playerid, x, y, a); GetPlayerFacingAngle(playerid, a);
-	if (IsPlayerInAnyVehicle(playerid))
+
+	if(IsPlayerInAnyVehicle(playerid))
 	{
 		new vid=GetPlayerVehicleID(playerid);
-		if (vid > 0 && vid <= MAX_VEHICLES)GetVehicleZAngle(vid, a);}
+
+		if(vid > 0 && vid <= MAX_VEHICLES)GetVehicleZAngle(vid, a);}
 	x -= (distance * floatsin(-a, degrees)); y -= (distance * floatcos(-a, degrees));
 }
 //==============================================================================

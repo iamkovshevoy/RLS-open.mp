@@ -20,7 +20,7 @@ static const g_ringtone_sound[sizeof g_ringtone_name] = {1062, 1183, 1187, 1097,
 
 static bool:News_SmsEnabled(studio)
 {
-	switch (studio)
+	switch(studio)
 	{
 		case 0: return smsls != 0;
 		case 1: return smssf != 0;
@@ -32,7 +32,7 @@ static bool:News_SmsEnabled(studio)
 
 static News_SmsPrice(studio)
 {
-	switch (studio)
+	switch(studio)
 	{
 		case 0: return smsPriceLs;
 		case 1: return smsPriceSf;
@@ -44,7 +44,7 @@ static News_SmsPrice(studio)
 
 static News_RingPrice(studio)
 {
-	switch (studio)
+	switch(studio)
 	{
 		case 0: return ringls;
 		case 1: return ringsf;
@@ -56,9 +56,9 @@ static News_RingPrice(studio)
 
 static News_FindByCode(code)
 {
-	for (new i; i < NEWS_STUDIOS; i++)
+	for(new i; i < NEWS_STUDIOS; i++)
 	{
-		if (g_news_code[i] == code)
+		if(g_news_code[i] == code)
 		{
 			return i;
 		}
@@ -78,17 +78,18 @@ static Phone_ProxText(playerid, const action[], Float:radius = 5.0)
 	return 1;
 }
 
+
 cmd:number(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /number [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка] Человек не найден!!");
 	}
 
 	new
-		
+
 		string[96];
 
 	format(string, sizeof string, "Владелец: %s. Телефон: %i", PlayerInfo[targetid][pName], PlayerInfo[targetid][pPhoneNumber]);
@@ -96,14 +97,15 @@ cmd:number(playerid, params[])
 	return SendClientMessage(playerid, COLOR_WHITE, "%s", string);
 }
 
+
 cmd:togphone(playerid, params[])
 {
-	if (PlayerInfo[playerid][pDonateRank] < 1 && PlayerInfo[playerid][pAdmin] < 1 && PlayerInfo[playerid][pLeader] < 1)
+	if(PlayerInfo[playerid][pDonateRank] < 1 && PlayerInfo[playerid][pAdmin] < 1 && PlayerInfo[playerid][pLeader] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не VIP/Админ/Лидер!");
 	}
 
-	if (PhoneOnline[playerid])
+	if(PhoneOnline[playerid])
 	{
 		PhoneOnline[playerid] = 0;
 
@@ -118,12 +120,12 @@ cmd:togphone(playerid, params[])
 alias:sms("txt")
 cmd:sms(playerid, params[])
 {
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У вас бан чата!");
 	}
 
-	if (phoneTaken[playerid] == 1)
+	if(phoneTaken[playerid] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас нет телефона");
 	}
@@ -131,12 +133,12 @@ cmd:sms(playerid, params[])
 	extract params -> new string:target[24], string:result[64]; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /sms [id] [текст]");
 
 	new
-		
+
 		string[256];
 
 
 	// IP-like spam: report to admins and drop
-	if (Chat_CountNumbers(params) >= 4)
+	if(Chat_CountNumbers(params) >= 4)
 	{
 		format(string, sizeof string, "[SMS]: %s[%i]: %s", PlayerInfo[playerid][pName], playerid, params);
 		Broadcast_Admin(COLOR_LIGHTRED, string, 1);
@@ -144,7 +146,7 @@ cmd:sms(playerid, params[])
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "[Security] Не спамь!");
 	}
 
-	if (Rekl[playerid] == 1 && Chat_HasLink(params))
+	if(Rekl[playerid] == 1 && Chat_HasLink(params))
 	{
 		format(string, sizeof string, "[БЧ][SMS]: %s[%i]: %s", PlayerInfo[playerid][pName], playerid, params);
 		Broadcast_Admin(COLOR_LIGHTRED, string, 1);
@@ -156,14 +158,14 @@ cmd:sms(playerid, params[])
 
 	new studio = News_FindByCode(strval(target));
 
-	if (studio != -1)
+	if(studio != -1)
 	{
-		if (!News_SmsEnabled(studio))
+		if(!News_SmsEnabled(studio))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "Приём SMS отключен");
 		}
 
-		if (PlayerInfo[playerid][pPhoneBalance] <= 0)
+		if(PlayerInfo[playerid][pPhoneBalance] <= 0)
 		{
 			format(string, sizeof string, "SMS: %s. Получатель: %s", result, g_news_title[studio]);
 			SendClientMessage(playerid, 0xFDE640AA, "%s", string);
@@ -173,18 +175,24 @@ cmd:sms(playerid, params[])
 		}
 
 		// the text can be a ringtone PlayerInfo[playerid][pName]: it is sold through SMS
-		for (new r; r < sizeof g_ringtone_name; r++)
+		for(new r; r < sizeof g_ringtone_name; r++)
 		{
-			if (!strcmp(result, g_ringtone_name[r], true))
+			if(!strcmp(result, g_ringtone_name[r], true))
 			{
 				new price = News_RingPrice(studio);
 
-				if (PlayerInfo[playerid][pPhoneBalance] < price)
+				if(PlayerInfo[playerid][pPhoneBalance] < price)
 				{
 					return SendClientMessage(playerid, COLOR_GRAD1, "- Сообщение не доставлено, не достаточно средств");
 				}
 
-				SendClientMessage(playerid, 0xFDE640AA, "SMS: Спасибо за покупку! Установлен рингтон '%s'. Отправитель: %s", g_ringtone_name[r], g_news_title[studio]);
+				SendClientMessage(
+					playerid,
+					0xFDE640AA,
+					"SMS: Спасибо за покупку! Установлен рингтон '%s'. Отправитель: %s",
+					g_ringtone_name[r],
+					g_news_title[studio]
+				);
 				SendClientMessage(playerid, COLOR_WHITE, "Чтобы прослушать рингтон, введите /play");
 				PlayerInfo[playerid][pPhoneCall] = g_ringtone_sound[r];
 				PlayerInfo[playerid][pPhoneBalance] -= price;
@@ -210,21 +218,21 @@ cmd:sms(playerid, params[])
 
 	new targetid = Player_FromText(target);
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
 
 
-	if (PhoneOnline[targetid] > 0)
+	if(PhoneOnline[targetid] > 0)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Телефон абонента выключен...");
 
 		return Phone_ProxText(playerid, "достаёт мобильник");
 	}
 
-	if (PlayerInfo[playerid][pPhoneBalance] <= 0)
+	if(PlayerInfo[playerid][pPhoneBalance] <= 0)
 	{
 		SendClientMessage(playerid, 0xFDE640AA, "SMS: %s. Получатель: %s", result, PlayerInfo[targetid][pName]);
 		SendClientMessage(playerid, COLOR_GRAD1, "- Сообщение не доставлено, не достаточно средств");
@@ -240,7 +248,7 @@ cmd:sms(playerid, params[])
 
 	SendClientMessage(playerid, 0xFDE640AA, "SMS: %s. Получатель: %s[%i]", result, PlayerInfo[targetid][pName], targetid);
 
-	if (PlayerEx[targetid][VarEx] > 1)
+	if(PlayerEx[targetid][VarEx] > 1)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "- Данный игрок AFK");
 	}
@@ -250,16 +258,17 @@ cmd:sms(playerid, params[])
 	return Phone_ProxText(playerid, "достаёт мобильный телефон");
 }
 
+
 cmd:call(playerid, params[])
 {
-	if (PlayerInfo[playerid][pPhoneBalance] <= 0)
+	if(PlayerInfo[playerid][pPhoneBalance] <= 0)
 	{
 		SendClientMessage(playerid, COLOR_GREY, "[0] Сумма на вашем счету не достаточна для совершения звонка");
 
 		return Phone_ProxText(playerid, "набирает телефонный номер");
 	}
 
-	if (phoneTaken[playerid] == 1)
+	if(phoneTaken[playerid] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас нет телефона");
 	}
@@ -268,7 +277,7 @@ cmd:call(playerid, params[])
 
 	Phone_ProxText(playerid, "достаёт телефон", 30.0);
 
-	if (phonenumb == PlayerInfo[playerid][pPhoneNumber])
+	if(phonenumb == PlayerInfo[playerid][pPhoneNumber])
 	{
 		SendClientMessage(playerid, COLOR_GRAD2, "Линия занята");
 		SetPlayerSpecialAction(playerid, SPECIAL_ACTION:13);
@@ -278,9 +287,9 @@ cmd:call(playerid, params[])
 
 	new studio = News_FindByCode(phonenumb);
 
-	if (studio != -1)
+	if(studio != -1)
 	{
-		if (!News_SmsEnabled(studio))
+		if(!News_SmsEnabled(studio))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "Прямой эфир отключен...");
 		}
@@ -300,26 +309,26 @@ cmd:call(playerid, params[])
 		return 1;
 	}
 
-	if (Mobile[playerid] != NO_PLAYER)
+	if(Mobile[playerid] != NO_PLAYER)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Вы уже разговариваете по телефону ");
 	}
 
-	if (phonenumb != 0)
+	if(phonenumb != 0)
 	{
 		foreach (new i : Player)
 		{
-			if (PlayerInfo[i][pPhoneNumber] != phonenumb)
+			if(PlayerInfo[i][pPhoneNumber] != phonenumb)
 			{
 				continue;
 			}
 
-			if (PhoneOnline[i] > 0)
+			if(PhoneOnline[i] > 0)
 			{
 				return SendClientMessage(playerid, COLOR_GREY, "Телефон абонента выключен...");
 			}
 
-			if (Mobile[i] != NO_PLAYER)
+			if(Mobile[i] != NO_PLAYER)
 			{
 				break;
 			}
@@ -349,14 +358,14 @@ cmd:call(playerid, params[])
 alias:pickup("p")
 cmd:pickup(playerid, params[])
 {
-	if (Mobile[playerid] != NO_PLAYER)
+	if(Mobile[playerid] != NO_PLAYER)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Вы уже разговариваете...");
 	}
 
 	foreach (new i : Player)
 	{
-		if (Mobile[i] != playerid)
+		if(Mobile[i] != playerid)
 		{
 			continue;
 		}
@@ -377,7 +386,7 @@ cmd:hangup(playerid, params[])
 {
 	new caller = Mobile[playerid];
 
-	if (caller >= 0 && caller < MAX_PLAYERS && IsPlayerConnected(caller))
+	if(caller >= 0 && caller < MAX_PLAYERS && IsPlayerConnected(caller))
 	{
 		SendClientMessage(caller, COLOR_GRAD2, "Абонент положил(a) трубку");
 		SetPlayerSpecialAction(caller, SPECIAL_ACTION:SPECIAL_ACTION_STOPUSECELLPHONE);
@@ -394,9 +403,9 @@ cmd:hangup(playerid, params[])
 	}
 
 	SetPlayerSpecialAction(playerid, SPECIAL_ACTION:SPECIAL_ACTION_STOPUSECELLPHONE);
-	for (new studio = 0; studio < 3; studio++)
+	for(new studio = 0; studio < 3; studio++)
 	{
-		if (Live_State(playerid, studio) == LIVE_PHONE)
+		if(Live_State(playerid, studio) == LIVE_PHONE)
 		{
 			Live_SetState(playerid, studio, LIVE_NONE);
 		}

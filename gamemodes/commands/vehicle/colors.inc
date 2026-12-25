@@ -9,16 +9,16 @@ static Colour_Step(playerid, step)
 {
 	new vehicleid = GetPlayerVehicleID(playerid);
 
-	if (vehicleid == 0)
+	if(vehicleid == 0)
 	{
 		return 0;
 	}
 
-	if (vcolor2[playerid] == 1 && vcolor1[playerid] == 1)
+	if(vcolor2[playerid] == 1 && vcolor1[playerid] == 1)
 	{
 		scolor[playerid] = (scolor[playerid] + step + 256) % 256;
 	}
-	else if (vcolor1[playerid] == 0 && vcolor2[playerid] == 0)
+	else if(vcolor1[playerid] == 0 && vcolor2[playerid] == 0)
 	{
 		scolor1[playerid] = (scolor1[playerid] + step + 256) % 256;
 	}
@@ -32,14 +32,15 @@ static Colour_Step(playerid, step)
 	return 1;
 }
 
+
 cmd:changecolorss(playerid, params[])
 {
-	if (vcolor1[playerid] == 0)
+	if(vcolor1[playerid] == 0)
 	{
 		vcolor2[playerid] = 1;
 		vcolor1[playerid] = 1;
 	}
-	else if (vcolor2[playerid] == 1)
+	else if(vcolor2[playerid] == 1)
 	{
 		vcolor1[playerid] = 0;
 		vcolor2[playerid] = 0;
@@ -48,10 +49,12 @@ cmd:changecolorss(playerid, params[])
 	return 1;
 }
 
+
 cmd:selestcolorhh(playerid, params[])
 {
 	return Colour_Step(playerid, 1);
 }
+
 
 cmd:selestcolorhhss(playerid, params[])
 {

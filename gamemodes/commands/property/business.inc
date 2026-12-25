@@ -10,22 +10,22 @@ cmd:sellbiz(playerid, params[])
 		key = PlayerInfo[playerid][pBusinessKey],
 		string[96];
 
-	if (key == NO_BUSINESS)
+	if(key == NO_BUSINESS)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 	}
 
 
-	if (key >= 100)
+	if(key >= 100)
 	{
 		new biz = key - 100;
 
-		if (biz >= sizeof(SBizzInfo) || strcmp(PlayerInfo[playerid][pName], SBizzInfo[biz][sbOwner], true) != 0)
+		if(biz >= sizeof(SBizzInfo) || strcmp(PlayerInfo[playerid][pName], SBizzInfo[biz][sbOwner], true) != 0)
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 		}
 
-		if (!PlayerToPoint(3.0, playerid, SBizzInfo[biz][sbEntranceX], SBizzInfo[biz][sbEntranceY], SBizzInfo[biz][sbEntranceZ]))
+		if(!PlayerToPoint(3.0, playerid, SBizzInfo[biz][sbEntranceX], SBizzInfo[biz][sbEntranceY], SBizzInfo[biz][sbEntranceZ]))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "Вы не у своего бизнеса!");
 		}
@@ -49,12 +49,12 @@ cmd:sellbiz(playerid, params[])
 		return 1;
 	}
 
-	if (key >= sizeof(BizzInfo) || strcmp(PlayerInfo[playerid][pName], BizzInfo[key][bOwner], true) != 0)
+	if(key >= sizeof(BizzInfo) || strcmp(PlayerInfo[playerid][pName], BizzInfo[key][bOwner], true) != 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 	}
 
-	if (!PlayerToPoint(3.0, playerid, BizzInfo[key][bEntranceX], BizzInfo[key][bEntranceY], BizzInfo[key][bEntranceZ]))
+	if(!PlayerToPoint(3.0, playerid, BizzInfo[key][bEntranceX], BizzInfo[key][bEntranceY], BizzInfo[key][bEntranceZ]))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не у своего бизнеса!");
 	}
@@ -81,29 +81,30 @@ cmd:sellbiz(playerid, params[])
 	return 1;
 }
 
+
 cmd:bizfee(playerid, params[])
 {
 	new key = PlayerInfo[playerid][pBusinessKey];
 
-	if (key == NO_BUSINESS)
+	if(key == NO_BUSINESS)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "У вас нет бизнеса!");
 	}
 
 	extract params -> new price; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /bizfee [цена входа/бензина]");
 
-	if (price < 100 || price > 9999)
+	if(price < 100 || price > 9999)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Минимальная цена 100, максимальная 9999 вирт");
 	}
 
 	new text[160];
 
-	if (key >= 100)
+	if(key >= 100)
 	{
 		new biz = key - 100;
 
-		if (biz >= sizeof(SBizzInfo))
+		if(biz >= sizeof(SBizzInfo))
 		{
 			return SendClientMessage(playerid, COLOR_GRAD2, "У вас нет бизнеса!");
 		}
@@ -115,7 +116,7 @@ cmd:bizfee(playerid, params[])
 	}
 	else
 	{
-		if (key >= sizeof(BizzInfo))
+		if(key >= sizeof(BizzInfo))
 		{
 			return SendClientMessage(playerid, COLOR_GRAD2, "У вас нет бизнеса!");
 		}
@@ -132,11 +133,12 @@ cmd:bizfee(playerid, params[])
 	return 1;
 }
 
+
 cmd:bizwithdraw(playerid, params[])
 {
 	new key = PlayerInfo[playerid][pBusinessKey];
 
-	if (key == NO_BUSINESS)
+	if(key == NO_BUSINESS)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "У вас нет бизнеса!");
 	}
@@ -146,7 +148,7 @@ cmd:bizwithdraw(playerid, params[])
 		bool:gasStation = key >= 100,
 		text[96];
 
-	if (gasStation ? biz >= sizeof(SBizzInfo) : biz >= sizeof(BizzInfo))
+	if(gasStation ? biz >= sizeof(SBizzInfo) : biz >= sizeof(BizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "У вас нет бизнеса!");
 	}
@@ -160,14 +162,14 @@ cmd:bizwithdraw(playerid, params[])
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: /bizwithdraw [сумма]");
 	}
 
-	if (amount < 1 || amount > till)
+	if(amount < 1 || amount > till)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "На счету бизнеса нет столько денег!");
 	}
 
-	if (gasStation)
+	if(gasStation)
 	{
-		if (!PlayerToPoint(100.0, playerid, SBizzInfo[biz][sbEntranceX], SBizzInfo[biz][sbEntranceY], SBizzInfo[biz][sbEntranceZ]))
+		if(!PlayerToPoint(100.0, playerid, SBizzInfo[biz][sbEntranceX], SBizzInfo[biz][sbEntranceY], SBizzInfo[biz][sbEntranceZ]))
 		{
 			return SendClientMessage(playerid, COLOR_WHITE, "Вы слишком далеко от вашего бизнеса!");
 		}
@@ -178,7 +180,7 @@ cmd:bizwithdraw(playerid, params[])
 	}
 	else
 	{
-		if (!PlayerToPoint(100.0, playerid, BizzInfo[biz][bExitX], BizzInfo[biz][bExitY], BizzInfo[biz][bExitZ]))
+		if(!PlayerToPoint(100.0, playerid, BizzInfo[biz][bExitX], BizzInfo[biz][bExitY], BizzInfo[biz][bExitZ]))
 		{
 			return SendClientMessage(playerid, COLOR_GRAD2, "Вам нужно быть внутри бизнеса!");
 		}
@@ -193,37 +195,47 @@ cmd:bizwithdraw(playerid, params[])
 	return SendClientMessage(playerid, 0x6495EDFF, "%s", text);
 }
 
+
 cmd:tpanel(playerid, params[])
 {
 	new workshop = PlayerInfo[playerid][pWorkshopKey];
 
-	if (workshop < 0 || workshop >= sizeof(AvtoInfo))
+	if(workshop < 0 || workshop >= sizeof(AvtoInfo))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "У вас нет автомастерской!");
 	}
 
-	if (!PlayerToPoint(15.0, playerid, AvtoInfo[workshop][abEntranceX], AvtoInfo[workshop][abEntranceY], AvtoInfo[workshop][abEntranceZ]))
+	if(!PlayerToPoint(15.0, playerid, AvtoInfo[workshop][abEntranceX], AvtoInfo[workshop][abEntranceY], AvtoInfo[workshop][abEntranceZ]))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Вы слишком далеко от вашей мастерской!");
 	}
 
-	Dialog_Open(playerid, Dialog:Dlg_ControlPanel, DIALOG_STYLE:DIALOG_STYLE_LIST, "Панель управления", "{D1DBD0}[1] Перевести на счёт аренды\n{FEBC41}[2] Пополнить счёт автомастерской\n{D1DBD0}[3] Снять деньги с мастерской\n{D1DBD0}[4] Установить зар. плату", "Выбрать", "Отмена");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_ControlPanel,
+		DIALOG_STYLE:DIALOG_STYLE_LIST,
+		"Панель управления",
+		"{D1DBD0}[1] Перевести на счёт аренды\n{FEBC41}[2] Пополнить счёт автомастерской\n{D1DBD0}[3] Снять деньги с мастерской\n{D1DBD0}[4] Установить зар. плату",
+		"Выбрать",
+		"Отмена"
+	);
 
 	return 1;
 }
+
 
 cmd:bizstats(playerid, params[])
 {
 	new key = PlayerInfo[playerid][pBusinessKey];
 
-	if (key == NO_BUSINESS)
+	if(key == NO_BUSINESS)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 	}
 
-	if (key >= 100)
+	if(key >= 100)
 	{
-		if (key - 100 >= sizeof(SBizzInfo))
+		if(key - 100 >= sizeof(SBizzInfo))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 		}
@@ -232,7 +244,7 @@ cmd:bizstats(playerid, params[])
 	}
 	else
 	{
-		if (key >= sizeof(BizzInfo))
+		if(key >= sizeof(BizzInfo))
 		{
 			return SendClientMessage(playerid, COLOR_GREY, "У вас нет бизнеса!");
 		}
@@ -243,18 +255,19 @@ cmd:bizstats(playerid, params[])
 	return 1;
 }
 
+
 cmd:bizlock(playerid, params[])
 {
 	new key = PlayerInfo[playerid][pBusinessKey];
 
-	for (new i; i < sizeof(BizzInfo); i++)
+	for(new i; i < sizeof(BizzInfo); i++)
 	{
-		if (!PlayerToPoint(3.0, playerid, BizzInfo[i][bEntranceX], BizzInfo[i][bEntranceY], BizzInfo[i][bEntranceZ]) && !PlayerToPoint(3.0, playerid, BizzInfo[i][bExitX], BizzInfo[i][bExitY], BizzInfo[i][bExitZ]))
+		if(!PlayerToPoint(3.0, playerid, BizzInfo[i][bEntranceX], BizzInfo[i][bEntranceY], BizzInfo[i][bEntranceZ]) && !PlayerToPoint(3.0, playerid, BizzInfo[i][bExitX], BizzInfo[i][bExitY], BizzInfo[i][bExitZ]))
 		{
 			continue;
 		}
 
-		if (key != i && !(PlayerInfo[playerid][pMember] == 2 && PlayerInfo[playerid][pRank] >= 5))
+		if(key != i && !(PlayerInfo[playerid][pMember] == 2 && PlayerInfo[playerid][pRank] >= 5))
 		{
 			return SendClientMessage(playerid, COLOR_GRAD1, "Бизнес закрыт");
 		}
@@ -265,14 +278,14 @@ cmd:bizlock(playerid, params[])
 		return SendClientMessage(playerid, COLOR_GRAD1, "%s", BizzInfo[i][bLocked] ? "Вы закрыли бизнес" : "Вы открыли бизнес");
 	}
 
-	for (new i; i < sizeof(SBizzInfo); i++)
+	for(new i; i < sizeof(SBizzInfo); i++)
 	{
-		if (!PlayerToPoint(3.0, playerid, SBizzInfo[i][sbEntranceX], SBizzInfo[i][sbEntranceY], SBizzInfo[i][sbEntranceZ]))
+		if(!PlayerToPoint(3.0, playerid, SBizzInfo[i][sbEntranceX], SBizzInfo[i][sbEntranceY], SBizzInfo[i][sbEntranceZ]))
 		{
 			continue;
 		}
 
-		if (key != i + 100)
+		if(key != i + 100)
 		{
 			return SendClientMessage(playerid, COLOR_WHITE, "Данный бизнес закрыт!");
 		}
@@ -286,37 +299,38 @@ cmd:bizlock(playerid, params[])
 	return 1;
 }
 
+
 cmd:buybiz(playerid, params[])
 {
-	if (PlayerInfo[playerid][pBusinessKey] != NO_BUSINESS)
+	if(PlayerInfo[playerid][pBusinessKey] != NO_BUSINESS)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "У вас уже есть бизнес, введите /sellbiz чтобы его продать.");
 	}
 
-	if (PlayerInfo[playerid][pMember] != 0)
+	if(PlayerInfo[playerid][pMember] != 0)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Бизнесы могут покупать только граждане");
 	}
 
-	if (PlayerInfo[playerid][pBusinessLicense] == 0)
+	if(PlayerInfo[playerid][pBusinessLicense] == 0)
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "У Вас нет лицензии на бизнес");
 	}
 
-	for (new b; b < sizeof(SBizzInfo); b++)
+	for(new b; b < sizeof(SBizzInfo); b++)
 	{
-		if (!PlayerToPoint(10.0, playerid, SBizzInfo[b][sbEntranceX], SBizzInfo[b][sbEntranceY], SBizzInfo[b][sbEntranceZ]) || SBizzInfo[b][sbOwned] != 0)
+		if(!PlayerToPoint(10.0, playerid, SBizzInfo[b][sbEntranceX], SBizzInfo[b][sbEntranceY], SBizzInfo[b][sbEntranceZ]) || SBizzInfo[b][sbOwned] != 0)
 		{
 			continue;
 		}
 
-		if (PlayerInfo[playerid][pBank] < SBizzInfo[b][sbBuyPrice])
+		if(PlayerInfo[playerid][pBank] < SBizzInfo[b][sbBuyPrice])
 		{
 			return SendClientMessage(playerid, COLOR_WHITE, "На Вашем счету в банке нет столько денег!");
 		}
 
 		new
-			
+
 			label[96];
 
 		PlayerInfo[playerid][pBusinessKey] = b + 100;
@@ -341,11 +355,12 @@ cmd:buybiz(playerid, params[])
 	return 1;
 }
 
+
 cmd:bizmafia(playerid, params[])
 {
 	new key = PlayerInfo[playerid][pBusinessKey];
 
-	if (key < 100 || key - 100 >= sizeof(SBizzInfo))
+	if(key < 100 || key - 100 >= sizeof(SBizzInfo))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не бизнесмен");
 	}
@@ -357,7 +372,7 @@ cmd:bizmafia(playerid, params[])
 		return SendClientMessage(playerid, COLOR_WHITE, "0- Yakuza, 1- RM, 2- LCN, 3 - Нет");
 	}
 
-	switch (item)
+	switch(item)
 	{
 		case 0:
 		{
@@ -394,7 +409,7 @@ cmd:warehouse(playerid, params[])
 {
 	new text[96];
 
-	switch (PlayerInfo[playerid][pMember])
+	switch(PlayerInfo[playerid][pMember])
 	{
 		case 19: format(text, sizeof text, "На складе Зоны 51 армии: %i/50000 матов", armmatbi);
 		case 2: format(text, sizeof text, "На складе FBI %i матов", fbimats);
@@ -412,18 +427,18 @@ cmd:warehouse(playerid, params[])
 		case 18: format(text, sizeof text, "На складе вашей банды %i матов", rifamatbi);
 	}
 
-	if (text[0] != EOS)
+	if(text[0] != EOS)
 	{
 		SendClientMessage(playerid, 0x6495EDFF, "%s", text);
 
 		// legacy: only the Area 51 and FBI members fall through to the admin overview
-		if (PlayerInfo[playerid][pMember] != 19 && PlayerInfo[playerid][pMember] != 2)
+		if(PlayerInfo[playerid][pMember] != 19 && PlayerInfo[playerid][pMember] != 2)
 		{
 			return 1;
 		}
 	}
 
-	if (PlayerInfo[playerid][pAdmin] < 3)
+	if(PlayerInfo[playerid][pAdmin] < 3)
 	{
 		return 1;
 	}

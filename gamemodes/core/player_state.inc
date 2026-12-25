@@ -12,13 +12,14 @@ public SetPlayerCriminal(playerid,declare,const reason[])
 	if(IsPlayerConnected(playerid))
 	{
 		PlayerInfo[playerid][pCrimes] += 1;
-		
+
 		new turner[MAX_PLAYER_NAME];
 		new turnmes[128];
 		new points = WantedPoints[playerid];
+
 		strmid(PlayerCrime[playerid][pAccusedof], reason, 0, strlen(reason), 255);
-		
-		if (declare == NO_PLAYER)
+
+		if(declare == NO_PLAYER)
 		{
 			format(turner, sizeof(turner), "Неизвестный");
 			strmid(PlayerCrime[playerid][pVictim], turner, 0, strlen(turner), 255);
@@ -45,11 +46,17 @@ public SetPlayerCriminal(playerid,declare,const reason[])
 			if(points > 0)
 			{
 				new yesno;
+
 				if(points == 1) { WantedLevel[playerid] = 1; yesno = 1; WantedTime[playerid] = 300; }
+
 				else if(points == 2) { WantedLevel[playerid] = 2; yesno = 1; WantedTime[playerid] = 600; }
+
 				else if(points == 3) { WantedLevel[playerid] = 3; yesno = 1; WantedTime[playerid] = 900; }
+
 				else if(points == 4) { WantedLevel[playerid] = 4; yesno = 1; WantedTime[playerid] = 1200; }
+
 				else if(points == 5) { WantedLevel[playerid] = 5; yesno = 1; WantedTime[playerid] = 1500; }
+
 				else if(points >= 6) { WantedLevel[playerid] = 6; yesno = 1; WantedTime[playerid] = 1800; }
 				if(WantedLevel[playerid] >= 1){		  }
 				if(yesno)
@@ -60,7 +67,14 @@ public SetPlayerCriminal(playerid,declare,const reason[])
 					{
 						if(PlayerInfo[i][pMember] == 1 ||PlayerInfo[i][pLeader] == 1 || PlayerInfo[i][pMember] == 10 ||PlayerInfo[i][pLeader] == 10 || PlayerInfo[i][pMember] == 2 ||PlayerInfo[i][pLeader] == 2 || PlayerInfo[i][pMember] == 3 || PlayerInfo[i][pLeader] == 3 || PlayerInfo[i][pMember] == 19 || PlayerInfo[i][pLeader] == 19 || PlayerInfo[i][pMember] == 21 || PlayerInfo[i][pLeader] == 21)
 						{
-							format(cbjstore, sizeof(turnmes), "Рация: Сообщает: %s. Преступление: %s. Подозреваемый: %s",turner,reason,PlayerInfo[playerid][pName]);
+							format(
+								cbjstore,
+								sizeof(turnmes),
+								"Рация: Сообщает: %s. Преступление: %s. Подозреваемый: %s",
+								turner,
+								reason,
+								PlayerInfo[playerid][pName]
+							);
 							SendClientMessage(i, 0xFEBC41AA, "%s", cbjstore);
 						}
 					}
@@ -68,6 +82,7 @@ public SetPlayerCriminal(playerid,declare,const reason[])
 			}
 		}
 	}
+
 	return 1;
 }
 
@@ -103,5 +118,6 @@ public SetPlayerToTeamColor(playerid)//ЦВЕТА Фракциям
 		case 21: SetPlayerColor(playerid, COLOR_DBLUE);
 		case 22: SetPlayerColor(playerid, COLOR_ISPOLZUY);
 	}
+
 	return 1;
 }

@@ -14,6 +14,7 @@ public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
 	SetVehicleParamsForPlayer(vehicleid, playerid, 0, gCarLock[vehicleid]);
 	PlayerPlaySound(playerid, 1145, 0.0, 0.0, 0.0);
 	Refueling[playerid] = 0;
+
 	return 1;
 }
 
@@ -52,7 +53,7 @@ hook OnPlayerStateChange@1(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 
 		new surf_car = GetPlayerVehicleID(playerid);
 
-		if (surf_car > 0 && surf_car < MAX_VEHICLES)
+		if(surf_car > 0 && surf_car < MAX_VEHICLES)
 		{
 			g_surf_car[playerid] = surf_car;
 			g_surf_guard[surf_car] = 1;
@@ -125,7 +126,7 @@ hook OnPlayerStateChange@2(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 			PlayerTextDrawHide(playerid, KMShow[playerid]);
 			return Y_HOOKS_BREAK_RETURN_1;
 		}
-		if (Live_Partner(playerid, 0) != INVALID_PLAYER_ID || Live_Partner(playerid, 1) != INVALID_PLAYER_ID || Live_Partner(playerid, 2) != INVALID_PLAYER_ID)
+		if(Live_Partner(playerid, 0) != INVALID_PLAYER_ID || Live_Partner(playerid, 1) != INVALID_PLAYER_ID || Live_Partner(playerid, 2) != INVALID_PLAYER_ID)
 		{
 			Live_End(playerid);
 
@@ -154,6 +155,7 @@ hook OnPlayerStateChange@2(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 hook OnPlayerStateChange@3(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstate)
 {
 	new tacha = GetPlayerVehicleID(playerid);
+
 	if(newstate == PLAYER_STATE_DRIVER)//если входит в авто мы показываем ему текстдрав
 	{
 		if(PlayerKarting[playerid] == 0)
@@ -220,6 +222,7 @@ hook OnPlayerStateChange@5(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 	if(newstate == PLAYER_STATE_ONFOOT)
 	{
 		new Veh = g_last_vehicle[playerid];
+
 		if(TransportDuty[playerid] > 0)
 		{
 			TransportDuty[playerid] = 0; // the fare is cleared below, a new shift starts with /fare
@@ -345,7 +348,7 @@ static g_veh_access_count;
 
 static VehAccess_Add(first, last, kind, value, color, const text[])
 {
-	if (g_veh_access_count >= sizeof g_veh_access)
+	if(g_veh_access_count >= sizeof g_veh_access)
 	{
 		return 0;
 	}
@@ -399,32 +402,34 @@ stock VehAccess_Init()
 // Removes the player from a vehicle he is not allowed to drive
 stock VehAccess_Check(playerid, vehicleid)
 {
-	for (new i = 0; i < g_veh_access_count; i++)
+	for(new i = 0; i < g_veh_access_count; i++)
 	{
-		if (vehicleid < g_veh_access[i][vaFirst] || vehicleid > g_veh_access[i][vaLast])
+		if(vehicleid < g_veh_access[i][vaFirst] || vehicleid > g_veh_access[i][vaLast])
 		{
 			continue;
 		}
 
 		new bool:allowed;
 
-		switch (g_veh_access[i][vaKind])
+		switch(g_veh_access[i][vaKind])
 		{
 			case 0:
 			{
 				allowed = (PlayerInfo[playerid][pLeader] == g_veh_access[i][vaValue] || PlayerInfo[playerid][pMember] == g_veh_access[i][vaValue]);
 			}
+
 			case 1:
 			{
 				allowed = (PlayerInfo[playerid][pMember] == g_veh_access[i][vaValue]);
 			}
+
 			default:
 			{
 				allowed = (PlayerInfo[playerid][pJob] == g_veh_access[i][vaValue] && PlayerInfo[playerid][pMember] == 0);
 			}
 		}
 
-		if (!allowed)
+		if(!allowed)
 		{
 			SendClientMessage(playerid, g_veh_access[i][vaColor], "%s", g_veh_access[i][vaText]);
 			RemovePlayerFromVehicleRich(playerid);
@@ -451,9 +456,10 @@ stock Drv_Special(playerid, newcar)
 	}
 	if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 520)//Гидра
 	{
-		if (PlayerInfo[playerid][pMember] == 3 && PlayerInfo[playerid][pRank] == 16 || PlayerInfo[playerid][pLeader] == 19 && PlayerInfo[playerid][pRank] == 16) { }
+		if(PlayerInfo[playerid][pMember] == 3 && PlayerInfo[playerid][pRank] == 16 || PlayerInfo[playerid][pLeader] == 19 && PlayerInfo[playerid][pRank] == 16) { }
 		else {
 			new Float:slx, Float:sly, Float:slz;
+
 			GetPlayerPos(playerid, slx, sly, slz);
 			SetPlayerPos(playerid, slx, sly, slz+5);
 			RemovePlayerFromVehicleRich(playerid);
@@ -462,9 +468,10 @@ stock Drv_Special(playerid, newcar)
 	}
 	if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 425)//Апач
 	{
-		if (PlayerInfo[playerid][pMember] == 3 && PlayerInfo[playerid][pRank] == 16|| PlayerInfo[playerid][pLeader] == 19 && PlayerInfo[playerid][pRank] == 16) { }
+		if(PlayerInfo[playerid][pMember] == 3 && PlayerInfo[playerid][pRank] == 16|| PlayerInfo[playerid][pLeader] == 19 && PlayerInfo[playerid][pRank] == 16) { }
 		else {
 			new Float:slx, Float:sly, Float:slz;
+
 			GetPlayerPos(playerid, slx, sly, slz);
 			SetPlayerPos(playerid, slx, sly, slz+5);
 			RemovePlayerFromVehicleRich(playerid);
@@ -472,9 +479,10 @@ stock Drv_Special(playerid, newcar)
 	}
 	if(GetVehicleModel(GetPlayerVehicleID(playerid)) == 432)//Танк
 	{
-		if (PlayerInfo[playerid][pMember] == 3 && PlayerInfo[playerid][pRank] == 16|| PlayerInfo[playerid][pLeader] == 19 && PlayerInfo[playerid][pRank] == 16) { }
+		if(PlayerInfo[playerid][pMember] == 3 && PlayerInfo[playerid][pRank] == 16|| PlayerInfo[playerid][pLeader] == 19 && PlayerInfo[playerid][pRank] == 16) { }
 		else {
 			new Float:slx, Float:sly, Float:slz;
+
 			GetPlayerPos(playerid, slx, sly, slz);
 			SetPlayerPos(playerid, slx, sly, slz+5);
 			RemovePlayerFromVehicleRich(playerid);
@@ -482,11 +490,12 @@ stock Drv_Special(playerid, newcar)
 	}
 }
 
+
 stock Drv_Licence(playerid, newcar)
 {
 	if(newcar == mavlic)
 	{
-		if (PlayerInfo[playerid][pMember] == 11) { }
+		if(PlayerInfo[playerid][pMember] == 11) { }
 		else
 		{
 			SendClientMessage(playerid,COLOR_GREY,"Вы не школьный инструктор!");
@@ -495,7 +504,7 @@ stock Drv_Licence(playerid, newcar)
 	}
 	if(newcar >= liccar[0] && newcar <= liccar[9])
 	{
-		if (PlayerInfo[playerid][pMember] == 11 || TakingLesson[playerid] == 1 ) { }
+		if(PlayerInfo[playerid][pMember] == 11 || TakingLesson[playerid] == 1 ) { }
 		else
 		{
 			SendClientMessage(playerid,COLOR_GREY,"Вы не школьный инструктор!");
@@ -522,12 +531,14 @@ stock Drv_Licence(playerid, newcar)
 			pLessonCar[playerid] = CHECKPOINT_1;
 			Cp_SetRace(playerid,CP_TYPE:0,-2056.8748,-97.6126,32.9113,-2047.1299,-82.7046,32.9072,5.0);
 			static pdddialog[2148];
+
 			format(pdddialog,sizeof(pdddialog), "%s%s%s%s%s%s%s%s%s%s%s%s%s",
 				pdddialogMSG[0],pdddialogMSG[1],pdddialogMSG[2],pdddialogMSG[3],pdddialogMSG[4],pdddialogMSG[5],pdddialogMSG[6],pdddialogMSG[7],pdddialogMSG[8],pdddialogMSG[9],pdddialogMSG[10],pdddialogMSG[11],pdddialogMSG[12]);
 			Dialog_Open(playerid, Dialog:Dlg_TrafficRules,DIALOG_STYLE:DIALOG_STYLE_MSGBOX,"Правила дорожного движения", pdddialog, "Ок", "");
 		}
 	}
 }
+
 
 stock Drv_Rent(playerid, newcar)
 {
@@ -558,6 +569,7 @@ stock Drv_Rent(playerid, newcar)
 		}
 	}
 }
+
 
 stock Drv_Craft(playerid, newcar)
 {
@@ -593,6 +605,7 @@ stock Drv_Craft(playerid, newcar)
 	//----------------------------------------------[Ls news cars]--------------------------------------//Проверка на машину фракции
 	//======================================(Инкассаторы)============================
 }
+
 
 stock Drv_Incos(playerid)
 {
@@ -674,6 +687,7 @@ stock Drv_Incos(playerid)
 	return -1;
 }
 
+
 stock Drv_Trucks(playerid, newcar)
 {
 	new string[90];
@@ -739,6 +753,7 @@ stock Drv_Trucks(playerid, newcar)
 	return -1;
 }
 
+
 stock Drv_Bus(playerid, newcar)
 {
 	new string[90];
@@ -771,7 +786,7 @@ stock Drv_Bus(playerid, newcar)
 	//-------------------------------------------[RIFA Cars]--------------------------------
 	if(newcar >= matscar[0] && newcar <= matscar[2])
 	{
-		if (PlayerInfo[playerid][pMember] == 19 || proverkaforma[playerid] == 1) { }
+		if(PlayerInfo[playerid][pMember] == 19 || proverkaforma[playerid] == 1) { }
 		else
 		{
 			SendClientMessage(playerid, COLOR_GREY, "Вы не солдат Зоны 51!");
@@ -789,6 +804,7 @@ stock Drv_Bus(playerid, newcar)
 	}
 }
 
+
 hook OnPlayerStateChange@7(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstate)
 {
 	new ret;
@@ -796,19 +812,20 @@ hook OnPlayerStateChange@7(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 	if(newstate == PLAYER_STATE_DRIVER) //buggy dont finnish
 	{// 38 / 49 / 56 = SS
 		new newcar = GetPlayerVehicleID(playerid);
+
 		Drv_Special(playerid, newcar);
 		Drv_Licence(playerid, newcar);
 		Drv_Rent(playerid, newcar);
 		Drv_Craft(playerid, newcar);
 		ret = Drv_Incos(playerid);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
 		ret = Drv_Trucks(playerid, newcar);
 
-		if (ret != -1)
+		if(ret != -1)
 		{
 			return ret;
 		}
@@ -824,6 +841,7 @@ hook OnPlayerStateChange@8(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 	if(newstate == PLAYER_STATE_SPAWNED)
 	{
 		new Float: lwx, Float:lwy, Float:lwz;
+
 		GetPlayerPos(playerid, lwx, lwy, lwz);
 		if((lwz > 530.0 && PlayerInfo[playerid][pInterior] == 0) || PlayerToPoint(1000.0, playerid, -1041.9,-1868.4,79.1)) //the highest land point in sa = 526.8
 		{
@@ -832,6 +850,7 @@ hook OnPlayerStateChange@8(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 		if(WantedPoints[playerid] > 0)
 		{
 			new diecash = 0;
+
 			while(WantedPoints[playerid] > 0)
 			{
 				diecash += 500;
@@ -849,7 +868,6 @@ hook OnPlayerStateChange@8(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
 }
 
 
-
 public OnPlayerExitVehicle(playerid, vehicleid)
 {
 	if(PEfir[playerid] != 255)
@@ -864,6 +882,7 @@ public OnPlayerExitVehicle(playerid, vehicleid)
 		SendClientMessage(playerid, COLOR_WHITE, "Вы вышли из прямого эфира");
 	}
 	new Veh = GetPlayerVehicleID(playerid);
+
 	if(PlayerKarting[playerid] != 0)
 	{
 		SendClientMessage(playerid, COLOR_NEWS, "Вы были дисквалифицированы!");
@@ -908,6 +927,7 @@ public OnPlayerExitVehicle(playerid, vehicleid)
 	{
 		Label_Free(taxiLabel3d[Veh]);
 	}
+
 	return 1;
 }
 
@@ -922,8 +942,10 @@ public OnVehicleMod(playerid,vehicleid,componentid)
 		SendAdminMessage(COLOR_YELLOW, string);
 		RemoveVehicleComponent(vehicleid,componentid);
 	}
+
 	return 1;
 }
+
 
 public OnVehicleSpawn(vehicleid)
 {
@@ -948,12 +970,15 @@ public OnVehicleSpawn(vehicleid)
 			}
 		}
 	}
+
 	return true;
 }
+
 
 public OnVehicleDamageStatusUpdate(vehicleid, playerid)
 {
 	new Float: carhp;
+
 	//	new caridpl = GetPlayerVehicleID(playerid);
 	GetVehicleHealth(vehicleid, carhp);
 	foreach (new i : Player)
@@ -963,6 +988,7 @@ public OnVehicleDamageStatusUpdate(vehicleid, playerid)
 			new damage;
 
 			if(carhp > 300 && carhp < 500) damage = 2; // дымит
+
 			else if(carhp >= 500 && carhp < 700) damage = 1;
 
 			if(damage > 0)
@@ -973,5 +999,6 @@ public OnVehicleDamageStatusUpdate(vehicleid, playerid)
 			return 1;
 		}
 	}
+
 	return 1;
 }

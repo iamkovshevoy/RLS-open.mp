@@ -12,11 +12,12 @@ stock bool:Auth_IsBcrypt(const hash[])
 	return (hash[0] == '$' && hash[1] == '2');
 }
 
+
 stock bool:Auth_PasswordValid(playerid, const password[])
 {
 	new len = strlen(password);
 
-	if (len < AUTH_PASSWORD_MIN || len > AUTH_PASSWORD_MAX)
+	if(len < AUTH_PASSWORD_MIN || len > AUTH_PASSWORD_MAX)
 	{
 
 		SendClientMessage(playerid, COLOR_GRAD1, "Пароль должен быть от %i до %i символов!", AUTH_PASSWORD_MIN, AUTH_PASSWORD_MAX);
@@ -27,11 +28,12 @@ stock bool:Auth_PasswordValid(playerid, const password[])
 	return true;
 }
 
+
 stock bool:Auth_SecretValid(playerid, const secret[])
 {
 	new len = strlen(secret);
 
-	if (len < AUTH_SECRET_MIN || len > AUTH_SECRET_MAX)
+	if(len < AUTH_SECRET_MIN || len > AUTH_SECRET_MAX)
 	{
 
 		SendClientMessage(playerid, COLOR_GRAD1, "Ключ должен быть от %i до %i символов!", AUTH_SECRET_MIN, AUTH_SECRET_MAX);
@@ -71,12 +73,12 @@ static Bc_Remember(playerid, arg = 0)
 // Returns false (and keeps the dialog flow to the caller) if the password was rejected.
 stock bool:Auth_BeginRegister(playerid, const password[])
 {
-	if (g_auth_busy[playerid] || !g_acc_ready[playerid] || g_acc_id[playerid] > 0)
+	if(g_auth_busy[playerid] || !g_acc_ready[playerid] || g_acc_id[playerid] > 0)
 	{
 		return false;
 	}
 
-	if (!Auth_PasswordValid(playerid, password))
+	if(!Auth_PasswordValid(playerid, password))
 	{
 		return false;
 	}
@@ -89,12 +91,13 @@ stock bool:Auth_BeginRegister(playerid, const password[])
 	return true;
 }
 
+
 public Auth_OnRegisterHash(playerid, hashid)
 {
 	new session = g_bc_session[playerid];
 
 	printf("[auth] register: hash ready for %i (args: hashid %i, session %i; stored session %i; connected %i)", playerid, hashid, session, g_auth_session[playerid], _:IsPlayerConnected(playerid)); // audit auth trace
-	if (!Auth_SessionOk(playerid, session))
+	if(!Auth_SessionOk(playerid, session))
 	{
 		return 0;
 	}
@@ -111,9 +114,10 @@ public Auth_OnRegisterHash(playerid, hashid)
 	return 1;
 }
 
+
 public Auth_OnRegisterInserted(playerid, session, const hash[])
 {
-	if (!Auth_SessionOk(playerid, session))
+	if(!Auth_SessionOk(playerid, session))
 	{
 		return 0;
 	}
@@ -121,7 +125,7 @@ public Auth_OnRegisterInserted(playerid, session, const hash[])
 	g_auth_busy[playerid] = false;
 	printf("[auth] register: insert done for %i, rows %i, id %i", playerid, cache_affected_rows(), cache_insert_id()); // audit auth trace
 
-	if (cache_affected_rows() < 1 || cache_insert_id() <= 0)
+	if(cache_affected_rows() < 1 || cache_insert_id() <= 0)
 	{
 		SendClientMessage(playerid, COLOR_LIGHTRED, "Не удалось создать аккаунт: ник уже занят.");
 		DelayKick(playerid);
@@ -152,12 +156,12 @@ public Auth_OnRegisterInserted(playerid, session, const hash[])
 // Returns false when the attempt was not started. Wrong password / unknown account kicks, as before.
 stock bool:Auth_BeginLogin(playerid, const password[])
 {
-	if (g_auth_busy[playerid])
+	if(g_auth_busy[playerid])
 	{
 		return false;
 	}
 
-	if (!g_acc_ready[playerid])
+	if(!g_acc_ready[playerid])
 	{
 		// the account lookup has not finished yet, ask for the password again
 		Auth_ShowEntry(playerid);
@@ -165,7 +169,7 @@ stock bool:Auth_BeginLogin(playerid, const password[])
 		return false;
 	}
 
-	if (g_acc_id[playerid] <= 0 || !Auth_IsBcrypt(g_acc_hash[playerid]))
+	if(g_acc_id[playerid] <= 0 || !Auth_IsBcrypt(g_acc_hash[playerid]))
 	{
 		Auth_LoginFailed(playerid);
 
@@ -180,23 +184,33 @@ stock bool:Auth_BeginLogin(playerid, const password[])
 	return true;
 }
 
+
 stock Auth_LoginFailed(playerid)
 {
-	Dialog_Open(playerid, Dialog:Dlg_InfoOnly, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Пароль не верный!", "{FF6347}Вы были кикнуты с сервера\nПричина: 'Не верный пароль'\nВведите '/q', чтобы выйти", "Ок", "");
+	Dialog_Open(
+		playerid,
+		Dialog:Dlg_InfoOnly,
+		DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+		"Пароль не верный!",
+		"{FF6347}Вы были кикнуты с сервера\nПричина: 'Не верный пароль'\nВведите '/q', чтобы выйти",
+		"Ок",
+		""
+	);
 	DelayKick(playerid);
 }
+
 
 public Auth_OnLoginVerify(playerid, bool:success)
 {
 	new session = g_bc_session[playerid], accountid = g_bc_account[playerid];
 
 	printf("[auth] login: verify result %i for %i (args: session %i, account %i; stored session %i, account %i)", _:success, playerid, session, accountid, g_auth_session[playerid], g_acc_id[playerid]); // audit auth trace
-	if (!Auth_AccountOk(playerid, session, accountid))
+	if(!Auth_AccountOk(playerid, session, accountid))
 	{
 		return 0;
 	}
 
-	if (!success)
+	if(!success)
 	{
 		g_auth_busy[playerid] = false;
 		Auth_LoginFailed(playerid);
@@ -213,16 +227,17 @@ public Auth_OnLoginVerify(playerid, bool:success)
 	return 1;
 }
 
+
 public Auth_OnLoaded(playerid, session, accountid)
 {
-	if (!Auth_AccountOk(playerid, session, accountid))
+	if(!Auth_AccountOk(playerid, session, accountid))
 	{
 		return 0;
 	}
 
 	g_auth_busy[playerid] = false;
 
-	if (cache_num_rows() != 1)
+	if(cache_num_rows() != 1)
 	{
 		print("[auth] account row is missing after a successful password check");
 		DelayKick(playerid);
@@ -234,17 +249,17 @@ public Auth_OnLoaded(playerid, session, accountid)
 	Acc_Fill(playerid);
 
 	// property keys outside of their tables (old 255 markers, broken rows) mean "nothing": every later index use relies on this
-	if (PlayerInfo[playerid][pHouseKey] < 0 || PlayerInfo[playerid][pHouseKey] >= sizeof(HouseInfo))
+	if(PlayerInfo[playerid][pHouseKey] < 0 || PlayerInfo[playerid][pHouseKey] >= sizeof(HouseInfo))
 	{
 		PlayerInfo[playerid][pHouseKey] = NO_HOUSE;
 	}
 
-	if (!((PlayerInfo[playerid][pBusinessKey] >= 0 && PlayerInfo[playerid][pBusinessKey] < sizeof(BizzInfo)) || (PlayerInfo[playerid][pBusinessKey] >= 100 && PlayerInfo[playerid][pBusinessKey] - 100 < sizeof(SBizzInfo))))
+	if(!((PlayerInfo[playerid][pBusinessKey] >= 0 && PlayerInfo[playerid][pBusinessKey] < sizeof(BizzInfo)) || (PlayerInfo[playerid][pBusinessKey] >= 100 && PlayerInfo[playerid][pBusinessKey] - 100 < sizeof(SBizzInfo))))
 	{
 		PlayerInfo[playerid][pBusinessKey] = NO_BUSINESS;
 	}
 
-	if (PlayerInfo[playerid][pWorkshopKey] < 0 || PlayerInfo[playerid][pWorkshopKey] >= sizeof(AvtoInfo))
+	if(PlayerInfo[playerid][pWorkshopKey] < 0 || PlayerInfo[playerid][pWorkshopKey] >= sizeof(AvtoInfo))
 	{
 		PlayerInfo[playerid][pWorkshopKey] = NO_WORKSHOP;
 	}
@@ -262,12 +277,12 @@ public Auth_OnLoaded(playerid, session, accountid)
 
 stock bool:Auth_BeginChange(playerid, const password[], source)
 {
-	if (g_auth_busy[playerid] || g_acc_id[playerid] <= 0)
+	if(g_auth_busy[playerid] || g_acc_id[playerid] <= 0)
 	{
 		return false;
 	}
 
-	if (!Auth_PasswordValid(playerid, password))
+	if(!Auth_PasswordValid(playerid, password))
 	{
 		return false;
 	}
@@ -279,11 +294,12 @@ stock bool:Auth_BeginChange(playerid, const password[], source)
 	return true;
 }
 
+
 public Auth_OnChangeHash(playerid, hashid)
 {
 	new session = g_bc_session[playerid], source = g_bc_arg[playerid], accountid = g_bc_account[playerid];
 
-	if (!Auth_AccountOk(playerid, session, accountid))
+	if(!Auth_AccountOk(playerid, session, accountid))
 	{
 		return 0;
 	}
@@ -294,12 +310,13 @@ public Auth_OnChangeHash(playerid, hashid)
 
 	bcrypt_get_hash(hash);
 	mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `password_hash` = '%e' WHERE `id` = %i", hash, accountid);
+
 	mysql_tquery(g_sql, query);
 
 	g_acc_hash[playerid][0] = EOS;
 	strcat(g_acc_hash[playerid], hash, BCRYPT_HASH_LENGTH);
 
-	if (source == AUTH_CHANGE_NICK)
+	if(source == AUTH_CHANGE_NICK)
 	{
 		OnPlayerUpdateRL(playerid);
 		SendClientMessage(playerid, COLOR_YELLOW2, "Пропишите Ваш новый ник в окне Samp");
@@ -321,30 +338,46 @@ public Auth_OnChangeHash(playerid, hashid)
 
 stock Auth_ShowPinDialog(playerid)
 {
-	if (g_acc_pin_hash[playerid][0])
+	if(g_acc_pin_hash[playerid][0])
 	{
-		Dialog_Open(playerid, Dialog:Dlg_AdminPin, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Доступ администратора", "Введите PIN административной панели", "Ок", "Отмена");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_AdminPin,
+			DIALOG_STYLE:DIALOG_STYLE_INPUT,
+			"Доступ администратора",
+			"Введите PIN административной панели",
+			"Ок",
+			"Отмена"
+		);
 	}
 	else
 	{
-		Dialog_Open(playerid, Dialog:Dlg_AdminPin, DIALOG_STYLE:DIALOG_STYLE_INPUT, "Доступ администратора", "PIN ещё не задан.\nПридумайте PIN (4-32 символа) и введите его:", "Ок", "Отмена");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_AdminPin,
+			DIALOG_STYLE:DIALOG_STYLE_INPUT,
+			"Доступ администратора",
+			"PIN ещё не задан.\nПридумайте PIN (4-32 символа) и введите его:",
+			"Ок",
+			"Отмена"
+		);
 	}
 }
 
 // Starts hashing of a new PIN / IP key. Returns false if it was refused (busy, no account, bad length).
 stock bool:Auth_BeginSecretSet(playerid, kind, const secret[])
 {
-	if (g_auth_busy[playerid] || g_acc_id[playerid] <= 0)
+	if(g_auth_busy[playerid] || g_acc_id[playerid] <= 0)
 	{
 		return false;
 	}
 
-	if (kind != AUTH_SECRET_PIN && kind != AUTH_SECRET_IPKEY)
+	if(kind != AUTH_SECRET_PIN && kind != AUTH_SECRET_IPKEY)
 	{
 		return false;
 	}
 
-	if (!Auth_SecretValid(playerid, secret))
+	if(!Auth_SecretValid(playerid, secret))
 	{
 		return false;
 	}
@@ -356,11 +389,12 @@ stock bool:Auth_BeginSecretSet(playerid, kind, const secret[])
 	return true;
 }
 
+
 public Auth_OnSecretHash(playerid, hashid)
 {
 	new session = g_bc_session[playerid], kind = g_bc_arg[playerid], accountid = g_bc_account[playerid];
 
-	if (!Auth_AccountOk(playerid, session, accountid))
+	if(!Auth_AccountOk(playerid, session, accountid))
 	{
 		return 0;
 	}
@@ -371,14 +405,15 @@ public Auth_OnSecretHash(playerid, hashid)
 
 	bcrypt_get_hash(hash);
 
-	if (kind == AUTH_SECRET_PIN)
+	if(kind == AUTH_SECRET_PIN)
 	{
 		mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `admin_pin_hash` = '%e' WHERE `id` = %i", hash, accountid);
+
 		mysql_tquery(g_sql, query);
 		g_acc_pin_hash[playerid][0] = EOS;
 		strcat(g_acc_pin_hash[playerid], hash, BCRYPT_HASH_LENGTH);
 
-		if (adminAccess[playerid] != 1 && PlayerInfo[playerid][pAdmin] > 0)
+		if(adminAccess[playerid] != 1 && PlayerInfo[playerid][pAdmin] > 0)
 		{
 			Auth_PinGranted(playerid);
 		}
@@ -391,6 +426,7 @@ public Auth_OnSecretHash(playerid, hashid)
 	}
 
 	mysql_format(g_sql, query, sizeof query, "UPDATE `"ACC_TABLE"` SET `ip_key_hash` = '%e' WHERE `id` = %i", hash, accountid);
+
 	mysql_tquery(g_sql, query);
 	g_acc_ipkey_hash[playerid][0] = EOS;
 	strcat(g_acc_ipkey_hash[playerid], hash, BCRYPT_HASH_LENGTH);
@@ -404,12 +440,12 @@ public Auth_OnSecretHash(playerid, hashid)
 // Returns false if the check was not started; the caller keeps its own flow in that case.
 stock bool:Auth_BeginSecretCheck(playerid, kind, const secret[])
 {
-	if (g_auth_busy[playerid] || g_acc_id[playerid] <= 0)
+	if(g_auth_busy[playerid] || g_acc_id[playerid] <= 0)
 	{
 		return false;
 	}
 
-	if (kind == AUTH_SECRET_PIN && g_acc_pin_hash[playerid][0])
+	if(kind == AUTH_SECRET_PIN && g_acc_pin_hash[playerid][0])
 	{
 		g_auth_busy[playerid] = true;
 		Bc_Remember(playerid, kind);
@@ -418,7 +454,7 @@ stock bool:Auth_BeginSecretCheck(playerid, kind, const secret[])
 		return true;
 	}
 
-	if (kind == AUTH_SECRET_IPKEY && g_acc_ipkey_hash[playerid][0])
+	if(kind == AUTH_SECRET_IPKEY && g_acc_ipkey_hash[playerid][0])
 	{
 		g_auth_busy[playerid] = true;
 		Bc_Remember(playerid, kind);
@@ -430,20 +466,21 @@ stock bool:Auth_BeginSecretCheck(playerid, kind, const secret[])
 	return false;
 }
 
+
 public Auth_OnSecretVerify(playerid, bool:success)
 {
 	new session = g_bc_session[playerid], kind = g_bc_arg[playerid], accountid = g_bc_account[playerid];
 
-	if (!Auth_AccountOk(playerid, session, accountid))
+	if(!Auth_AccountOk(playerid, session, accountid))
 	{
 		return 0;
 	}
 
 	g_auth_busy[playerid] = false;
 
-	if (kind == AUTH_SECRET_PIN)
+	if(kind == AUTH_SECRET_PIN)
 	{
-		if (success && PlayerInfo[playerid][pAdmin] > 0)
+		if(success && PlayerInfo[playerid][pAdmin] > 0)
 		{
 			Auth_PinGranted(playerid);
 		}
@@ -455,9 +492,17 @@ public Auth_OnSecretVerify(playerid, bool:success)
 		return 1;
 	}
 
-	if (!success)
+	if(!success)
 	{
-		Dialog_Open(playerid, Dialog:Dlg_InfoOnly, DIALOG_STYLE:DIALOG_STYLE_MSGBOX, "Ошибка", "{FF6347}Вы были кикнуты с сервера\nПричина: 'Не верный ключ безопасности'\nВведите '/q', чтобы выйти", "Ок", "");
+		Dialog_Open(
+			playerid,
+			Dialog:Dlg_InfoOnly,
+			DIALOG_STYLE:DIALOG_STYLE_MSGBOX,
+			"Ошибка",
+			"{FF6347}Вы были кикнуты с сервера\nПричина: 'Не верный ключ безопасности'\nВведите '/q', чтобы выйти",
+			"Ок",
+			""
+		);
 		DelayKick(playerid);
 
 		return 1;
@@ -467,7 +512,7 @@ public Auth_OnSecretVerify(playerid, bool:success)
 	new ip[16];
 
 	GetPlayerIp(playerid, ip, sizeof ip);
-	
+
 	Acc_SetStr(PlayerInfo[playerid][pName], "bound_ip", ip);
 	gPlayerLogged[playerid] = 1;
 	Player_EnterGame(playerid);
@@ -476,12 +521,13 @@ public Auth_OnSecretVerify(playerid, bool:success)
 	return 1;
 }
 
+
 stock Auth_PinGranted(playerid)
 {
 	new pip[16], string[128];
 
 	GetPlayerIp(playerid, pip, sizeof pip);
-	
+
 	adminAccess[playerid] = 1;
 	format(string, sizeof string, "[%i] %s авторизовался", playerid, PlayerInfo[playerid][pName]);
 	Broadcast_Admin(COLOR_LIGHTRED, string, 1);

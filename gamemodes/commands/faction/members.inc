@@ -6,12 +6,12 @@
 
 cmd:vipuninvite(playerid, params[])
 {
-	if (PlayerInfo[playerid][pMember] <= 0 || PlayerInfo[playerid][pDonateRank] < 3)
+	if(PlayerInfo[playerid][pMember] <= 0 || PlayerInfo[playerid][pDonateRank] < 3)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не состоите в организации");
 	}
 
-	if (PlayerInfo[playerid][pDonateRank] != 3)
+	if(PlayerInfo[playerid][pDonateRank] != 3)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У Вас нет статуса {FFA500}VIP GOLD");
 	}
@@ -29,6 +29,7 @@ cmd:vipuninvite(playerid, params[])
 	return 1;
 }
 
+
 cmd:leaders(playerid, params[])
 {
 	static list[1024];
@@ -42,14 +43,14 @@ cmd:leaders(playerid, params[])
 	{
 		new leader = PlayerInfo[i][pLeader];
 
-		if (IsPlayerNPC(i) || leader <= 0 || leader >= sizeof g_leader_title)
+		if(IsPlayerNPC(i) || leader <= 0 || leader >= sizeof g_leader_title)
 		{
 			continue;
 		}
 
 		format(line, sizeof line, "%s: %s [%i]\n", g_leader_title[leader], PlayerInfo[i][pName], i);
 
-		if (strlen(list) + strlen(line) >= sizeof list)
+		if(strlen(list) + strlen(line) >= sizeof list)
 		{
 			break;
 		}
@@ -63,7 +64,7 @@ cmd:leaders(playerid, params[])
 // audit cmd-migration: general commands, batch 23 - menus, hitman contracts, debts, animations
 cmd:hinvite(playerid, params[])
 {
-	if (!Hitman_CanInvite(playerid))
+	if(!Hitman_CanInvite(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не руководитель Агентства!");
 	}
@@ -73,9 +74,10 @@ cmd:hinvite(playerid, params[])
 	return 1;
 }
 
+
 cmd:unhinvite(playerid, params[])
 {
-	if (!Hitman_CanUninvite(playerid))
+	if(!Hitman_CanUninvite(playerid))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не руководитель Агентства!");
 	}
@@ -85,24 +87,25 @@ cmd:unhinvite(playerid, params[])
 	return 1;
 }
 
+
 flags:iinvite(CMD_FRAC(1) | CMD_FRAC(10) | CMD_FRAC(21))
 cmd:iinvite(playerid, params[])
 {
 	new leader = PlayerInfo[playerid][pLeader];
 
-	if (leader != 1 && leader != 10 && leader != 21)
+	if(leader != 1 && leader != 10 && leader != 21)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не лидер LSPD/SFPD/LVPD");
 	}
 
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /iinvite [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if ((PlayerInfo[targetid][pMember] != 3 && PlayerInfo[targetid][pMember] != 19) || PlayerInfo[targetid][pRank] < 3)
+	if((PlayerInfo[targetid][pMember] != 3 && PlayerInfo[targetid][pMember] != 19) || PlayerInfo[targetid][pRank] < 3)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "У человека нет 3 ранга в армии!");
 	}
@@ -111,14 +114,14 @@ cmd:iinvite(playerid, params[])
 
 		department[16];
 
-	switch (leader)
+	switch(leader)
 	{
 		case 1: strcat(department, "Полиция LSPD", sizeof department);
 		case 10: strcat(department, "Полиция SFPD", sizeof department);
 		case 21: strcat(department, "Полиция LVPD", sizeof department);
 	}
 
-	
+
 	ChosenSkin[targetid] = 285;
 	PlayerInfo[targetid][pMember] = PlayerInfo[playerid][pMember];
 	PlayerInfo[targetid][pRank] = 1;
@@ -132,29 +135,30 @@ cmd:iinvite(playerid, params[])
 	return 1;
 }
 
+
 flags:demote(CMD_FRAC(2))
 cmd:demote(playerid, params[])
 {
 	extract params -> new player:targetid, rank; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /demote [id] [ранг]");
 
-	if (PlayerInfo[playerid][pRank] < 6)
+	if(PlayerInfo[playerid][pRank] < 6)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Не достаточно полномочий!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return 1;
 	}
 
 	new faction = PlayerInfo[targetid][pMember];
 
-	if (faction != 1 && faction != 3 && faction != 10 && faction != 19 && faction != 21)
+	if(faction != 1 && faction != 3 && faction != 10 && faction != 19 && faction != 21)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Этот человек не армеец!");
 	}
 
-	if (rank < 1 || rank > 10)
+	if(rank < 1 || rank > 10)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя меньше 1 и больше 10!");
 	}
@@ -168,20 +172,21 @@ cmd:demote(playerid, params[])
 	return 1;
 }
 
+
 cmd:duty(playerid, params[])
 {
-	if (PlayerInfo[playerid][pMember] != 11)
+	if(PlayerInfo[playerid][pMember] != 11)
 	{
 		return 1;
 	}
 
-	if (!IsPlayerInRangeOfPoint(playerid, 10.0, -2029.7878, -116.4905, 1035.1719))
+	if(!IsPlayerInRangeOfPoint(playerid, 10.0, -2029.7878, -116.4905, 1035.1719))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не в автошколе!");
 	}
 
 	new
-		
+
 		text[96];
 
 	duty[playerid] = duty[playerid] == 0 ? 1 : 0;
@@ -191,14 +196,15 @@ cmd:duty(playerid, params[])
 	return 1;
 }
 
+
 cmd:mduty(playerid, params[])
 {
-	if (PlayerInfo[playerid][pJob] != 20)
+	if(PlayerInfo[playerid][pJob] != 20)
 	{
 		return 1;
 	}
 
-	if (!IsATrashTruck(GetPlayerVehicleID(playerid)))
+	if(!IsATrashTruck(GetPlayerVehicleID(playerid)))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вы не в мусоровозе!");
 	}
@@ -611,30 +617,29 @@ static const g_titles[][E_TITLE] =
 static Title_Find(dept, faction, rank, out[], size)
 {
 	new fallback = -1;
-
 	out[0] = EOS;
 
-	for (new i = 0; i < sizeof g_titles; i++)
+	for(new i = 0; i < sizeof g_titles; i++)
 	{
-		if (g_titles[i][ttDept] != dept || g_titles[i][ttFaction] != faction)
+		if(g_titles[i][ttDept] != dept || g_titles[i][ttFaction] != faction)
 		{
 			continue;
 		}
 
-		if (g_titles[i][ttRank] == rank && rank != 0)
+		if(g_titles[i][ttRank] == rank && rank != 0)
 		{
 			strmid(out, g_titles[i][ttText], 0, strlen(g_titles[i][ttText]), size);
 
 			return true;
 		}
 
-		if (g_titles[i][ttRank] == 0)
+		if(g_titles[i][ttRank] == 0)
 		{
 			fallback = i;
 		}
 	}
 
-	if (fallback != -1)
+	if(fallback != -1)
 	{
 		strmid(out, g_titles[fallback][ttText], 0, strlen(g_titles[fallback][ttText]), size);
 	}
@@ -658,34 +663,34 @@ static Dept_Title(faction, rank, out[], size)
 alias:family("f")
 cmd:family(playerid, params[])
 {
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас бан чата!");
 	}
 
-	if (gagged[playerid] == 1)
+	if(gagged[playerid] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас кляп, вы не можете говорить!");
 	}
 
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: (/f)amily [текст]");
 	}
 
-	if (Flood[playerid] > 0)
+	if(Flood[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "Не флуди!");
 	}
 
 	new faction = PlayerInfo[playerid][pMember];
 
-	if (faction < 1)
+	if(faction < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Вы не член какой-либо фракции!");
 	}
 
-	if (faction == 11 && duty[playerid] == 0)
+	if(faction == 11 && duty[playerid] == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вам нужно начать рабочий день в автошколе!");
 	}
@@ -697,7 +702,7 @@ cmd:family(playerid, params[])
 
 	Flood[playerid] = 4;
 
-	if (!Family_Title(faction, PlayerInfo[playerid][pRank], template, sizeof template))
+	if(!Family_Title(faction, PlayerInfo[playerid][pRank], template, sizeof template))
 	{
 		return 1;
 	}
@@ -712,12 +717,12 @@ cmd:family(playerid, params[])
 alias:departments("d")
 cmd:departments(playerid, params[])
 {
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_WHITE, "Введите: (/d)epartments [текст]");
 	}
 
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		new text[64];
 
@@ -726,12 +731,12 @@ cmd:departments(playerid, params[])
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "%s", text);
 	}
 
-	if (PlayerInfo[playerid][pRank] < 2)
+	if(PlayerInfo[playerid][pRank] < 2)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не уполномочены писать в депортамент!");
 	}
 
-	if (!dchat)
+	if(!dchat)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Сообщение можно отправить через 30 секунд!");
 	}
@@ -741,14 +746,14 @@ cmd:departments(playerid, params[])
 		result[96],
 		text[192];
 
-	if (!Dept_Title(PlayerInfo[playerid][pMember], PlayerInfo[playerid][pRank], template, sizeof template))
+	if(!Dept_Title(PlayerInfo[playerid][pMember], PlayerInfo[playerid][pRank], template, sizeof template))
 	{
 		return 1;
 	}
 
 	SetTimer("Dchat_Enable", dtimer, false);
 	dchat = 0;
-	
+
 	strmid(result, params, 0, strlen(params), sizeof result);
 	format(text, sizeof text, template, PlayerInfo[playerid][pName], result);
 	SendTeamMessage(COLOR_ALLDEPT, text);
@@ -761,22 +766,22 @@ cmd:departments(playerid, params[])
 // Faction radio of the state organisations; /radio is the car radio
 cmd:r(playerid, params[])
 {
-	if (isnull(params))
+	if(isnull(params))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD2, "Введите: /r [текст]");
 	}
 
-	if (PlayerInfo[playerid][pMuted] == 1)
+	if(PlayerInfo[playerid][pMuted] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас бан чата!");
 	}
 
-	if (gagged[playerid] == 1)
+	if(gagged[playerid] == 1)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "У Вас кляп, вы не можете говорить!");
 	}
 
-	if (Flood[playerid] > 0)
+	if(Flood[playerid] > 0)
 	{
 		return SendClientMessage(playerid, COLOR_LIGHTRED, "Не флуди!");
 	}
@@ -787,11 +792,11 @@ cmd:r(playerid, params[])
 		result[64],
 		text[144];
 
-	if (!Title_Find(2, faction, PlayerInfo[playerid][pRank], template, sizeof template))
+	if(!Title_Find(2, faction, PlayerInfo[playerid][pRank], template, sizeof template))
 	{
 		faction = PlayerInfo[playerid][pLeader];
 
-		if (!Title_Find(2, faction, PlayerInfo[playerid][pRank], template, sizeof template))
+		if(!Title_Find(2, faction, PlayerInfo[playerid][pRank], template, sizeof template))
 		{
 			return SendClientMessage(playerid, COLOR_GRAD2, "У вашей организации нет рации!");
 		}
@@ -813,9 +818,9 @@ cmd:r(playerid, params[])
 // Row of the faction the player may invite for (leader, or member of the required rank); -1 when none
 static Invite_Row(playerid)
 {
-	for (new i; i < sizeof(g_invite_rows); i++)
+	for(new i; i < sizeof(g_invite_rows); i++)
 	{
-		if (PlayerInfo[playerid][pLeader] == g_invite_rows[i][inviteFaction] ||
+		if(PlayerInfo[playerid][pLeader] == g_invite_rows[i][inviteFaction] ||
 			(PlayerInfo[playerid][pMember] == g_invite_rows[i][inviteFaction] && PlayerInfo[playerid][pRank] == g_invite_rows[i][inviteRank]))
 		{
 			return i;
@@ -824,6 +829,7 @@ static Invite_Row(playerid)
 
 	return -1;
 }
+
 
 cmd:invite(playerid, params[])
 {
@@ -845,52 +851,52 @@ stock Faction_Invite(playerid, targetid)
 {
 	new row = Invite_Row(playerid);
 
-	if (row == -1)
+	if(row == -1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не уполномочены использовать эту команду!");
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (IsPlayerInAnyVehicle(targetid))
+	if(IsPlayerInAnyVehicle(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок в машине!");
 	}
 
-	if (PlayerInfo[targetid][pBusinessKey] != NO_BUSINESS)
+	if(PlayerInfo[targetid][pBusinessKey] != NO_BUSINESS)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок бизнесмен!");
 	}
 
-	if (PlayerInfo[targetid][pWorkshopKey] != NO_WORKSHOP)
+	if(PlayerInfo[targetid][pWorkshopKey] != NO_WORKSHOP)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок владеет автомастерской!");
 	}
 
-	if (PlayerInfo[targetid][pLevel] < 1)
+	if(PlayerInfo[targetid][pLevel] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Приём возможен с 1 lvl");
 	}
 
-	if (PlayerInfo[targetid][pMember] != 0)
+	if(PlayerInfo[targetid][pMember] != 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Игрок уже где то состоит");
 	}
 
-	if (g_invite_rows[row][inviteFaction] == INVITE_FACTION_FBI && PlayerInfo[targetid][pMilitaryId] == 0)
+	if(g_invite_rows[row][inviteFaction] == INVITE_FACTION_FBI && PlayerInfo[targetid][pMilitaryId] == 0)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Человек не служил в армии");
 	}
 
-	if (PlayerInfo[targetid][pWarns] >= 1)
+	if(PlayerInfo[targetid][pWarns] >= 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "У игрока Warn.");
 	}
@@ -899,7 +905,7 @@ stock Faction_Invite(playerid, targetid)
 
 		dialog[160];
 
-	
+
 	InviteSkin[targetid] = g_invite_rows[row][inviteSkin];
 	InviteOffer[targetid] = PlayerInfo[playerid][pMember];
 	SendClientMessage(playerid, COLOR_BLUE, "Вы пригласили %s присоединится к %s.", PlayerInfo[targetid][pName], g_invite_rows[row][inviteName]);
@@ -911,19 +917,19 @@ stock Faction_Invite(playerid, targetid)
 
 static bool:Uninvite_Allowed(playerid, faction)
 {
-	if (PlayerInfo[playerid][pLeader] >= 1 && PlayerInfo[playerid][pLeader] == faction)
+	if(PlayerInfo[playerid][pLeader] >= 1 && PlayerInfo[playerid][pLeader] == faction)
 	{
 		return true;
 	}
 
-	if (PlayerInfo[playerid][pMember] != faction)
+	if(PlayerInfo[playerid][pMember] != faction)
 	{
 		return false;
 	}
 
-	for (new i; i < sizeof(g_uninvite_rank); i++)
+	for(new i; i < sizeof(g_uninvite_rank); i++)
 	{
-		if (g_uninvite_rank[i][0] == faction)
+		if(g_uninvite_rank[i][0] == faction)
 		{
 			return PlayerInfo[playerid][pRank] >= g_uninvite_rank[i][1];
 		}
@@ -932,44 +938,45 @@ static bool:Uninvite_Allowed(playerid, faction)
 	return false;
 }
 
+
 cmd:uninvite(playerid, params[])
 {
 	extract params -> new player:targetid; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /uninvite [id]");
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (PlayerInfo[playerid][pMember] < 1 && PlayerInfo[playerid][pLeader] < 1)
+	if(PlayerInfo[playerid][pMember] < 1 && PlayerInfo[playerid][pLeader] < 1)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не уполномочены использовать эту команду!");
 	}
 
 	new faction = PlayerInfo[targetid][pMember];
 
-	if (faction <= 0)
+	if(faction <= 0)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Этот человек не в вашей фракции!");
 	}
 
-	if (!Uninvite_Allowed(playerid, faction))
+	if(!Uninvite_Allowed(playerid, faction))
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Этот человек не в вашей фракции!");
 	}
 
-	if (PlayerInfo[targetid][pLeader] >= 1)
+	if(PlayerInfo[targetid][pLeader] >= 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали ID лидера");
 	}
 
 	// a member cannot fire a colleague of the same or a higher rank (the leader of the faction can fire anyone)
-	if (PlayerInfo[playerid][pLeader] < 1 && PlayerInfo[targetid][pRank] >= PlayerInfo[playerid][pRank])
+	if(PlayerInfo[playerid][pLeader] < 1 && PlayerInfo[targetid][pRank] >= PlayerInfo[playerid][pRank])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя уволить сотрудника равного или старшего ранга");
 	}
@@ -986,7 +993,7 @@ stock bool:Hitman_CanUninvite(playerid)
 // Takes the target out of the faction; the rights are checked by the caller
 stock Faction_Dismiss(playerid, targetid)
 {
-	if (PlayerInfo[targetid][pMember] == FACTION_HITMAN)
+	if(PlayerInfo[targetid][pMember] == FACTION_HITMAN)
 	{
 		Hit_Release(targetid);
 		ConnectedToPC[targetid] = 0;
@@ -1006,6 +1013,7 @@ stock Faction_Dismiss(playerid, targetid)
 	return 1;
 }
 
+
 cmd:giverank(playerid, params[])
 {
 	extract params -> new player:targetid, rank; else return SendClientMessage(playerid, COLOR_WHITE, "Введите: /giverank [id] [ранг]");
@@ -1014,9 +1022,9 @@ cmd:giverank(playerid, params[])
 		faction = PlayerInfo[playerid][pMember],
 		cap;
 
-	for (new i; i < sizeof(g_rank_cap); i++)
+	for(new i; i < sizeof(g_rank_cap); i++)
 	{
-		if (g_rank_cap[i][0] == faction)
+		if(g_rank_cap[i][0] == faction)
 		{
 			cap = g_rank_cap[i][1];
 
@@ -1024,42 +1032,42 @@ cmd:giverank(playerid, params[])
 		}
 	}
 
-	if (cap == 0 || PlayerInfo[playerid][pRank] < cap)
+	if(cap == 0 || PlayerInfo[playerid][pRank] < cap)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Вы не можете повышать/понижать");
 	}
 
 	new text[96];
 
-	if (rank < 1 || rank > cap)
+	if(rank < 1 || rank > cap)
 	{
 		format(text, sizeof text, "Нельзя меньше 1 и больше %i!", cap);
 
 		return SendClientMessage(playerid, COLOR_GREY, "%s", text);
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 	}
 
-	if (targetid == playerid)
+	if(targetid == playerid)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали свой ID");
 	}
 
-	if (PlayerInfo[targetid][pMember] != faction)
+	if(PlayerInfo[targetid][pMember] != faction)
 	{
 		return SendClientMessage(playerid, COLOR_GRAD1, "Данный игрок не в вашей фракции!");
 	}
 
-	if (PlayerInfo[targetid][pLeader] >= 1)
+	if(PlayerInfo[targetid][pLeader] >= 1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Вы указали ID лидера");
 	}
 
 	// ranks of colleagues who are equal to or above the caller cannot be changed
-	if (PlayerInfo[playerid][pLeader] < 1 && PlayerInfo[targetid][pRank] >= PlayerInfo[playerid][pRank])
+	if(PlayerInfo[playerid][pLeader] < 1 && PlayerInfo[targetid][pRank] >= PlayerInfo[playerid][pRank])
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Нельзя менять ранг сотрудника равного или старшего ранга");
 	}

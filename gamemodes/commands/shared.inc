@@ -156,7 +156,7 @@ new const Float:g_int_table[135][4] =
 // True if the nick is well formed and the account exists. Tells the admin otherwise.
 stock bool:CMD_AccountExists(playerid, const acct[])
 {
-	if (!CMD_IsValidNick(acct) || !Acc_NameExists(acct))
+	if(!CMD_IsValidNick(acct) || !Acc_NameExists(acct))
 	{
 		SendClientMessage(playerid, COLOR_GRAD1, "Аккаунт не найден.");
 
@@ -176,14 +176,15 @@ stock CMD_QueryAccountInfo(playerid, const acct[], kind)
 	mysql_tquery(g_sql, query, "CMD_OnAccountInfo", "iii", playerid, g_auth_session[playerid], kind);
 }
 
+
 public CMD_OnAccountInfo(playerid, session, kind)
 {
-	if (!Auth_SessionOk(playerid, session))
+	if(!Auth_SessionOk(playerid, session))
 	{
 		return 0;
 	}
 
-	if (cache_num_rows() < 1)
+	if(cache_num_rows() < 1)
 	{
 		return SendClientMessage(playerid, COLOR_RED, "Аккаунт не найден!");
 	}
@@ -198,7 +199,7 @@ public CMD_OnAccountInfo(playerid, session, kind)
 
 	cache_get_value_name(0, "name", name, sizeof name);
 
-	switch (kind)
+	switch(kind)
 	{
 		case CMD_INFO_LASTVISIT:
 		{
@@ -263,9 +264,9 @@ new const g_bank_list[][E_BANK_ROW] =
 
 Bank_Find(faction)
 {
-	for (new i = 0; i < sizeof g_bank_list; i++)
+	for(new i = 0; i < sizeof g_bank_list; i++)
 	{
-		if (g_bank_list[i][bankFaction] == faction)
+		if(g_bank_list[i][bankFaction] == faction)
 		{
 			return i;
 		}
@@ -279,7 +280,7 @@ Bank_FindFor(playerid)
 {
 	new row = Bank_Find(PlayerInfo[playerid][pMember]);
 
-	if (row == -1)
+	if(row == -1)
 	{
 		row = Bank_Find(PlayerInfo[playerid][pLeader]);
 	}
@@ -289,7 +290,7 @@ Bank_FindFor(playerid)
 
 Bank_Get(row)
 {
-	if (g_bank_list[row][bankKind] == BANK_MAFIA)
+	if(g_bank_list[row][bankKind] == BANK_MAFIA)
 	{
 		return MafiaBank[0][nInfo:g_bank_list[row][bankSlot]];
 	}
@@ -299,7 +300,7 @@ Bank_Get(row)
 
 Bank_Add(row, amount)
 {
-	if (g_bank_list[row][bankKind] == BANK_MAFIA)
+	if(g_bank_list[row][bankKind] == BANK_MAFIA)
 	{
 		MafiaBank[0][nInfo:g_bank_list[row][bankSlot]] += amount;
 		SaveBankMafia();
@@ -317,14 +318,14 @@ Bank_Show(playerid, bool:treasury)
 {
 	new row = Bank_FindFor(playerid);
 
-	if (row == -1 || (g_bank_list[row][bankWithdrawRank] == -1) != treasury)
+	if(row == -1 || (g_bank_list[row][bankWithdrawRank] == -1) != treasury)
 	{
 		return 1;
 	}
 
 	new msg[96];
 
-	if (treasury)
+	if(treasury)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "В казне: %i вирт", Bank_Get(row));
 
@@ -340,38 +341,38 @@ Bank_Withdraw(playerid, amount)
 {
 	new row = Bank_Find(PlayerInfo[playerid][pMember]);
 
-	if (row == -1 && PlayerInfo[playerid][pLeader] > 0)
+	if(row == -1 && PlayerInfo[playerid][pLeader] > 0)
 	{
 		row = Bank_Find(PlayerInfo[playerid][pLeader]);
 	}
 
-	if (row == -1)
+	if(row == -1)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не доступна данная команда!");
 	}
 
 	new need = g_bank_list[row][bankWithdrawRank];
 
-	if (need == -1 ? PlayerInfo[playerid][pLeader] != g_bank_list[row][bankFaction] : (PlayerInfo[playerid][pMember] != g_bank_list[row][bankFaction] || PlayerInfo[playerid][pRank] != need))
+	if(need == -1 ? PlayerInfo[playerid][pLeader] != g_bank_list[row][bankFaction] : (PlayerInfo[playerid][pMember] != g_bank_list[row][bankFaction] || PlayerInfo[playerid][pRank] != need))
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Вам не доступна данная команда!");
 	}
 
 	new msg[96], balance = Bank_Get(row);
 
-	if (balance <= 0)
+	if(balance <= 0)
 	{
 		format(msg, sizeof msg, "В банке %s нет денег", g_bank_list[row][bankLabel]);
 
 		return SendClientMessage(playerid, COLOR_GREY, "%s", msg);
 	}
 
-	if (amount < 1 || amount > BANK_MAX_AMOUNT)
+	if(amount < 1 || amount > BANK_MAX_AMOUNT)
 	{
 		return SendClientMessage(playerid, COLOR_GREY, "Неправильный количество денег!");
 	}
 
-	if (balance < amount)
+	if(balance < amount)
 	{
 		format(msg, sizeof msg, "В банке %s нет столько денег", g_bank_list[row][bankLabel]);
 
@@ -394,7 +395,7 @@ stock Heal_OnDisconnect(playerid)
 
 	foreach (new i : Player)
 	{
-		if (HealOffer[i] == playerid)
+		if(HealOffer[i] == playerid)
 		{
 			HealOffer[i] = INVALID_PLAYER_ID;
 			HealPrice[i] = 0;
@@ -425,18 +426,18 @@ stock Chat_CountNumbers(const text[])
 		pos,
 		len = strlen(text);
 
-	while (pos < len)
+	while(pos < len)
 	{
-		if (text[pos] >= '0' && text[pos] <= '9')
+		if(text[pos] >= '0' && text[pos] <= '9')
 		{
 			new start = pos;
 
-			while (pos < len && text[pos] >= '0' && text[pos] <= '9')
+			while(pos < len && text[pos] >= '0' && text[pos] <= '9')
 			{
 				pos++;
 			}
 
-			if (pos - start <= 3 && strval(text[start]) < 255)
+			if(pos - start <= 3 && strval(text[start]) < 255)
 			{
 				count++;
 			}
@@ -450,6 +451,7 @@ stock Chat_CountNumbers(const text[])
 	return count;
 }
 
+
 stock bool:Chat_HasLink(const text[])
 {
 	return strfind(text, "www", true) != -1 || strfind(text, ".ru", true) != -1
@@ -459,9 +461,9 @@ stock bool:Chat_HasLink(const text[])
 // Finds a business whose bar/counter is within radius of the player and returns its index (-1 if none).
 stock Menu_FindBar(playerid, Float:radius)
 {
-	for (new i = 0; i < sizeof(BizzInfo); i++)
+	for(new i = 0; i < sizeof(BizzInfo); i++)
 	{
-		if (PlayerToPoint(radius, playerid, BizzInfo[i][bBarX], BizzInfo[i][bBarY], BizzInfo[i][bBarZ]))
+		if(PlayerToPoint(radius, playerid, BizzInfo[i][bBarX], BizzInfo[i][bBarY], BizzInfo[i][bBarZ]))
 		{
 			return i;
 		}
@@ -511,21 +513,21 @@ Doc_Target(playerid, const params[], const usage[], Float:radius = 8.0)
 {
 	new targetid;
 
-	if (sscanf(params, "u", targetid) || targetid == INVALID_PLAYER_ID)
+	if(sscanf(params, "u", targetid) || targetid == INVALID_PLAYER_ID)
 	{
 		SendClientMessage(playerid, COLOR_WHITE, "%s", usage);
 
 		return INVALID_PLAYER_ID;
 	}
 
-	if (!IsPlayerConnected(targetid))
+	if(!IsPlayerConnected(targetid))
 	{
 		SendClientMessage(playerid, COLOR_GREY, "[Ошибка] Игрок не найден!");
 
 		return INVALID_PLAYER_ID;
 	}
 
-	if (!ProxDetectorS(radius, playerid, targetid))
+	if(!ProxDetectorS(radius, playerid, targetid))
 	{
 		SendClientMessage(playerid, COLOR_GREY, "Вы слишком далеко!");
 
@@ -814,9 +816,9 @@ new const Float:g_workshop_exit[][4] =
 
 stock bool:Workshop_Near(playerid)
 {
-	for (new b; b < sizeof(AvtoInfo); b++)
+	for(new b; b < sizeof(AvtoInfo); b++)
 	{
-		if (PlayerToPoint(30.0, playerid, AvtoInfo[b][abPicX], AvtoInfo[b][abPicY], AvtoInfo[b][abPicZ]))
+		if(PlayerToPoint(30.0, playerid, AvtoInfo[b][abPicX], AvtoInfo[b][abPicY], AvtoInfo[b][abPicZ]))
 		{
 			return true;
 		}
@@ -828,7 +830,7 @@ stock bool:Workshop_Near(playerid)
 // Sends the vehicle out of workshop `slot`, frees the slot and resets its interior.
 stock Workshop_ReleaseVehicle(vehicleid, slot)
 {
-	if (slot < 0 || slot >= sizeof g_workshop_exit || slot >= sizeof(AvtoInfo))
+	if(slot < 0 || slot >= sizeof g_workshop_exit || slot >= sizeof(AvtoInfo))
 	{
 		return 0;
 	}
@@ -843,7 +845,7 @@ stock Workshop_ReleaseVehicle(vehicleid, slot)
 // Gang material storages: faction -> storage amount (-1 = not a gang with storage)
 stock Gang_Store(faction)
 {
-	switch (faction)
+	switch(faction)
 	{
 		case 12: return ballasmatbi;
 		case 13: return vagosmatbi;
@@ -855,9 +857,10 @@ stock Gang_Store(faction)
 	return -1;
 }
 
+
 stock Gang_StoreAdd(faction, amount)
 {
-	switch (faction)
+	switch(faction)
 	{
 		case 12: ballasmatbi += amount;
 		case 13: vagosmatbi += amount;
@@ -872,7 +875,7 @@ stock Gang_StoreAdd(faction, amount)
 // Van storage: first vehicle id of the faction's van and its slot in Furi
 stock Gang_VanBase(faction)
 {
-	switch (faction)
+	switch(faction)
 	{
 		case 12: return matsfura[0];
 		case 13: return matsfuravagos[0];
@@ -884,9 +887,10 @@ stock Gang_VanBase(faction)
 	return -1;
 }
 
+
 stock Gang_VanContent(faction, slot)
 {
-	switch (faction)
+	switch(faction)
 	{
 		case 12: return Furi[slot][gBallas];
 		case 13: return Furi[slot][gVagos];
@@ -898,9 +902,10 @@ stock Gang_VanContent(faction, slot)
 	return 0;
 }
 
+
 stock Gang_VanAdd(faction, slot, amount)
 {
-	switch (faction)
+	switch(faction)
 	{
 		case 12: Furi[slot][gBallas] += amount;
 		case 13: Furi[slot][gVagos] += amount;
@@ -955,12 +960,12 @@ Invite_ToSkinSelect(targetid)
 // Exact-name lookup of an online player (INVALID_PLAYER_ID when offline)
 stock Player_FindByName(const name[])
 {
-	
+
 
 	foreach (new i : Player)
 	{
 
-		if (!strcmp(PlayerInfo[i][pName], name, false))
+		if(!strcmp(PlayerInfo[i][pName], name, false))
 		{
 			return i;
 		}

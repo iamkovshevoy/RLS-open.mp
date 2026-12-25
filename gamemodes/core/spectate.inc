@@ -6,7 +6,7 @@
 
 stock StartSpectate(playerid, specid)
 {
-	if (!IsPlayerConnected(specid))
+	if(!IsPlayerConnected(specid))
 	{
 		return 1;
 	}
@@ -36,22 +36,38 @@ stock StartSpectate(playerid, specid)
 	}
 	new ping = GetPlayerPing(specid);
 	new Float:health;
+
 	GetPlayerHealth(specid, health);
 	new string[100];
 	new lvl = PlayerInfo[specid][pLevel];
 	new warns = PlayerInfo[specid][pWarns];
-	format(string,sizeof(string),"~n~~n~~n~~n~~n~~n~~n~~w~%s - ID:%i~n~< LVL: %i - Warns: %i >~n~ < HP: %.0f - ~r~PING: %i >", PlayerInfo[specid][pName],specid,lvl,warns,health,ping);
+
+	format(
+		string,
+		sizeof(string),
+		"~n~~n~~n~~n~~n~~n~~n~~w~%s - ID:%i~n~< LVL: %i - Warns: %i >~n~ < HP: %.0f - ~r~PING: %i >",
+		PlayerInfo[specid][pName],
+		specid,
+		lvl,
+		warns,
+		health,
+		ping
+	);
 	GameTextForPlayer(playerid,string,9999,3);
+
 	return 1;
 }
+
 
 stock StopSpectate(playerid)
 {
 	TogglePlayerSpectating(playerid, false);
 	gSpectateID[playerid] = INVALID_PLAYER_ID;
 	GameTextForPlayer(playerid,"~n~~n~~n~~n~~n~~n~~n~~n~~w~Recon off",1000,3);
+
 	return 1;
 }
+
 
 stock AdvanceSpectate(playerid)
 {
@@ -59,26 +75,26 @@ stock AdvanceSpectate(playerid)
 	if(GetPlayerState(playerid) == PLAYER_STATE_SPECTATING && gSpectateID[playerid] != INVALID_PLAYER_ID) {
 		new x = gSpectateID[playerid];
 
-		for (new tries = 0; tries < MAX_PLAYERS; tries++)
+		for(new tries = 0; tries < MAX_PLAYERS; tries++)
 		{
 			x = Iter_Next(Player, x);
 
-			if (x == Iter_End(Player))
+			if(x == Iter_End(Player))
 			{
 				x = Iter_First(Player);
 			}
 
-			if (x == Iter_End(Player))
+			if(x == Iter_End(Player))
 			{
 				break;
 			}
 
-			if (x == playerid)
+			if(x == playerid)
 			{
 				continue;
 			}
 
-			if (GetPlayerState(x) == PLAYER_STATE_SPECTATING && gSpectateID[x] != INVALID_PLAYER_ID ||
+			if(GetPlayerState(x) == PLAYER_STATE_SPECTATING && gSpectateID[x] != INVALID_PLAYER_ID ||
 				(GetPlayerState(x) != PLAYER_STATE_ONFOOT && GetPlayerState(x) != PLAYER_STATE_DRIVER && GetPlayerState(x) != PLAYER_STATE_PASSENGER))
 			{
 				continue;
@@ -89,5 +105,6 @@ stock AdvanceSpectate(playerid)
 			break;
 		}
 	}
+
 	return 1;
 }
